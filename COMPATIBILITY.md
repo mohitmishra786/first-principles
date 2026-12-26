@@ -61,9 +61,9 @@ measurements, not billed tokens or measurements of a client's prompt.
 | code-review | 31 | 319 | 422 | 461 | 281 |
 | technical-research | 26 | 346 | 442 | 895 | 308 |
 | learning | 25 | 282 | 381 | 504 | 244 |
-| thinking | 24 | 278 | 373 | 423 | 243 |
+| thinking | 24 | 278 | 411 | 465 | 243 |
 | research | 28 | 278 | 388 | 588 | 244 |
-| Total | 335 | 4024 | 5737 | 7852 | 3542 |
+| Total | 335 | 4024 | 5775 | 7894 | 3542 |
 
 The descriptions together cost 335 tokens before client formatting.
 An activated leaf adds 269–367 tokens if the client reads the entire

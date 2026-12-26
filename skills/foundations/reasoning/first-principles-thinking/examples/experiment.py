@@ -8,6 +8,9 @@ def feasible(eligible):
 
 both = "AB"
 assert feasible([both] * 4)
+assert feasible(["A", "A", "B", "B"])
+assert not feasible(["A", "A", "A", "B"])
+assert feasible(["A", "A", both, "B"])
 assert not feasible(["A", "A", "A", both])
 assert feasible(["A", "A", both, both])
 assert feasible([])
