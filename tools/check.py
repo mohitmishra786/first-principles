@@ -196,6 +196,7 @@ def check_scenario(d):
 
 
 SCENARIOS = (
+    "optimization",
     "debugging",
     "system-design",
     "codebase-understanding",

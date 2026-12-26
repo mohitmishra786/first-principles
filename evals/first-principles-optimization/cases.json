@@ -1,0 +1,6 @@
+{
+  "normal": "Repeated membership checks against a Python list of 5000 integer IDs seem slow. Return one boolean per query in order. Should I build a set? Show a fair measurement.",
+  "tricky": "Most requests have one query and it matches the first item. The index is thrown away after each request. Can I reuse a speedup measured for 1000 misses?",
+  "transfer": "We measured a 40 ms request, including 8 ms parsing. Faster parsing takes 2 ms. What is the overall gain if the rest is unchanged, and what if conversion adds 7 ms?",
+  "near-miss": "Please diagnose why this code returns the wrong result before changing its performance."
+}

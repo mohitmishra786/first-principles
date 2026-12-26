@@ -97,3 +97,15 @@ A working queue by itself cannot tell us how many consumers meet a recovery dead
 ## Isolate a state leak
 
 A trace of a single ticket creation hides the failure. Two creations and two identity probes distinguish shared dictionaries from shared child lists. Copying the list eliminated the leak and retained the default tag. Mutable elements would require a deeper contract.
+
+## Measure a lookup change
+
+The change must preserve ordered membership results. Local CPython 3.12,
+seven alternating rounds on synthetic integer batches, milliseconds per batch
+including set construction. For 400 misses the median fell from 16.697
+(range 14.620–27.217) to 0.140 (0.094–0.243). For one front hit it rose
+from 0.000146 (0.000105–0.001696) to 0.104 (0.095–0.132). Keep the scan
+for the latter. Consider indexing repeated misses if memory permits. A CI
+time threshold would depend on the host, so tests check equivalence and
+sampling while the experiment reports performance. Neither workload
+establishes the production mix.

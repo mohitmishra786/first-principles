@@ -10,13 +10,13 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [x] codebase-understanding
 - [x] system-design
 - [x] debugging
-- [ ] optimization
+- [x] optimization
 - [ ] code-review
 - [ ] Behavioral evaluation and limitations
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — debugging verified. Next action — measure equivalent work with and without indexing.
+Current state — optimization verified. Next action — review a changed predicate against its contract.
 
 ## Evidence by checkpoint
 
@@ -42,3 +42,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **system-design** after ef73d4f · focused 5 passed · CLI copy passed · 32 PASS | 0 FAIL | 0 SKIP
 
 - **debugging** after a9d000f · focused 5 passed · CLI copy passed · 35 PASS | 0 FAIL | 0 SKIP
+
+- **optimization** after d88bc2c · focused 5 passed · CLI copy passed · 38 PASS | 0 FAIL | 0 SKIP
