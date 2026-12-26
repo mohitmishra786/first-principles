@@ -12,11 +12,11 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [x] debugging
 - [x] optimization
 - [x] code-review
-- [ ] Behavioral evaluation and limitations
+- [x] Behavioral evaluation and limitations
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — package review verified. Next action — check scoring and candidate isolation across all public prompts.
+Current state — behavioral harness verified. Next action — repeat the metadata exercise and review final documentation.
 
 ## Evidence by checkpoint
 
@@ -48,3 +48,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **code-review** after 821c374 · focused 5 passed · CLI copy passed · 41 PASS | 0 FAIL | 0 SKIP
 
 - **Review** after 009a22a · [CI passed](https://github.com/mohitmishra786/first-principles/actions/runs/51991257297). Reproduced the bytecode packaging failure and unchecked root links. Both regressions now pass. All 13 external documentation URLs responded with HTTP 200, with referenced fragments present where specified.
+
+- **Behavioral checks** after 96ffc52 · 104 prompt and mode combinations verified across 13 leaves. Separate reasoning and complexity ratings preserve legacy totals. One fresh-context metadata exercise matched 37 of 39 intended selections and avoided all 13 excluded targets. A second reading of the ambiguous cases motivated more precise descriptions.

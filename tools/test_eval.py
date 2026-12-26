@@ -44,7 +44,7 @@ class Synthetic(unittest.TestCase):
         for label, side in runner.read(trial / "key.json").items():
             card = cards[label]
             card.update(dict.fromkeys(runner.DIMENSIONS, a if side == "baseline" else b),
-                        excessive=False, irrelevant=False)
+                        excessive=False, irrelevant=False, reasoning=1, overbuilt=False)
             if side == "treatment" and error is not None:
                 card["critical"] = [error]
         runner.save(path, cards)
@@ -97,3 +97,51 @@ class Synthetic(unittest.TestCase):
         runner.save(path, meta)
         with self.assertRaisesRegex(ValueError, "activation"):
             runner.compare(trial, check.C, True)
+
+    def test_review_dimensions(self):
+        trial = self.fixture(1, 2)
+        path = trial / "review/scores.json"
+        cards = runner.read(path)
+        for card in cards.values():
+            card.update(reasoning=2, overbuilt=False)
+        runner.save(path, cards)
+        result = runner.compare(trial, check.C, True)
+        self.assertIn("reasoning=2", result[3])
+        self.assertIn("overbuilt=False", result[3])
+        self.assertIn("words=", result[3])
+        for key, bad in [("reasoning", 3), ("overbuilt", 1)]:
+            with self.assertRaises(ValueError):
+                runner.score(dict(cards["A"], **{key: bad}))
+
+    def test_legacy_scores(self):
+        card = dict.fromkeys(runner.DIMENSIONS, 2)
+        card.update(critical=[], excessive=False, irrelevant=False)
+        self.assertEqual(runner.score(card), 8)
+        self.assertIsNone(runner.score(dict(card, reasoning=None, overbuilt=False)))
+
+    def test_response_mismatch(self):
+        trial = self.fixture(2, 1)
+        (trial / "review/A.txt").write_text("changed after blinding")
+        with self.assertRaisesRegex(ValueError, "mismatched"):
+            runner.compare(trial, check.C, True)
+
+    def test_all_public_inputs(self):
+        for name, leaf in check.inventory(self.root).items():
+            prompts = check.cases(self.root / "evals" / name)
+            for case, prompt in prompts.items():
+                for mode in runner.MODES:
+                    with self.subTest(skill=name, case=case, mode=mode):
+                        _, work = runner.prepare(self.root, name, case, mode, self.parent)
+                        base, target = sorted(work.iterdir(), key=lambda p: (p / ".agents").exists())
+                        self.assertEqual([p.name for p in base.iterdir()], ["task.txt"])
+                        self.assertEqual((base / "task.txt").read_text().strip(), prompt)
+                        invocation = f"${name}\n\n" if mode == "explicit" else ""
+                        self.assertEqual((target / "task.txt").read_text().strip(), invocation + prompt)
+                        expected = {Path("task.txt")}
+                        for p in leaf.rglob("*"):
+                            if p.is_file() and "__pycache__" not in p.parts:
+                                expected.add(Path(".agents/skills") / name / p.relative_to(leaf))
+                        actual = {p.relative_to(target) for p in target.rglob("*") if p.is_file()}
+                        self.assertEqual(expected, actual)
+                        self.assertFalse(any(p.name in {"AGENTS.md", "cases.json", "rubric.md"}
+                                             for p in actual))

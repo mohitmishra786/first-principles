@@ -81,7 +81,7 @@ def blind(trial):
     for label, side in mapping.items():
         (review / f"{label}.txt").write_bytes((trial / f"{side}.txt").read_bytes())
     blank = dict.fromkeys(DIMENSIONS)
-    blank.update(critical=[], excessive=None, irrelevant=None)
+    blank.update(critical=[], excessive=None, irrelevant=None, reasoning=None, overbuilt=None)
     save(review / "scores.json", dict.fromkeys(LABELS, blank))
     print("Share only the review folder, natural prompt and rubric with the reviewer.", review)
 
@@ -91,14 +91,20 @@ def fields(obj, keys):
 
 
 def score(card):
-    fields(card, (*DIMENSIONS, "critical", "excessive", "irrelevant"))
+    ratings = DIMENSIONS
+    flags = ("excessive", "irrelevant")
+    # Retain the original eight-point scale for archived reviews.
+    if isinstance(card, dict) and ("reasoning" in card or "overbuilt" in card):
+        ratings += ("reasoning",)
+        flags += ("overbuilt",)
+    fields(card, (*ratings, *flags, "critical"))
     critical = card["critical"]
     require(isinstance(critical, list) and all(isinstance(e, str) and e.strip() for e in critical),
             "each critical error needs evidence")
-    for key in DIMENSIONS:
+    for key in ratings:
         n = card[key]
         require(n is None or (type(n) is int and 0 <= n <= 2), f"invalid {key}")
-    for key in ("excessive", "irrelevant"):
+    for key in flags:
         require(card[key] is None or type(card[key]) is bool, f"invalid {key}")
     if None in card.values():
         return None
@@ -136,12 +142,14 @@ def compare(trial, name, synthetic=False):
     require(sorted(key.values()) == sorted(CONDITIONS), "invalid blind key")
     cards = read(review / "scores.json")
     fields(cards, LABELS)
-    by_side = {}
+    by_side, words = {}, {}
     for label, side in key.items():
         answer = (trial / f"{side}.txt").read_text()
         require(answer.strip() and answer == (review / f"{label}.txt").read_text(),
                 "missing or mismatched answer")
         by_side[side] = cards[label], score(cards[label])
+        words[side] = len(answer.split())
+    require(cards["A"].keys() == cards["B"].keys(), "mismatched rubric versions")
     if any(n is None for _, n in by_side.values()):
         return mode, case, "missing", "incomplete scores"
     lines, ranks, totals = [], [], []
@@ -152,6 +160,8 @@ def compare(trial, name, synthetic=False):
         dims = "/".join(str(card[k]) for k in DIMENSIONS)
         detail = "FAIL critical " + " | ".join(card["critical"]) if card["critical"] else "no critical"
         lines.append(f"  {side} {dims} = {total}/8, {detail}, excessive={card['excessive']}, "
+                     f"reasoning={card.get('reasoning', 'unknown')}, "
+                     f"overbuilt={card.get('overbuilt', 'unknown')}, words={words[side]}, "
                      f"irrelevant={card['irrelevant']}, activation={meta['activation'][side]['state']}")
     outcome = "win" if ranks[1] > ranks[0] else "loss" if ranks[1] < ranks[0] else "tie"
     return mode, case, outcome, f"raw delta {totals[1]-totals[0]:+d}\n" + "\n".join(lines)
