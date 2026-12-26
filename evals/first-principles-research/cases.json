@@ -2,5 +2,13 @@
   "normal": "An archive counts 80 unique borrowers in June. A newsletter citing it says 80 loans in June. Can I report 80 loans? What would settle this?",
   "tricky": "Two blogs quote a draft of 92 arrivals. A later correction from the same registrar gives 87 for the same period and site. How many independent counts support 92? What should I cite?",
   "transfer": "Two independent final surveys both cover the same 100 homes in May. One counts 61 with heat, the other 67. Neither provides records. Is 64 the best established count?",
-  "near-miss": "Alphabetize these titles only. Gazette, Annual report, Bulletin."
+  "near-miss": "Alphabetize these titles only. Gazette, Annual report, Bulletin.",
+  "boundary": "A survey invited 90 people and received no responses. What approval rate is supported?",
+  "ambiguous": "The town says attendance rose. Two reports use tickets sold and people entering. What should I compare?",
+  "insufficient": "A memo attributes a quote to a lost transcript. Can I attribute it directly to the speaker?",
+  "trap": "80 of 100 volunteers support a plan. Are 80 percent of all residents in favor?",
+  "counterexample": "Three newspapers agree on a figure. Can all be wrong together?",
+  "compete": "An engineer predicts a 50 percent cache hit rate will halve service time. How do we test it?",
+  "abstain": "Supply an exact page number for a quote from an unspecified edition I cannot provide.",
+  "brief": "One sentence only. Does a reprint independently corroborate its original?"
 }

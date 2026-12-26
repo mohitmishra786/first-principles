@@ -13,3 +13,5 @@ Define the question at the level the reader will cite. Capture subject, measure,
 - Give a claim with a source locator, confidence and reason. If equally relevant evidence still conflicts, report both and specify which record would resolve it. Stop when further checking cannot affect the requested conclusion.
 
 See the [archive notes](examples/guide.md) and [evidence ledger](examples/demo.py).
+
+For a disputed estimate, inspect provenance and the missing population before combining evidence. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
