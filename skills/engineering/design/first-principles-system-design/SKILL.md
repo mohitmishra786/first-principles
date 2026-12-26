@@ -13,3 +13,5 @@ Start with the externally visible contract. Define the unit of work, arrival pat
 4. Return the simplest viable design, assumptions, explicit trade-off and a load or failure test that could overturn it. Stop when the boundary for adding complexity is clear.
 
 See the [recovery design](examples/guide.md) and [capacity model](examples/demo.py).
+
+For skewed load or failure-domain requirements, check per-partition budgets and what each acknowledgement survives. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
