@@ -9,14 +9,14 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [x] code-reading
 - [x] codebase-understanding
 - [x] system-design
-- [ ] debugging
+- [x] debugging
 - [ ] optimization
 - [ ] code-review
 - [ ] Behavioral evaluation and limitations
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — system-design verified. Next action — isolate a failure by varying state lifetime.
+Current state — debugging verified. Next action — measure equivalent work with and without indexing.
 
 ## Evidence by checkpoint
 
@@ -40,3 +40,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **codebase-understanding** after cb14dc3 · focused 5 passed · CLI copy passed · 29 PASS | 0 FAIL | 0 SKIP
 
 - **system-design** after ef73d4f · focused 5 passed · CLI copy passed · 32 PASS | 0 FAIL | 0 SKIP
+
+- **debugging** after a9d000f · focused 5 passed · CLI copy passed · 35 PASS | 0 FAIL | 0 SKIP

@@ -32,6 +32,7 @@ python3 skills/engineering/research/first-principles-technical-research/examples
 - [first-principles-code-reading](skills/engineering/comprehension/first-principles-code-reading/SKILL.md) · [Trace a single routine](skills/engineering/comprehension/first-principles-code-reading/examples/guide.md)
 - [first-principles-codebase-understanding](skills/engineering/comprehension/first-principles-codebase-understanding/SKILL.md) · [Follow a request across modules](skills/engineering/comprehension/first-principles-codebase-understanding/examples/guide.md)
 - [first-principles-system-design](skills/engineering/design/first-principles-system-design/SKILL.md) · [Size for recovery](skills/engineering/design/first-principles-system-design/examples/guide.md)
+- [first-principles-debugging](skills/engineering/diagnostics/first-principles-debugging/SKILL.md) · [Isolate a state leak](skills/engineering/diagnostics/first-principles-debugging/examples/guide.md)
 
 ## Check the examples
 

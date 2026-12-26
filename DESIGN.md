@@ -93,3 +93,7 @@ Reading submit alone yields a 202 and no writer. Changing one runtime binding re
 ## Size for recovery
 
 A working queue by itself cannot tell us how many consumers meet a recovery deadline. One connection required 150 seconds, two required 30. A shared limit of 9 MB/s reverses that recommendation. This is a bound under constant rates, with durability decided separately.
+
+## Isolate a state leak
+
+A trace of a single ticket creation hides the failure. Two creations and two identity probes distinguish shared dictionaries from shared child lists. Copying the list eliminated the leak and retained the default tag. Mutable elements would require a deeper contract.
