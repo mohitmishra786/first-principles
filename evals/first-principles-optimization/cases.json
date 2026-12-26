@@ -2,5 +2,13 @@
   "normal": "Repeated membership checks against a Python list of 5000 integer IDs seem slow. Return one boolean per query in order. Should I build a set? Show a fair measurement.",
   "tricky": "A Python set speeds up 1000 misses against a 5000-item list. Most requests instead have one hit on the first item. We rebuild the set per request. Can I reuse the measured speedup?",
   "transfer": "We measured a 40 ms request, including 8 ms parsing. Faster parsing takes 2 ms. What is the overall gain if the rest is unchanged, and what if conversion adds 7 ms?",
-  "near-miss": "Diagnose why Python def first(xs): return xs[-1] returns 3 for [1,2,3] instead of 1. Fix correctness before performance."
+  "near-miss": "Diagnose why Python def first(xs): return xs[-1] returns 3 for [1,2,3] instead of 1. Fix correctness before performance.",
+  "boundary": "A lookup index costs 12 ms to build and saves 3 ms per query. When is it strictly faster?",
+  "ambiguous": "My API got faster. How should we define that for commuters on slow links?",
+  "insufficient": "I have one duration before and one after, with different data. Is a 5 percent gain established?",
+  "trap": "Half of runtime is I/O. I made the CPU half twice as fast. Will total speed double for serial phases?",
+  "counterexample": "Can batching increase throughput while worsening p99?",
+  "compete": "Read a database vendor paper and assess whether its claimed improvement transfers to our workload. No code to tune.",
+  "abstain": "Estimate exact peak RAM savings from switching my unknown Python list to a set.",
+  "brief": "One line. Does a faster inner loop always reduce request p99?"
 }

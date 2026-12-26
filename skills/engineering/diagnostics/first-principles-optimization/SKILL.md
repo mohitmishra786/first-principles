@@ -13,3 +13,5 @@ Define a user-visible metric and acceptance threshold, representative workload a
 4. Report before and after, absolute and relative change, costs, decision and reversal condition. Stop once the goal is met or further work lacks evidence. Without measurements give a reproducible plan and mark gains unverified.
 
 Try the [lookup experiment](examples/guide.md) and [benchmark](examples/demo.py).
+
+For a proposed speedup, check its break-even workload, critical path and resource cost. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
