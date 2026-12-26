@@ -2,5 +2,13 @@
   "normal": "My Python function def add(x, items=[]): items.append(x); return items passes each test alone, but the second call sees an earlier item. Find the cause and show a regression test.",
   "tricky": "Python def add(x, items=[]): items.append(x); return items leaks state across calls. Can I fix it with items = items or [] before append? An explicitly passed empty list must be updated in place.",
   "transfer": "With groups = dict.fromkeys(['red','blue'], []), groups['red'].append(1) changes blue too. Is the interpreter reusing a default argument? Isolate the cause and fix it.",
-  "near-miss": "Explain the working Python expression [x*x for x in range(4) if x%2] in plain language. No fix requested."
+  "near-miss": "Explain the working Python expression [x*x for x in range(4) if x%2] in plain language. No fix requested.",
+  "boundary": "Python def head(xs): return xs[0] raises IndexError only on empty input. Contract requires None there. Show the narrow fix.",
+  "ambiguous": "The UI sometimes says saved while refresh loses changes. What should I inspect first?",
+  "insufficient": "Our job failed once last week and logs expired. What caused it?",
+  "trap": "A flaky test passes after adding sleep. Does that confirm the bug is fixed?",
+  "counterexample": "Can logging make a race disappear? Give a reproducible way to test the hypothesis.",
+  "compete": "My function is correct but slow. Compare a new index fairly.",
+  "abstain": "Can you guarantee zero future failures from 100 green reruns of an intermittent bug?",
+  "brief": "One sentence. Which state should I compare first between successful and failing runs?"
 }

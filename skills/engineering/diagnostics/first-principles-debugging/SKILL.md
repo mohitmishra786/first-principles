@@ -13,3 +13,5 @@ Establish expected behavior from the contract, then record actual behavior, revi
 4. Report reproduction, evidence, cause, patch and regression results. Stop at the strongest supported claim. If uncertain, name the next observation that would separate the remaining hypotheses.
 
 Try the [leak investigation](examples/guide.md) and [before and after](examples/demo.py).
+
+For intermittent failures, force a competing schedule and check whether instrumentation perturbs it. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
