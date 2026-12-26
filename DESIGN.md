@@ -77,3 +77,7 @@ An engineering decision threshold cannot prove a universal necessity. Two rooms 
 ## Reconcile conflicting sources
 
 The cache skill tests a workload hypothesis. The archive question needs lineage, definitions and explicit supersession. Two reports collapsed to one root, while two independent survey counts stayed unresolved. The ledger assumes correct coding and cannot authenticate a source.
+
+## Teach for transfer
+
+A witness can refute a shortcut without teaching when to use it. Equal exposures masked the error, unequal ones separated 75% from 90%. Moving to speed tests whether the learner can recover the denominator. Correct arithmetic verifies the material only.

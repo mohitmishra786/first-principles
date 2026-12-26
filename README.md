@@ -28,6 +28,7 @@ python3 skills/engineering/research/first-principles-technical-research/examples
 - [first-principles-building](skills/engineering/construction/first-principles-building/SKILL.md) · [Reject a full queue without losing jobs](skills/engineering/construction/first-principles-building/examples/contract.md)
 - [first-principles-thinking](skills/foundations/reasoning/first-principles-thinking/SKILL.md) · [Test necessity](skills/foundations/reasoning/first-principles-thinking/examples/guide.md)
 - [first-principles-research](skills/foundations/research/first-principles-research/SKILL.md) · [Reconcile conflicting sources](skills/foundations/research/first-principles-research/examples/guide.md)
+- [first-principles-learning](skills/foundations/learning/first-principles-learning/SKILL.md) · [Teach for transfer](skills/foundations/learning/first-principles-learning/examples/guide.md)
 
 ## Check the examples
 
