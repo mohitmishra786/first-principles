@@ -13,10 +13,20 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [x] optimization
 - [x] code-review
 - [x] Behavioral evaluation and limitations
-- [ ] Full review, documentation and clean checkout
-- [ ] Push and check hosted CI
+- [x] Full review, documentation and clean checkout
+- [x] Push and check hosted CI
 
-Current state — all 13 implementations verified at `3458575` in [Actions](https://github.com/mohitmishra786/first-principles/actions/runs/51991896601). Documentation is in final verification. Next action — run the strict suite from a clean checkout and verify the delivery commit.
+Current state — all four waves complete. The full implementation passed
+[Actions](https://github.com/mohitmishra786/first-principles/actions/runs/51991896601)
+at `3458575`. The catalog and full tree at `5eff971` passed the clean-clone
+suite and 13 isolated installs. This final checkpoint changes only this file.
+Use `git rev-parse HEAD` and `gh run list --commit "$(git rev-parse HEAD)"`
+to identify the delivery commit and its [hosted result](https://github.com/mohitmishra786/first-principles/actions?query=branch%3Afeature%2Fwaves-2-4).
+
+No implementation work remains. The open evidence gap is independent
+human-scored review. With isolated, authenticated sessions available, the
+exact first action is `python3 tools/eval.py prepare --skill first-principles-reading-c --case transfer`.
+Follow the [review procedure](evals/README.md) and keep routing trials separate.
 
 ## Evidence by checkpoint
 
