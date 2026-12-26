@@ -12,17 +12,25 @@ belong in the ignored `.runs/` directory.
    the checkout. Use `--parent /path/to/clean/directory` to choose a different
    existing parent. The tool rejects common inherited instruction and skill
    locations. This check alone cannot prove isolation.
-2. Open **only** the indicated project per session and send its task.txt verbatim.
+2. Staging folders are mutually readable on a shared host. Never run candidates
+   there. Transfer each corresponding ZIP separately as task.zip to a fresh
+   isolated machine or VM. Unpack into /task preserving hidden paths. Expose
+   only that candidate's files. Send task.txt verbatim.
    Use clean profiles with the same model, reasoning effort, tool permissions,
    task files, time budget and no history, global project skills or custom rules.
-   Prefer separate sandboxes that cannot see the checkout, other session or
+   Require separate sandboxes that cannot see the checkout, other session or
    review files. Check the available skills in each session. Baseline has no
    project skill. Treatment has the target leaf, including its teaching
    examples. No evaluation keys or condition labels belong in either workspace.
    Explicit mode adds only the target invocation to the treatment prompt.
 3. Save the unedited final answers (including code needed to judge them) at the
    two printed paths. In the trial's session.json fill model, effort, tools and
-   budget with strings. Set real, isolated and matched to true only when verified.
+   budget with strings. Record model_version or unknown, environment
+   (client build, OS, profile and relevant settings) and reviewer (human,
+   automated or model). Record the actual isolation checks in isolation_evidence.
+   Verify the other candidate and reviewer directories cannot be read. Keep
+   optional tool_calls, tokens and elapsed_ms null unless observed, otherwise
+   use nonnegative integers. Never paste secrets or raw command logs. Set real, isolated and matched to true only when verified.
    Leave synthetic false. Leave activation unknown unless session evidence, such
    as an invocation trace, supports yes or no. Record that evidence. An answer
    that sounds similar is insufficient. Record elapsed time to a usable result
@@ -31,7 +39,7 @@ belong in the ignored `.runs/` directory.
    replacing TRIAL_ID. The coordinator keeps key.json private. Give a human
    reviewer only review/, the natural prompt and the rubric. The wording of
    some answers can reveal the condition. Note that limitation. For A and B
-   edit review/scores.json with integer scores, three booleans and a list of
+   edit review/scores.json with anchored ratings, boolean flags and a list of
    quoted or directly checkable reasons for critical errors. Leave the list
    empty for none. Use null for unscored fields.
 5. After scoring run `python3 tools/eval.py report --skill first-principles-reading-c`.
@@ -68,9 +76,21 @@ double-counting the quality of a single explanation.
   procedure. Rate the output even if actual activation is unknown. Report
   a false activation only with direct evidence of invocation on a near miss.
 
-New reviews require these fields on both cards. Older matched cards without
-reasoning and overbuilt retain the original score and show unknown for those
-dimensions. Score transfer separately from examples and distinguish a new
+Also record the following independent observations on both cards.
+
+| Field | 0 | 1 | 2 |
+| --- | --- | --- | --- |
+| assumptions | Treats unknown as fact | Mentions uncertainty | Names the deciding condition and its effect |
+| adherence | Violates a key requirement | Minor format slip | Obeys all explicit constraints |
+| transfer | Repeats a failed shortcut | Adapts only part of the rule | Handles the new setting and its boundary |
+
+Use the string `na` for an inapplicable auxiliary rating, never for missing
+evidence. Mark completed only when the requested deliverable is present.
+Mark unsupported for any consequential claim without sufficient evidence.
+Critical failures require a specific quotation or check. No auxiliary
+rating adds weight to the original score. Record only visible evidence.
+Historical sessions lacking revisions are listed individually as unknown
+and inconclusive. Existing cards remain readable without backfilling ratings. Score transfer separately from examples and distinguish a new
 domain from a simple substitution of values.
 
 For editing-only cases, preserving meaning or tokens demonstrates the
@@ -94,8 +114,12 @@ in temporary storage. Real reports exclude them.
 ## Interpreting comparisons
 
 Record the revision and trial protocol alongside the private trial, including
-which capabilities are enabled. Do not group incompatible settings or edited
-prompts as repeats. Archive each cohort outside .runs before switching. A
+which capabilities are enabled. Cohorts separate model and version, effort, tools, budget, environment,
+reviewer type, case and mode. Content hashes cover the installed files,
+natural prompt, key and scoring guide. Keep generated hashes unchanged.
+Unknown versions produce singletons. A claim of isolation is a reviewer
+attestation, not a guarantee provided by the ZIP format. If settings or
+separation cannot be confirmed, leave matched or isolated unset. A
 single win or tie cannot establish a general advantage. Inspect critical
 failures first. Compare the same transfer prompt across repeats, looking for
 a consistent gain in correctness or verification at acceptable complexity.

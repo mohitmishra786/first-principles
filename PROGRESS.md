@@ -12,6 +12,7 @@ All leaf changes also require a focused isolated example and CLI copy.
 Outstanding evidence — the Codex CLI reports a ChatGPT login but generation
 returns HTTP 401 and refresh fails. No confirmed effectiveness measurements.
 
-Next action — separate evaluation cohorts and add isolation checks.
+Next action — extend the case format and reject contaminated installs.
 
 - [x] Fast-forward and verify main, baseline 41 passes. Audit and workflow.
+- [x] Verified separate model and revision cohorts, missing metadata behavior, independent candidate archives and extended ratings. Host isolation still requires attestation.

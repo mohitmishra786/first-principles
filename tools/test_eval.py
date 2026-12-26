@@ -35,7 +35,7 @@ class Synthetic(unittest.TestCase):
         for side in runner.CONDITIONS:
             (trial / f"{side}.txt").write_text("SYNTHETIC " + side)
         meta = runner.read(trial / "session.json")
-        meta.update(dict.fromkeys(runner.SETTINGS, "synthetic"), synthetic=True, real=False,
+        meta.update(dict.fromkeys(runner.SETTINGS, "synthetic"), synthetic=True, real=False, reviewer="human", isolation_evidence="simulated",
                     isolated=True, matched=True)
         runner.save(trial / "session.json", meta)
         runner.blind(trial)
@@ -44,7 +44,8 @@ class Synthetic(unittest.TestCase):
         for label, side in runner.read(trial / "key.json").items():
             card = cards[label]
             card.update(dict.fromkeys(runner.DIMENSIONS, a if side == "baseline" else b),
-                        excessive=False, irrelevant=False, reasoning=1, overbuilt=False)
+                        excessive=False, irrelevant=False, reasoning=1, overbuilt=False,
+                        assumptions=2, adherence=2, transfer="na", unsupported=False, completed=True)
             if side == "treatment" and error is not None:
                 card["critical"] = [error]
         runner.save(path, cards)
@@ -55,7 +56,7 @@ class Synthetic(unittest.TestCase):
             self.fixture(*pair)
         self.assertFalse(runner.report(self.folder, check.C))
         self.assertIn("No paired model results yet.", self.out.getvalue())
-        counts = runner.report(self.folder, check.C, synthetic=True)["routing", "normal"]
+        counts, = runner.report(self.folder, check.C, synthetic=True).values()
         self.assertEqual(counts, dict(win=1, tie=1, loss=2, missing=1))
         self.assertIn("FAIL critical", self.out.getvalue())
 
@@ -126,12 +127,13 @@ class Synthetic(unittest.TestCase):
             runner.compare(trial, check.C, True)
 
     def test_all_public_inputs(self):
-        for name, leaf in check.inventory(self.root).items():
+        leaves = check.inventory(self.root)
+        for name, leaf in leaves.items():
             prompts = check.cases(self.root / "evals" / name)
             for case, prompt in prompts.items():
                 for mode in runner.MODES:
                     with self.subTest(skill=name, case=case, mode=mode):
-                        _, work = runner.prepare(self.root, name, case, mode, self.parent)
+                        _, work = runner.prepare(self.root, name, case, mode, self.parent, leaves=leaves)
                         base, target = sorted(work.iterdir(), key=lambda p: (p / ".agents").exists())
                         self.assertEqual([p.name for p in base.iterdir()], ["task.txt"])
                         self.assertEqual((base / "task.txt").read_text().strip(), prompt)
@@ -145,3 +147,64 @@ class Synthetic(unittest.TestCase):
                         self.assertEqual(expected, actual)
                         self.assertFalse(any(p.name in {"AGENTS.md", "cases.json", "rubric.md"}
                                              for p in actual))
+
+    def test_different_models_never_pool(self):
+        for model in ("one", "two"):
+            t = self.fixture(1, 2)
+            path = t / "session.json"
+            runner.save(path, dict(runner.read(path), model=model))
+        groups = runner.report(self.folder, check.C, True)
+        self.assertEqual(len(groups), 2)
+
+    def test_revision_and_protocol_boundaries(self):
+        t = self.fixture(1, 2)
+        m = runner.read(t / "session.json")
+        initial = runner.cohort(m, t)
+        for k in (*runner.SETTINGS, *runner.REVISIONS, "mode", "case"):
+            self.assertNotEqual(initial, runner.cohort(dict(m, **{k: "changed"}), t), k)
+        self.assertEqual(initial, runner.cohort(m, Path("another-trial")))
+        for unknown in ("unknown", "", None):
+            partial = dict(m, model_version=unknown)
+            self.assertNotEqual(runner.cohort(partial, t),
+                                runner.cohort(partial, Path("another-trial")))
+
+    def test_legacy_metadata(self):
+        t = self.fixture(2, 1)
+        path = t / "session.json"
+        m = runner.read(path)
+        old = {k: m[k] for k in ("skill", "case", "mode", "synthetic", "activation",
+                                 "real", "isolated", "matched", "model", "effort", "tools", "budget")}
+        runner.save(path, old)
+        self.assertEqual(runner.compare(t, check.C, True)[2], "inconclusive")
+        self.assertIn("unknown", runner.compare(t, check.C, True)[3])
+
+    def test_missing_evidence(self):
+        t = self.fixture(1, 2)
+        path = t / "session.json"
+        m = runner.read(path)
+        runner.save(path, dict(m, isolation_evidence=""))
+        self.assertEqual(runner.compare(t, check.C, True)[2], "inconclusive")
+
+    def test_archive_separation(self):
+        from zipfile import ZipFile
+        t = self.fixture(1, 1)
+        with ZipFile(t / "baseline.zip") as base, ZipFile(t / "treatment.zip") as target:
+            self.assertEqual(base.namelist(), ["task.txt"])
+            self.assertEqual(base.read("task.txt"), target.read("task.txt"))
+            for file in target.namelist():
+                self.assertTrue(file == "task.txt" or file.startswith(f".agents/skills/{check.C}/"))
+                self.assertNotIn(Path(file).name, {"AGENTS.md", "cases.json", "rubric.md", "key.json"})
+
+    def test_invalid_new_dimensions(self):
+        t = self.fixture(1, 2)
+        card = runner.read(t / "review/scores.json")["B"]
+        for field, bad in [("unsupported", 1), ("adherence", False), ("completed", 2),
+                           ("transfer", -1), ("assumptions", "strong")]:
+            with self.assertRaises(ValueError):
+                runner.score(dict(card, **{field: bad}))
+        path = t / "session.json"
+        m = runner.read(path)
+        m["metrics"]["baseline"]["tokens"] = -1
+        runner.save(path, m)
+        with self.assertRaisesRegex(ValueError, "tokens"):
+            runner.compare(t, check.C, True)
