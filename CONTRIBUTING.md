@@ -19,14 +19,19 @@ a leaf under multiple subjects.
    in the leaf, with external sources for optional verification. No symlinks,
    category skills, templates or evaluation keys in the installation.
 3. Register a fixed check in tools/check.py and link the leaf by name from
-   README.md. Check meaningful outputs and a transfer case. Never execute
+   README.md. For a Python demo, add its suffix to SCENARIOS and put
+   acceptance assertions in `tools/scenarios/<suffix>.py`. The harness first
+   runs examples/demo.py inside a copy of the leaf, then copies your test
+   alongside it. Never import a sibling skill. Use a dedicated runner for
+   a compiler or a different verification mechanism. Check meaningful outputs and a transfer case. Never execute
    commands from case data. Break a disposable copy to verify detection.
    Run `python3 tools/check.py --skill NAME` then `python3 tools/check.py --all --strict`.
    Review an attractive wrong explanation and an irrelevant request. Correct
    the mechanism, example or test that let an error through. Record commands,
    outcomes and uncertainty in [status](STATUS.md). Keep raw logs local.
-4. Check discovery separately with `npx skills add . --list` and compare
-   the catalog. See [CLI discovery rules](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md).
+4. Run `python3 tools/discovery.py --skill NAME` to compare discovery
+   with the catalog and verify the installed copy. Use the pinned CLI
+   1.12.2 on PATH or Node.js and npm via npx. See [CLI discovery rules](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md).
    Use fresh sessions for claims about answer quality.
 
 ## Metadata subset
@@ -55,3 +60,20 @@ reproduction command, relevant versions and a source or observation that would
 resolve the disagreement. Flag any incorrect decision the explanation could
 cause. Remove private code, identifying details and credentials. Send the
 report privately to the maintainer while the repository is private.
+
+## Beyond engineering
+
+Use `skills/<domain>/<family>/<unique-name>/`. For instance, a writing
+skill might belong in writing/editing if its decision turns on preserving a
+quotation while cutting prose. Start with an actual passage you have rights
+to use, a change that preserves meaning and one that silently changes the
+attribution. Check the quotation mechanically and leave interpretation to
+a human reviewer. For science/research, define the observation, source,
+uncertainty and evidence needed to reverse the conclusion. Keep fixtures
+small, offline and safe to redistribute. State which judgments cannot be
+automated. Choose foundations only when a contrasting case in another
+domain demonstrates the same transferable mechanism.
+
+Keep the public case IDs stable and avoid dependent follow-up prompts.
+Never treat a second domain label alone as grounds to duplicate a skill.
+Before public reuse, confirm licensing and rights with the owner.

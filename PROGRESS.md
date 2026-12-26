@@ -1,6 +1,6 @@
 # Delivery checklist
 
-Base verified locally and in [Actions](https://github.com/mohitmishra786/first-principles/actions/runs/51988840989) at `266d49f` on feature/wave-1. Work continues on feature/waves-2-4. Each checked skill includes its rubric, a worked example, boundary and transfer checks, isolated installation and strict regression run.
+Base verified locally and in [Actions](https://github.com/mohitmishra786/first-principles/actions/runs/51988840989) at `266d49f` on feature/wave-1. Delivery branch is feature/waves-2-4. Each checked skill includes its rubric, a worked example, boundary and transfer checks, isolated installation and strict regression run.
 
 - [x] Wave 1 recheck, 14 passed
 - [x] thinking
@@ -16,7 +16,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — behavioral harness verified. Next action — repeat the metadata exercise and review final documentation.
+Current state — all 13 implementations verified at `3458575` in [Actions](https://github.com/mohitmishra786/first-principles/actions/runs/51991896601). Documentation is in final verification. Next action — run the strict suite from a clean checkout and verify the delivery commit.
 
 ## Evidence by checkpoint
 
