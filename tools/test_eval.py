@@ -151,12 +151,18 @@ class Synthetic(unittest.TestCase):
                                              for p in actual))
 
     def test_different_models_never_pool(self):
-        for model in ("one", "two"):
+        members = {"one": [], "two": []}
+        for model in ("one", "two", "one"):
             t = self.fixture(1, 2)
+            members[model].append(t.name)
             path = t / "session.json"
             runner.save(path, dict(runner.read(path), model=model))
         groups = runner.report(self.folder, check.C, True)
         self.assertEqual(len(groups), 2)
+        summaries = self.out.getvalue().split("  cohort ")[1:]
+        for model, trials in members.items():
+            summary, = [s for s in summaries if f"'model': '{model}'" in s]
+            self.assertEqual(summary.splitlines()[1].split(), ["trials", *sorted(trials)])
 
     def test_revision_and_protocol_boundaries(self):
         t = self.fixture(1, 2)

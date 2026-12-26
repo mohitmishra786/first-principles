@@ -36,3 +36,4 @@ Next action — finish the expansion criteria and review the collection from six
 - [x] Verified the original Amdahl paper identifier and made the derivation independent of unavailable publisher full text.
 - [x] Rejected three contradictory evidence patterns that could previously be counted as wins. Verified separate Linux mounts for both C conditions in both modes. CLI refresh still failed before inference.
 - [x] Measured all packaged text with o200k_base, verified the catalog links to all 13 decision guides and documented installation evidence separately from runtime support.
+- [x] Linked each cohort summary to its trial IDs. Reproduced the ambiguity with three trials across two models and verified membership after the fix.

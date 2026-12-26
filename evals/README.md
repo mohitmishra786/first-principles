@@ -47,8 +47,9 @@ belong in the ignored `.runs/` directory.
    A critical error fails even a high-scoring answer and loses to any answer
    without one. Two failures tie as failures. Otherwise higher total wins.
    Missing ratings stay unpaired. Unconfirmed matching or isolation makes a
-   pair inconclusive. Inspect dimensions and flags separately. Counts split
-   by case and mode distinguish repeated trials from single comparisons.
+   pair inconclusive. Inspect dimensions and flags separately. Each cohort summary
+   lists its trial IDs. Use them to trace counts back to individual ratings
+   and distinguish repeated trials from single comparisons.
    Each treatment outcome compares to its own matched baseline. The printed
    words field counts whitespace-separated tokens, including code and markup.
    Use it for inspection only. Shorter answers can still omit the decisive fact.

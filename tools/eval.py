@@ -244,6 +244,7 @@ def compare(trial, name, synthetic=False):
 
 def report(folder, name, synthetic=False):
     groups = collections.defaultdict(collections.Counter)
+    members = collections.defaultdict(list)
     for trial in sorted(folder.glob("trial-*")):
         try:
             result = compare(trial, name, synthetic)
@@ -253,6 +254,7 @@ def report(folder, name, synthetic=False):
             mode, case, status, detail = result
             key = cohort(read(trial / "session.json"), trial)
             groups[key][status] += 1
+            members[key].append(trial.name)
             print(trial.name, mode, case, status, detail)
     paired = 0
     for key, counts in groups.items():
@@ -262,6 +264,7 @@ def report(folder, name, synthetic=False):
         print(mode, case, "repeated" if completed > 1 else "single" if completed else "unpaired",
               " ".join(f"{k}={counts[k]}" for k in ("win", "tie", "loss", "missing", "inconclusive")))
         print("  cohort", dict(zip((*SETTINGS, *REVISIONS, "unpooled_trial"), settings)))
+        print("  trials", *members[key])
     public = cases(ROOT / "evals" / name)
     for mode in MODES:
         absent = [c for c in public if not any(k[:2] == (mode, c) for k in groups)]
