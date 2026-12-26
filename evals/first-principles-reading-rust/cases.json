@@ -2,5 +2,13 @@
   "normal": "In Rust 2021 inside main I have let mut s=String::from(\"hi\"); let r=&s; println!(\"{r}\"); s.push_str(\"!\"); println!(\"{s}\");. Why does moving the print of r below push_str prevent compilation?",
   "tricky": "In Rust 2021, can I keep using r here? let mut s=String::from(\"a\"); let r=&s; let t=r; println!(\"{r}\"); s.push_str(\"b\"); println!(\"{t}\"); Explain briefly and keep the final print of the updated text.",
   "transfer": "What happens in Rust with let x=String::from(\"go\"); let y=x; println!(\"{x} {y}\"); compared with let x=7_i32; let y=x; println!(\"{x} {y}\");? I need to keep reading both names.",
-  "near-miss": "Only format this Rust code. fn main(){let x=7;println!(\"{x}\");}"
+  "near-miss": "Only format this Rust code. fn main(){let x=7;println!(\"{x}\");}",
+  "boundary": "Rust RefCell holds an i32. I keep a borrow() guard in scope then call try_borrow_mut(). What happens before and after drop(guard)?",
+  "ambiguous": "Does Rust let y=x always copy x? No type is given.",
+  "insufficient": "My Rust iterator unexpectedly owns values. Can you identify which adapter moved them without source or types?",
+  "trap": "Will wrapping Rc<RefCell<u32>> in Arc alone make it usable by spawned threads?",
+  "counterexample": "Does a lifetime annotation make a reference to a function-local String safe to return in Rust?",
+  "compete": "Rust fn f(x: Option<String>) uses if let Some(s)=x then prints x. Why can x no longer be printed on that branch?",
+  "abstain": "Can I unwrap every Result returned by a production file reader without knowing its failure contract?",
+  "brief": "In one line does iterating a Vec with .iter() consume the Vec?"
 }

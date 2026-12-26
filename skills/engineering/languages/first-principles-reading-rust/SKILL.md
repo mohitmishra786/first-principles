@@ -25,3 +25,5 @@ Ask for the minimal excerpt or diagnostic only if it would change the analysis.
 
 See the [trace](examples/trace.md), [accepted program](examples/before.rs)
 and [intentional conflict](examples/after.rs).
+
+When a borrow ends later than expected, look for guards, captures, generic bounds and suspension points. [Decision guide](references/decisions.md) · [Experiment](examples/ledger.rs).

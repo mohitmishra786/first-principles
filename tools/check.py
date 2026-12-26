@@ -173,6 +173,8 @@ def check_rust(d):
         raise Missing("need rustc supporting edition 2021 and captured format arguments")
     run(d, "rustc", "--edition=2021", "before.rs", "-o", "before")
     output(d, "tea\ntea!", "./before")
+    run(d, "rustc", "--edition=2021", "ledger.rs", "-o", "ledger")
+    output(d, "busy\n6", "./ledger")
     rust_error(d, "after.rs", "E0502")
     source = d / "variation.rs"
     source.write_text('fn main(){let mut s=String::from("a");let r=&s;let t=r;'
