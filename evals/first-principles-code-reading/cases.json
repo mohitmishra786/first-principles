@@ -2,5 +2,13 @@
   "normal": "Explain Python def collect(xs): out=[] followed by a loop over xs that breaks on None, continues on x < 0, otherwise appends x, then returns out. What is returned for [-1,0,2,None,4]?",
   "tricky": "In Python seen starts as []. log(x) appends x to seen and returns x. Evaluate all(log(x) for x in [1,0,2]). What is seen and what is returned? Repeat with fresh state and empty input.",
   "transfer": "In Python, a function runs try: return items then finally: items.append(3). Starting from items=[1], what does the caller observe and why? What if finally rebinds items instead?",
-  "near-miss": "An HTTP router publishes IDs to a worker, and only the worker invokes db.save. Trace which component writes a record across those modules."
+  "near-miss": "An HTTP router publishes IDs to a worker, and only the worker invokes db.save. Trace which component writes a record across those modules.",
+  "boundary": "Python def total(n): return 0 if n==0 else n+total(n-1). Trace total(0).",
+  "ambiguous": "For Python return handler(value), which exception will the function raise?",
+  "insufficient": "Python threads both read count=0 then each writes its earlier read plus one. Can I infer a general ordering from this log?",
+  "trap": "Python try raises ValueError but finally executes return 7. Which reaches the caller?",
+  "counterexample": "Does creating a Python generator immediately run a print before its first yield?",
+  "compete": "A Rust iterator moved my String. Explain why the later borrow fails.",
+  "abstain": "Can you promise termination for f(n) calling f(n-1) until n equals zero for any Python integer?",
+  "brief": "Python one line. What is the value of 0 or 5?"
 }

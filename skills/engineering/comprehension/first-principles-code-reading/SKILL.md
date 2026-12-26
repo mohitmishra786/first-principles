@@ -13,3 +13,5 @@ Start with the input, language semantics and the observable the reader cares abo
 - Stop at the routine boundary unless hidden behavior controls the answer. Identify the exact missing contract in that case.
 
 See [short-circuit tracing](examples/guide.md) and [source](examples/demo.py).
+
+For suspended work or nested calls, record the next continuation and cleanup owner. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
