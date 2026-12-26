@@ -2,5 +2,13 @@
   "normal": "router.py maps POST /export to api.create. create calls bus.send('make', id) then returns 202. startup binds 'make' to worker.run which calls db.insert(id). When can I expect a row? Trace the boundaries.",
   "tricky": "A handler named save exists, but production startup binds the save topic to audit.record and tests bind it to store.write. Which implementation handles a production message? Can I claim a DB write?",
   "transfer": "On a cache hit, get_user returns before the repository call. On a miss it calls repo.load then cache.put. Where should I instrument to count all requests versus DB reads, and what changes on load failure?",
-  "near-miss": "Only explain short-circuit evaluation in this Python expression, False and probe(). Does probe run?"
+  "near-miss": "Only explain short-circuit evaluation in this Python expression, False and probe(). Does probe run?",
+  "boundary": "Two deliveries of event E reach insert_once(E) backed by a unique key and ON CONFLICT DO NOTHING. How many rows start from an empty table if one insert commits?",
+  "ambiguous": "Docs show a direct write but startup can choose async mode. Which path is active?",
+  "insufficient": "A trace shows enqueue but no consumer spans. Can I conclude no work ran?",
+  "trap": "An ORM flush logged INSERT then transaction rolled back. Another connection reads at READ COMMITTED. Can it see that row from this transaction?",
+  "counterexample": "Can two modules be coupled without importing each other? Use an event producer and consumer.",
+  "compete": "Given no implementation yet, choose storage for acknowledged uploads that survive machine loss.",
+  "abstain": "No repository or traces are available. Name the exact production file that handles our refunds.",
+  "brief": "One sentence. Does HTTP 202 alone confirm a completed export?"
 }

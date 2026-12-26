@@ -13,3 +13,5 @@ Anchor the question in a revision, deployment mode, concrete input and observabl
 4. Return a compact, cited path, the owner of the effect, a reproducible probe and any unconfirmed edge. Stop at the requested observable or first unsupported hop. Avoid an unrelated directory tour.
 
 Read the [walkthrough](examples/guide.md), [wiring](examples/demo.py), [publisher](examples/api.py) and [consumer](examples/worker.py).
+
+For async work, verify the point of durable effect and look for implicit coupling through keys or schemas. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
