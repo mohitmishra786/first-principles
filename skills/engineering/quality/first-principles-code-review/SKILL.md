@@ -13,3 +13,5 @@ Identify base and proposed revisions, affected callers, invariants and intention
 4. Stop after supported findings and residual risks. If none are established, state the reviewed scope and checks. Keep style preferences and hypothetical concerns out of the defect list.
 
 Read the [review](examples/guide.md), [base](examples/base.py), [patch result](examples/proposed.py) and [comparison](examples/demo.py).
+
+When a patch looks equivalent on successful input, check exceptional exits, old callers and concurrent use. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
