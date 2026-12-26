@@ -29,6 +29,7 @@ python3 skills/engineering/research/first-principles-technical-research/examples
 - [first-principles-thinking](skills/foundations/reasoning/first-principles-thinking/SKILL.md) · [Test necessity](skills/foundations/reasoning/first-principles-thinking/examples/guide.md)
 - [first-principles-research](skills/foundations/research/first-principles-research/SKILL.md) · [Reconcile conflicting sources](skills/foundations/research/first-principles-research/examples/guide.md)
 - [first-principles-learning](skills/foundations/learning/first-principles-learning/SKILL.md) · [Teach for transfer](skills/foundations/learning/first-principles-learning/examples/guide.md)
+- [first-principles-code-reading](skills/engineering/comprehension/first-principles-code-reading/SKILL.md) · [Trace a single routine](skills/engineering/comprehension/first-principles-code-reading/examples/guide.md)
 
 ## Check the examples
 

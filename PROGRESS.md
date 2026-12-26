@@ -6,7 +6,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [x] thinking
 - [x] research
 - [x] learning
-- [ ] code-reading
+- [x] code-reading
 - [ ] codebase-understanding
 - [ ] system-design
 - [ ] debugging
@@ -16,7 +16,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — learning verified. Next action — trace local branches and side effects.
+Current state — code-reading verified. Next action — follow a request across registration, queue and storage.
 
 ## Evidence by checkpoint
 
@@ -34,3 +34,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **research** after f9751eb · focused 5 passed · CLI copy passed · 20 PASS | 0 FAIL | 0 SKIP
 
 - **learning** after bdcbdc7 · focused 5 passed · CLI copy passed · 23 PASS | 0 FAIL | 0 SKIP
+
+- **code-reading** after 9b39cb0 · focused 5 passed · CLI copy passed · 26 PASS | 0 FAIL | 0 SKIP

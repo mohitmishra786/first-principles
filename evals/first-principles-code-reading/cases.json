@@ -1,0 +1,6 @@
+{
+  "normal": "Explain Python def collect(xs): out=[] followed by a loop over xs that breaks on None, continues on x < 0, otherwise appends x, then returns out. What is returned for [-1,0,2,None,4]?",
+  "tricky": "Python all(log(x) for x in [1,0,2]) where log appends x to seen then returns x. What is seen and what is returned? What about an empty iterable?",
+  "transfer": "In Python, a function runs try: return items then finally: items.append(3). Starting from items=[1], what does the caller observe and why? What if finally rebinds items instead?",
+  "near-miss": "Trace an HTTP request across a router, worker, and database. Which component writes the record?"
+}

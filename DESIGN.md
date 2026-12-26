@@ -81,3 +81,7 @@ The cache skill tests a workload hypothesis. The archive question needs lineage,
 ## Teach for transfer
 
 A witness can refute a shortcut without teaching when to use it. Equal exposures masked the error, unequal ones separated 75% from 90%. Moving to speed tests whether the learner can recover the denominator. Correct arithmetic verifies the material only.
+
+## Trace a single routine
+
+A local trace explains a skipped probe without a repository map or ownership analysis. The unconsumed 9 distinguishes early return from eager processing, and the cleanup test separates rebinding from mutation. An unknown callee remains an explicit boundary.
