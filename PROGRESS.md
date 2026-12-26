@@ -32,3 +32,4 @@ Next action — verify the private install matrix, source links and final review
 - [x] code-review · 12 cases, isolated CLI copy, experiment and strict regression suite · Review exceptional exits, resource ownership and compatibility
 - [x] Enforce all 156 prompts, cross-skill uniqueness, scored rows and nonempty resources.
 - [x] Added a separate npm installation job on main pushes and pull requests. Toolchains and authentication are separate from offline checking.
+- [x] Both jobs passed [on main](https://github.com/mohitmishra786/first-principles/actions/runs/51995224044). Verified learning abstracts in Europe PMC and linked the accessible records after publisher redirects returned 403.

@@ -12,4 +12,4 @@ Later, without the worked example, ask whether adding two simultaneous server ra
 
 ## Evidence limits
 
-[Roediger and Karpicke, Test-enhanced learning, 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x), experiments 1–2, reports a delayed recall benefit for studied passages. [Butler, Repeated testing, 2010](https://doi.org/10.1037/a0019902), experiment 3, examined cross-domain inferential transfer. These abstract-level findings motivate retrieval probes. They cannot predict an individual's progress or prescribe a universal review interval.
+[Roediger and Karpicke, Test-enhanced learning, 2006](https://europepmc.org/article/MED/16507066), experiments 1–2, reports a delayed recall benefit for studied passages. [Butler, Repeated testing, 2010](https://europepmc.org/article/MED/20804289), experiment 3, examined cross-domain inferential transfer. These abstract-level findings motivate retrieval probes. They cannot predict an individual's progress or prescribe a universal review interval.
