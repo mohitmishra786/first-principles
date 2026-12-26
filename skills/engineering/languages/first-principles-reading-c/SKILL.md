@@ -27,3 +27,5 @@ For a direct question, lead with the result and decisive store. Use a table
 only if it helps track changing targets. For a learner show a short trace
 and, if useful, vary one target. Stop once the requested outcome and its
 limits are clear.
+
+For arrays, structs, allocation or build failures, separate portable rules from target-specific evidence. [Decision guide](references/decisions.md) · [Experiment](examples/buffer.c).

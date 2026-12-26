@@ -133,6 +133,8 @@ def check_c(d):
     if not compiler:
         raise Missing("need a C17 compiler")
     flags = (compiler, "-std=c17", "-Wall", "-Wextra", "-Wpedantic", "-Werror")
+    run(d, *flags, "buffer.c", "-o", "buffer")
+    output(d, "3 42", "./buffer")
     run(d, *flags, "swap.c", "-o", "swap")
     output(d, "distinct 7 2\nsame 7 2", "./swap")
     (d / "transfer.c").write_text("""

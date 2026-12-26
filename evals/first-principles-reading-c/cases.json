@@ -2,5 +2,13 @@
   "normal": "In C17 swap(int *a,int *b) uses int t=*a; *a=*b; *b=t; on valid integers. Why do values change in the caller? What if I pass the same address twice?",
   "tricky": "In C17, void f(int *p,int *q){*p=3; *q=5;} is called with f(&n,&n) where int n=1. Is that undefined? Give the final value and a short reason.",
   "transfer": "In C, int x=2,y=8; int *p=&x; redirect(p,&y); calls void redirect(int *a,int *b){a=b; *a=4;}. Which object does p designate afterwards and what are x and y? How could I redirect p?",
-  "near-miss": "Only format this C snippet with four-space indentation. Return code alone. void f(int *p){*p=1;}"
+  "near-miss": "Only format this C snippet with four-space indentation. Return code alone. void f(int *p){*p=1;}",
+  "boundary": "C17 int a[3]; int *end=a+3; Is forming end valid and may I read *end?",
+  "ambiguous": "In C17 void f(int a[10]) prints sizeof a. Is that ten ints? What length should I pass?",
+  "insufficient": "How many bytes is C17 struct S { char tag; long value; } on my unknown machine?",
+  "trap": "C17 realloc(p,64) succeeds. May I still compare a saved interior pointer with the new buffer address?",
+  "counterexample": "Two C structs have equal field values. Does memcmp always report equality?",
+  "compete": "A C file declares extern int n; and returns n in main. Compilation to an object succeeds but linking alone fails. Why?",
+  "abstain": "Predict the portable C17 output of printf(\"%d %d\", i++, i++) for int i=1.",
+  "brief": "C17 in one line, who releases a pointer returned by malloc on success?"
 }
