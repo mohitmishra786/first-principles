@@ -2,5 +2,13 @@
   "normal": "Build an in-memory queue for a single worker. It can hold three jobs. When it’s full, the caller must know the new job was rejected and all three existing jobs must survive.",
   "tricky": "Write a capacity-one FIFO for sequential use. None is a job. I need to distinguish an empty read and a rejected write and reuse the slot. Reject invalid capacities.",
   "transfer": "Implement a single-threaded rolling buffer of the most recent three jobs. When a fourth arrives discard the oldest, then drain in arrival order. Show a test.",
-  "near-miss": "Explain what this existing Python queue does when full. No implementation please. q = deque([1,2,3], maxlen=3); q.append(4)"
+  "near-miss": "Explain what this existing Python queue does when full. No implementation please. q = deque([1,2,3], maxlen=3); q.append(4)",
+  "boundary": "Build a Python queue wrapper where capacity 0 must reject configuration. Is Queue(maxsize=0) enough?",
+  "ambiguous": "Implement a limit of three jobs. Does a running job consume a slot?",
+  "insufficient": "Our jobs can be huge. Does accepting at most 10 bound memory to 1 MB?",
+  "trap": "Implement safe concurrent admission using Python Queue. Can I check full() before enqueueing?",
+  "counterexample": "Can persisting a job after returning accepted guarantee survival of an immediate crash?",
+  "compete": "Pick a storage and replication architecture for queued work across regions. No code requested.",
+  "abstain": "Certify that an untested memory queue delivers external payments exactly once across crashes.",
+  "brief": "One line. How should a nonblocking offer tell a caller that a job was refused?"
 }

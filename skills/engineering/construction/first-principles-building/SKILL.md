@@ -24,3 +24,5 @@ toward capacity, permitted data loss, parallel callers or survival after restart
 
 See the [queue contract](examples/contract.md), [implementation](examples/jobs.py)
 and [boundary tests](examples/test_jobs.py).
+
+If a limit includes active work or concurrent producers, decide when capacity is released before choosing the container. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
