@@ -12,7 +12,7 @@ All leaf changes also require a focused isolated example and CLI copy.
 Outstanding evidence — the Codex CLI reports a ChatGPT login but generation
 returns HTTP 401 and refresh fails. No confirmed effectiveness measurements.
 
-Next action — verify the private install matrix, source links and final review.
+Next action — finish the expansion criteria and review the collection from six perspectives.
 
 - [x] Fast-forward and verify main, baseline 41 passes. Audit and workflow.
 - [x] Verified separate model and revision cohorts, missing metadata behavior, independent candidate archives and extended ratings. Host isolation still requires attestation.
@@ -35,3 +35,4 @@ Next action — verify the private install matrix, source links and final review
 - [x] Both jobs passed [on main](https://github.com/mohitmishra786/first-principles/actions/runs/51995224044). Verified learning abstracts in Europe PMC and linked the accessible records after publisher redirects returned 403.
 - [x] Verified the original Amdahl paper identifier and made the derivation independent of unavailable publisher full text.
 - [x] Rejected three contradictory evidence patterns that could previously be counted as wins. Verified separate Linux mounts for both C conditions in both modes. CLI refresh still failed before inference.
+- [x] Measured all packaged text with o200k_base, verified the catalog links to all 13 decision guides and documented installation evidence separately from runtime support.

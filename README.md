@@ -1,10 +1,22 @@
 # First Principles
 
-A growing collection of first-principles knowledge and agent skills for understanding, researching, and building things from fundamentals.
+Learn to test an engineering claim by predicting what will happen, changing
+one assumption and checking the result. These 13 worked lessons double as
+independently installable agent skills. You can read and run the examples
+without an assistant.
 
-Start with a decision you need to make. Read the worked example, change one
-input, then check your prediction. Each example is also packaged for an
-assistant to use independently.
+## Try a real measurement
+
+Is a set faster than scanning a Python list? In one local experiment with
+5,000 IDs, building a set per batch cut median time for 400 misses from
+16.697 ms to 0.140 ms. For a single match at the front, scanning won.
+The cost of building the index changed the decision. [Inspect the measurement](DESIGN.md)
+or run the [benchmark](skills/engineering/diagnostics/first-principles-optimization/examples/demo.py)
+on your own machine.
+
+```sh
+python3 skills/engineering/diagnostics/first-principles-optimization/examples/demo.py
+```
 
 ## Would a cache save 10%?
 
@@ -22,35 +34,37 @@ python3 skills/engineering/research/first-principles-technical-research/examples
 
 ## Catalog
 
-Read a worked example or invoke the linked skill by name with the sample question.
+Open the worked example first. Predict what changes on the second input.
+Each decision guide explains when the rule applies and where it breaks.
+Follow the skill link for instructions and runnable experiments.
 
 ### Foundations
 
 | Skill | Example | Try asking |
 | --- | --- | --- |
-| [first-principles-thinking](skills/foundations/reasoning/first-principles-thinking/SKILL.md) | [Test necessity](skills/foundations/reasoning/first-principles-thinking/examples/guide.md) | Do four interviews really require four interviewers? |
-| [first-principles-research](skills/foundations/research/first-principles-research/SKILL.md) | [Reconcile conflicting sources](skills/foundations/research/first-principles-research/examples/guide.md) | Two reports quote the same draft. How many observations do I have? |
-| [first-principles-learning](skills/foundations/learning/first-principles-learning/SKILL.md) | [Teach for transfer](skills/foundations/learning/first-principles-learning/examples/guide.md) | Teach me to combine rates, then check my understanding in a new setting. |
+| [first-principles-thinking](skills/foundations/reasoning/first-principles-thinking/SKILL.md) | [Test necessity](skills/foundations/reasoning/first-principles-thinking/examples/guide.md) · [Decision guide](skills/foundations/reasoning/first-principles-thinking/references/decisions.md) | Do four interviews really require four interviewers? |
+| [first-principles-research](skills/foundations/research/first-principles-research/SKILL.md) | [Reconcile conflicting sources](skills/foundations/research/first-principles-research/examples/guide.md) · [Decision guide](skills/foundations/research/first-principles-research/references/decisions.md) | Two reports quote the same draft. How many observations do I have? |
+| [first-principles-learning](skills/foundations/learning/first-principles-learning/SKILL.md) | [Teach for transfer](skills/foundations/learning/first-principles-learning/examples/guide.md) · [Decision guide](skills/foundations/learning/first-principles-learning/references/decisions.md) | Teach me to combine rates, then check my understanding in a new setting. |
 
 ### Reading and building software
 
 | Skill | Example | Try asking |
 | --- | --- | --- |
-| [first-principles-reading-c](skills/engineering/languages/first-principles-reading-c/SKILL.md) | [Trace a swap](skills/engineering/languages/first-principles-reading-c/examples/trace.md) | What happens when both swap arguments point to the same integer? |
-| [first-principles-reading-rust](skills/engineering/languages/first-principles-reading-rust/SKILL.md) | [Move a print across a mutation](skills/engineering/languages/first-principles-reading-rust/examples/trace.md) | Why does moving a print below push_str prevent compilation? |
-| [first-principles-code-reading](skills/engineering/comprehension/first-principles-code-reading/SKILL.md) | [Trace a single routine](skills/engineering/comprehension/first-principles-code-reading/examples/guide.md) | Which readings reach the probe before the loop returns? |
-| [first-principles-codebase-understanding](skills/engineering/comprehension/first-principles-codebase-understanding/SKILL.md) | [Follow a request across modules](skills/engineering/comprehension/first-principles-codebase-understanding/examples/guide.md) | Where does an accepted order actually get stored? |
-| [first-principles-technical-research](skills/engineering/research/first-principles-technical-research/SKILL.md) | [Evaluate a cache claim](skills/engineering/research/first-principles-technical-research/examples/decision.md) | Can a 20% cache hit rate cut request time by 10%? |
-| [first-principles-system-design](skills/engineering/design/first-principles-system-design/SKILL.md) | [Size for recovery](skills/engineering/design/first-principles-system-design/examples/guide.md) | How many upload connections clear this backlog within 75 seconds? |
-| [first-principles-building](skills/engineering/construction/first-principles-building/SKILL.md) | [Reject a full queue without losing jobs](skills/engineering/construction/first-principles-building/examples/contract.md) | Build a three-job queue that rejects overflow without losing accepted jobs. |
+| [first-principles-reading-c](skills/engineering/languages/first-principles-reading-c/SKILL.md) | [Trace a swap](skills/engineering/languages/first-principles-reading-c/examples/trace.md) · [Decision guide](skills/engineering/languages/first-principles-reading-c/references/decisions.md) | What happens when both swap arguments point to the same integer? |
+| [first-principles-reading-rust](skills/engineering/languages/first-principles-reading-rust/SKILL.md) | [Move a print across a mutation](skills/engineering/languages/first-principles-reading-rust/examples/trace.md) · [Decision guide](skills/engineering/languages/first-principles-reading-rust/references/decisions.md) | Why does moving a print below push_str prevent compilation? |
+| [first-principles-code-reading](skills/engineering/comprehension/first-principles-code-reading/SKILL.md) | [Trace a single routine](skills/engineering/comprehension/first-principles-code-reading/examples/guide.md) · [Decision guide](skills/engineering/comprehension/first-principles-code-reading/references/decisions.md) | Which readings reach the probe before the loop returns? |
+| [first-principles-codebase-understanding](skills/engineering/comprehension/first-principles-codebase-understanding/SKILL.md) | [Follow a request across modules](skills/engineering/comprehension/first-principles-codebase-understanding/examples/guide.md) · [Decision guide](skills/engineering/comprehension/first-principles-codebase-understanding/references/decisions.md) | Where does an accepted order actually get stored? |
+| [first-principles-technical-research](skills/engineering/research/first-principles-technical-research/SKILL.md) | [Evaluate a cache claim](skills/engineering/research/first-principles-technical-research/examples/decision.md) · [Decision guide](skills/engineering/research/first-principles-technical-research/references/decisions.md) | Can a 20% cache hit rate cut request time by 10%? |
+| [first-principles-system-design](skills/engineering/design/first-principles-system-design/SKILL.md) | [Size for recovery](skills/engineering/design/first-principles-system-design/examples/guide.md) · [Decision guide](skills/engineering/design/first-principles-system-design/references/decisions.md) | How many upload connections clear this backlog within 75 seconds? |
+| [first-principles-building](skills/engineering/construction/first-principles-building/SKILL.md) | [Reject a full queue without losing jobs](skills/engineering/construction/first-principles-building/examples/contract.md) · [Decision guide](skills/engineering/construction/first-principles-building/references/decisions.md) | Build a three-job queue that rejects overflow without losing accepted jobs. |
 
 ### Investigating changes
 
 | Skill | Example | Try asking |
 | --- | --- | --- |
-| [first-principles-debugging](skills/engineering/diagnostics/first-principles-debugging/SKILL.md) | [Isolate a state leak](skills/engineering/diagnostics/first-principles-debugging/examples/guide.md) | Why do separate tickets share one list of tags? |
-| [first-principles-optimization](skills/engineering/diagnostics/first-principles-optimization/SKILL.md) | [Measure a lookup change](skills/engineering/diagnostics/first-principles-optimization/examples/guide.md) | Is indexing worthwhile if each request contains only one lookup? |
-| [first-principles-code-review](skills/engineering/quality/first-principles-code-review/SKILL.md) | [Review a behavioral regression](skills/engineering/quality/first-principles-code-review/examples/guide.md) | Can this new default accidentally turn a zero-row request into a full page? |
+| [first-principles-debugging](skills/engineering/diagnostics/first-principles-debugging/SKILL.md) | [Isolate a state leak](skills/engineering/diagnostics/first-principles-debugging/examples/guide.md) · [Decision guide](skills/engineering/diagnostics/first-principles-debugging/references/decisions.md) | Why do separate tickets share one list of tags? |
+| [first-principles-optimization](skills/engineering/diagnostics/first-principles-optimization/SKILL.md) | [Measure a lookup change](skills/engineering/diagnostics/first-principles-optimization/examples/guide.md) · [Decision guide](skills/engineering/diagnostics/first-principles-optimization/references/decisions.md) | Is indexing worthwhile if each request contains only one lookup? |
+| [first-principles-code-review](skills/engineering/quality/first-principles-code-review/SKILL.md) | [Review a behavioral regression](skills/engineering/quality/first-principles-code-review/examples/guide.md) · [Decision guide](skills/engineering/quality/first-principles-code-review/references/decisions.md) | Can this new default accidentally turn a zero-row request into a full page? |
 
 ## Check the examples
 
@@ -79,7 +93,7 @@ git clone --branch main https://github.com/mohitmishra786/first-principles.git
 cd first-principles
 ```
 
-With Node.js and npm, run the following from that checkout. Set PROJECT to
+With Node.js 22.20 or newer and npm, run the following from that checkout. Set PROJECT to
 your destination project. Check for an existing copy before installing.
 
 ```sh
@@ -106,6 +120,15 @@ npm to fetch the pinned CLI. Answer quality and automatic selection in live
 Codex sessions remain unconfirmed. See [test evidence](STATUS.md)
 and the [manual comparison guide](evals/README.md) for fresh-session review.
 
-See the [delivery checklist](PROGRESS.md), [design decisions](DESIGN.md), [contribution guide](CONTRIBUTING.md)
-and [roadmap](ROADMAP.md). The owner still needs to choose a license before
+The [compatibility and context report](COMPATIBILITY.md) distinguishes tested
+installation paths from runtime support. The [audit](AUDIT.md) explains
+which errors each skill is designed to catch.
+
+## Contribute
+
+Found an explanation that fails on a real input? Start with the smallest
+counterexample and the result you expected. The [contribution guide](CONTRIBUTING.md)
+covers reporting a problem, adding a check and proposing a skill. See the
+[delivery checklist](PROGRESS.md), [design decisions](DESIGN.md) and
+[roadmap](ROADMAP.md). The repository is private and has no license for
 public reuse.

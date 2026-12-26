@@ -1,14 +1,14 @@
 # Verification record
 
-All four waves are implemented on `main`. The [catalog](README.md)
+The initial four waves and Wave 5 quality work are on `main`. The [catalog](README.md)
 links 13 skills and examples. The [checklist](PROGRESS.md) records the
-incremental runs. No merge, public release or license selection is implied.
+incremental runs. The private repository has no public release or license.
 
 ## Package and behavior checks
 
-`python3 tools/check.py --all --strict` passed 41 top-level checks locally.
-These comprise one inventory check, three checks per skill and one regression
-suite. The nested suite has 21 tests. It prepares both modes of all 52 public
+`python3 tools/check.py --all --strict` passed 42 top-level checks locally.
+These comprise an inventory, a prompt catalog, three checks per skill and one regression
+suite. The nested suite has 34 test methods. It prepares both modes of all 156 public
 prompts in temporary directories, compares the candidate contents and checks
 the scoring workflow using synthetic records. It also tests broken examples,
 invalid packages and deliberately altered behavior. These are software tests.
@@ -37,17 +37,27 @@ and [refined implementation](https://github.com/mohitmishra786/first-principles/
 See [branch runs](https://github.com/mohitmishra786/first-principles/actions?query=branch%3Amain)
 for the current revision.
 
-## Installation
+## Installation and context
 
-`python3 tools/discovery.py` with skills CLI 1.12.2 and Node 24 matched
-all catalog names and checked each selected copy in a separate temporary
-Git project. The verifier checks for one installed leaf, reads its metadata
-and compares source files. This covers project-local copying for Codex.
-Other clients, global installs and live client selection remain unverified.
+The [compatibility matrix](COMPATIBILITY.md) distinguishes source checks,
+individual and bulk CLI installation, and runtime uncertainty. Local and
+authenticated GitHub sources both produced 13 isolated copies and 26
+filesets in the four-client bulk test. On main, [both CI jobs](https://github.com/mohitmishra786/first-principles/actions/runs/51995224044)
+passed after separating npm integration from the deterministic suite.
 
 ## Behavioral evidence and limits
 
-**C transfer pilot.** Two fresh agent contexts received the same transfer
+**Wave 5.** Ordinary and isolated Codex CLI runs returned HTTP 401 before
+inference, including a retry after reconnecting to the workspace. Separate Linux mounts for baseline and treatment verified the
+absence of the sibling workspace and checkout in both modes of a C transfer
+task. There were no eligible pairs. Sessions that produced no answers
+are missing observations. The earlier pilot remains
+inconclusive. Thirteen new unpublished local cases were reserved outside
+version control and were not used to revise answers. The automated suite
+prepares 312 pairs, checks archives and exercises synthetic scoring. These
+are preparation checks only.
+
+**Historical C transfer pilot.** Two fresh agent contexts received the same transfer
 question with a one-minute budget and no tools. The second received the C
 instructions inline. Both correctly identified the unchanged caller pointer,
 the change to y and a double-pointer fix. The second added a state table
@@ -55,14 +65,13 @@ and distinguished redirecting from writing. Whitespace counts including
 code and table syntax were 74 and 183. That difference motivated a more
 selective instruction about tables. It does not establish a quality gain.
 
-The isolated Codex CLI attempts returned HTTP 401 before producing answers.
-The text-only alternative shared a filesystem and had no independent human
+The text-only pilot shared a filesystem and had no independent human
 scores. It remains inconclusive and excluded from win counts. There are
 zero fully isolated, human-scored pairs. Explicit and automatic activation
 remain unknown. No paid model API was used. The [manual procedure](evals/README.md)
 works with two independently authenticated sessions.
 
-**Description exercise.** Two fresh evaluators each received only names,
+**Historical description exercise on 52 cases.** Two fresh evaluators each received only names,
 descriptions and the same shuffled natural prompts. They selected one
 skill or none. The first matched 37 of 39 intended choices. A patch claim
 went to technical research and cross-component measurement went to local
@@ -70,7 +79,7 @@ code reading. After clarifying the descriptions, a second evaluator
 matched 39 of 39. Both avoided the excluded target on all 13 near misses.
 That check allows a different relevant skill. It does not require abstention.
 
-To reproduce the input order, sort paths to SKILL.md lexically, number
+Using the corresponding historical checkout, sort paths to SKILL.md lexically, number
 them starting at 1, take each cases.json in file order and shuffle the
 combined list with Python 3.12 `random.Random(761).shuffle`. Hide the case
 IDs, directories and expected choices. Use 0 for abstention. The first pass
