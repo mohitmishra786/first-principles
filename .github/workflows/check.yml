@@ -1,0 +1,19 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify preinstalled tools
+        run: |
+          python3 --version
+          cc --version
+          rustc --version
+      - run: python3 tools/check.py --all --strict

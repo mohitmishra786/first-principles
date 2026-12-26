@@ -31,6 +31,7 @@ def prepare(root, name, case, mode, parent=None):
     leaf = inventory(root)[name]
     package(leaf)
     prompts = cases(root / "evals" / name)
+    require(valid_case(case) and mode in MODES, "invalid case or mode")
     if case.startswith("local-"):
         local = root / ".local-cases" / name / case
         prompt = (local / "prompt.txt").read_text().strip()
@@ -44,7 +45,7 @@ def prepare(root, name, case, mode, parent=None):
             require(not (p / f).exists(), f"choose a clean parent without {p / f}")
     work = Path(tempfile.mkdtemp(prefix="trial-", dir=parent))
     trial = root / ".runs" / name / work.name
-    trial.mkdir(parents=True)
+    trial.mkdir(mode=0o700, parents=True)
     settings = dict.fromkeys(SETTINGS, "")
     settings.update(isolated=None, matched=None, real=None)
     activation = {}

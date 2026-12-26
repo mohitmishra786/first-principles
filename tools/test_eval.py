@@ -18,7 +18,8 @@ class Synthetic(unittest.TestCase):
         self.root = self.parent / "checkout"
         for name in ("skills", "evals"):
             shutil.copytree(check.ROOT / name, self.root / name)
-        shutil.copy(check.ROOT / "README.md", self.root)
+        for page in check.ROOT.glob("*.md"):
+            shutil.copy(page, self.root)
         self.folder = self.root / ".runs" / check.C
         self.out = io.StringIO()
         self.enterContext(contextlib.redirect_stdout(self.out))
@@ -75,3 +76,24 @@ class Synthetic(unittest.TestCase):
         (self.parent / "AGENTS.md").touch()
         with self.assertRaisesRegex(ValueError, "clean parent"):
             runner.prepare(self.root, check.C, "normal", "routing", self.parent)
+
+    def test_unseen_case(self):
+        case = "local-fresh1"
+        local = self.root / ".local-cases" / check.C / case
+        local.mkdir(parents=True)
+        (local / "prompt.txt").write_text("An unseen question")
+        (local / "rubric.md").write_text("Hidden reviewer notes")
+        _, work = runner.prepare(self.root, check.C, case, "routing", self.parent)
+        self.assertEqual(len(list(work.glob("*/task.txt"))), 2)
+        for p in work.glob("*/task.txt"):
+            self.assertEqual(p.read_text().strip(), "An unseen question")
+        self.assertFalse(list(work.rglob("rubric.md")))
+
+    def test_missing_activation_evidence(self):
+        trial = self.fixture(1, 2)
+        path = trial / "session.json"
+        meta = runner.read(path)
+        meta["activation"]["treatment"]["state"] = "yes"
+        runner.save(path, meta)
+        with self.assertRaisesRegex(ValueError, "activation"):
+            runner.compare(trial, check.C, True)

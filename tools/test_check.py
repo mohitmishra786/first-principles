@@ -13,7 +13,8 @@ class Rejections(unittest.TestCase):
         self.root = Path(temp.name)
         for name in ["skills", "evals"]:
             shutil.copytree(check.ROOT / name, self.root / name)
-        shutil.copy(check.ROOT / "README.md", self.root)
+        for page in check.ROOT.glob("*.md"):
+            shutil.copy(page, self.root)
         self.c = check.inventory(self.root)[check.C]
 
     def test_layout(self):
@@ -71,3 +72,13 @@ class Rejections(unittest.TestCase):
                           "self._waiting.popleft()\n            return False"))
         with self.assertRaisesRegex(ValueError, "failed"):
             check.isolated(leaf)
+
+    def test_bad_name(self):
+        for name in ("a--b", "Capital", "-a", "a-", "a" * 65):
+            with self.assertRaisesRegex(ValueError, "bad leaf name"):
+                check.package(self.root / name)
+
+    def test_missing_example(self):
+        (self.c / "examples/trace.md").unlink()
+        with self.assertRaisesRegex(ValueError, "broken"):
+            check.package(self.c)

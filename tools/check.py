@@ -10,6 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 C = "first-principles-reading-c"
+RUST = "first-principles-reading-rust"
+RESEARCH = "first-principles-technical-research"
+BUILD = "first-principles-building"
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 CASES = {"normal", "tricky", "transfer", "near-miss"}
 
@@ -30,12 +33,16 @@ def inventory(root):
             require(len(part) <= 64 and re.fullmatch(NAME, part), f"bad name: {part}")
         name = parts[-2]
         require(name not in leaves, f"duplicate: {name}")
-        require(not any(p.is_symlink() for p in [md, *md.parents] if p != root),
+        require(not any(p.is_symlink() for p in [md, *md.parents] if p.is_relative_to(root)),
                 f"linked path: {name}")
         leaves[name] = md.parent
     readme = (root / "README.md").read_text()
-    catalog = re.findall(r"\[(first-principles-[\w-]+)\]\((skills/[^)]+/SKILL.md)\)", readme)
+    catalog = re.findall(r"\[([a-z0-9-]+)\]\((skills/[^)]+/SKILL.md)\)", readme)
     expected = [(n, (p / "SKILL.md").relative_to(root).as_posix()) for n, p in leaves.items()]
+    for page in [root / "README.md", *(root / "evals").rglob("*.md")]:
+        for link in re.findall(r"\]\(([^)]*)\)", page.read_text()):
+            if not link.startswith(("https://", "http://")):
+                require((page.parent / link).is_file(), f"broken documentation link: {link}")
     require(leaves and sorted(catalog) == sorted(expected), "catalog mismatch")
     require(set(leaves) == set(CHECKS), "missing skill or example check")
     require(set(leaves) == {p.name for p in (root / "evals").iterdir() if p.is_dir()},
@@ -54,6 +61,7 @@ def cases(folder):
 
 
 def package(leaf):
+    require(len(leaf.name) <= 64 and re.fullmatch(NAME, leaf.name), "bad leaf name")
     body = (leaf / "SKILL.md").read_text()
     header = re.fullmatch(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n(.+)", body, re.S)
     require(header and header[1] == leaf.name and header[3].strip(), "invalid frontmatter or body")
@@ -117,9 +125,6 @@ class Missing(Exception):
     pass
 
 
-RUST = "first-principles-reading-rust"
-
-
 def rust_error(d, source, expected):
     result = run(d, "rustc", "--edition=2021", "--error-format=json", source, negative=True)
     errors = []
@@ -149,9 +154,6 @@ def check_rust(d):
     output(d, "7 7", "./variation")
 
 
-RESEARCH = "first-principles-technical-research"
-
-
 def check_research(d):
     output(d, "5% hit | 10.5 ms read | 50.5 ms total | -1% saved\n"
            "10% hit | 10 ms read | 50 ms total | 0% saved\n"
@@ -166,9 +168,6 @@ assert estimate(1, 10, 1, 40) == (1, 41)
 assert estimate(0, 10, 1, 40) == (11, 51)
 """)
     run(d, sys.executable, "-E", "-s", "transfer.py")
-
-
-BUILD = "first-principles-building"
 
 
 def check_build(d):
