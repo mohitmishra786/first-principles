@@ -1,0 +1,14 @@
+from itertools import product
+
+
+def feasible(eligible):
+    return any(all(plan.count(person) <= 2 for person in set(plan))
+               for plan in product(*eligible))
+
+
+both = "AB"
+assert feasible([both] * 4)
+assert not feasible(["A", "A", "A", both])
+assert feasible(["A", "A", both, both])
+assert feasible([])
+print("Three specialist jobs exceed two specialist hours.")

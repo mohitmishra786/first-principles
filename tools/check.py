@@ -250,6 +250,9 @@ def isolated(leaf):
         copy = copy_leaf(leaf, Path(tmp) / leaf.name)
         package(copy)
         CHECKS[leaf.name](copy / "examples")
+        experiment = copy / "examples/experiment.py"
+        if experiment.is_file():
+            run(experiment.parent, sys.executable, "-E", "-s", "-B", experiment.name)
 
 
 def main():

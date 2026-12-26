@@ -13,3 +13,5 @@ Write the claim as “every feasible choice must have X.” Identify the desired
 4. Stop once the necessity question is settled. State the smallest change that reverses it. Avoid claiming an optimum without a matching bound.
 
 Try the [room schedule](examples/guide.md) and [small enumerator](examples/demo.py).
+
+When an analogy or a correlation is doing the work, test the implication first. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
