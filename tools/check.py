@@ -196,6 +196,7 @@ def check_scenario(d):
 
 
 SCENARIOS = (
+    "research",
     "thinking",
 )
 CHECKS = {C: check_c, RUST: check_rust, RESEARCH: check_research, BUILD: check_build}

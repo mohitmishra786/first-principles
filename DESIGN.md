@@ -73,3 +73,7 @@ variant that dropped a job before returning False failed the drain test.
 ## Test necessity
 
 An engineering decision threshold cannot prove a universal necessity. Two rooms work in four hours but fail in three despite the same aggregate lower bound. Checking the witness and a migration variant prevents a false impossibility claim when preemption is allowed.
+
+## Reconcile conflicting sources
+
+The cache skill tests a workload hypothesis. The archive question needs lineage, definitions and explicit supersession. Two reports collapsed to one root, while two independent survey counts stayed unresolved. The ledger assumes correct coding and cannot authenticate a source.

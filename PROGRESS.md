@@ -4,7 +4,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 
 - [x] Wave 1 recheck, 14 passed
 - [x] thinking
-- [ ] research
+- [x] research
 - [ ] learning
 - [ ] code-reading
 - [ ] codebase-understanding
@@ -16,7 +16,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — thinking verified. Next action — reconcile conflicting source scopes.
+Current state — research verified. Next action — test learning by transfer to an unfamiliar setting.
 
 ## Evidence by checkpoint
 
@@ -30,3 +30,5 @@ Independent CLI attempts failed with HTTP 401. Treat any text-only pilot as
 exploratory. No confirmed automatic selection or human-scored pairs yet.
 
 - **thinking** after 8adc4e7 · focused 5 passed · CLI copy passed · 17 PASS | 0 FAIL | 0 SKIP
+
+- **research** after f9751eb · focused 5 passed · CLI copy passed · 20 PASS | 0 FAIL | 0 SKIP
