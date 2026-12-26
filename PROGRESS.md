@@ -50,3 +50,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **Review** after 009a22a · [CI passed](https://github.com/mohitmishra786/first-principles/actions/runs/51991257297). Reproduced the bytecode packaging failure and unchecked root links. Both regressions now pass. All 13 external documentation URLs responded with HTTP 200, with referenced fragments present where specified.
 
 - **Behavioral checks** after 96ffc52 · 104 prompt and mode combinations verified across 13 leaves. Separate reasoning and complexity ratings preserve legacy totals. One fresh-context metadata exercise matched 37 of 39 intended selections and avoided all 13 excluded targets. A second reading of the ambiguous cases motivated more precise descriptions.
+
+- **Refinement** after 5e24a56 · all nine intentionally altered examples were detected after adding a list probe to optimization. The repeated description exercise selected all 39 intended targets and avoided all 13 excluded targets. The prompt set was reused. See [limitations](STATUS.md).

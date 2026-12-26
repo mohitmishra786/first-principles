@@ -1,6 +1,6 @@
 ---
 name: first-principles-code-reading
-description: Predict local control flow, short circuits and side effects in an existing routine. Skip cross-module maps and language-specific ownership questions.
+description: Predict local control flow, short circuits and side effects inside one routine. Skip cross-component instrumentation and language-specific ownership questions.
 ---
 
 # Which expressions actually execute?

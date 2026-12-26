@@ -1,6 +1,6 @@
 ---
 name: first-principles-codebase-understanding
-description: Trace a request or event across modules, runtime configuration and storage in an existing codebase. Skip single-expression tracing and greenfield design.
+description: Trace requests across components or choose probes at service, cache and storage boundaries. Resolve runtime wiring in existing systems. Skip single-expression tracing and greenfield design.
 ---
 
 # Where does the work happen?

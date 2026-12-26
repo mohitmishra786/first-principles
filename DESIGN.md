@@ -3,7 +3,8 @@
 An engineer should be able to predict what a small change does and check the
 prediction independently. A fluent answer might describe a pointer as a
 reference to the caller's variable and conflate two different writes. This is
-a hypothesis. No independent baseline has been collected.
+a hypothesis. Neither text-only pilot response made that mistake. No
+fully isolated baseline was obtained. See [evidence](STATUS.md).
 
 The language rules constrain the answer. Directory depth and local files
 constrain discovery and copying. We chose Markdown, Python's standard library
@@ -17,6 +18,31 @@ observation that would overturn the answer. Check the copied example and a
 different input. For humans, compare correct decisions and critical mistakes,
 then count irrelevant activations, excess detail and time to a usable answer
 in matched trials. A passing program alone says nothing about improvement.
+
+## Architecture
+
+The unit of installation is a leaf. Names join the catalog, evaluation
+directory and trusted runner. Domain and family directories organize
+reading without creating extra activation targets. A small YAML subset and
+inline file links make structural checks possible without a package manager.
+The CLI integration test catches differences between those local rules and
+real discovery. Runtime selection still needs independent observations.
+
+The offline entry point finds leaves recursively, checks catalog equality
+and copies one package at a time. Compiler cases require diagnostic or
+output checks. The nine newer Python examples share a two-step runner.
+It runs the demo alone, then adds an external acceptance script in the
+temporary example directory. This avoids shipping test answers and keeps
+the check independent of any commands in evaluation data. Trusted code
+runs with local permissions. Temporary copies provide separation from the
+checkout. They provide no security sandbox.
+
+Fresh-session prompts, response files and human review are a separate
+workflow. The evaluator shuffles A/B labels, validates the ratings and
+checks the answers still match before pairing. Explicit invocation tests
+instruction quality. Natural prompts test routing. Human judgment is
+required for correctness and usefulness in context. See the [review
+guide](evals/README.md).
 
 ## C
 
@@ -113,3 +139,21 @@ establishes the production mix.
 ## Review a behavioral regression
 
 Debugging starts from a symptom. A review must attribute the change to a specific edit. The base and patch agree for missing and positive sizes. At zero only the proposed version fails the count-only contract. Keeping the intentionally faulty version separate makes the finding reproducible.
+
+## What review changed
+
+Running the queue tutorial wrote a Python cache directory that invalidated
+the package. The validator now excludes those generated files and leaves
+unlinked source errors visible. C and Rust commands build in temporary
+directories. Tests also exercise broken links outside installed leaves.
+
+Nine mutations tested detection of plausible defects. One variant built
+the set but still scanned the original list. It passed output equivalence.
+A traced list now verifies that the indexed path avoids list membership
+probes. This keeps the behavioral check stable when timing is noisy.
+
+The metadata exercise surfaced two ambiguous boundaries. Review now calls
+out assessing whether a diff supports a claimed regression. Codebase
+understanding covers choosing probes across service and storage boundaries.
+Local code reading covers the evaluation order inside a single routine.
+These distinctions support keeping all 13 tasks separate.

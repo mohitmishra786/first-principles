@@ -1,6 +1,6 @@
 ---
 name: first-principles-code-review
-description: Review a concrete diff against caller contracts and report regressions with locations, impact and distinguishing tests. Skip new implementation without a change to inspect.
+description: Review a patch for behavioral changes and assess whether claimed regressions follow from the diff. Cite locations, impact and a distinguishing test. Skip greenfield implementation.
 ---
 
 # Which behavior did this change break?

@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import tempfile
 
-from check import ROOT, inventory, require, package
+from check import ROOT, inventory, package, require
 
 VERSION = "1.12.2"
 
@@ -29,7 +29,7 @@ def main():
     version = invoke(ROOT, "--version").strip()
     require(version == VERSION, f"expected skills {VERSION}, got {version}")
     listing = invoke(ROOT, "add", ".", "--list")
-    names = re.findall(r"^[│\s]*([a-z0-9]+(?:-[a-z0-9]+)+)[ \t]*$", listing, re.M)
+    names = re.findall(r"^[│ \t]*([a-z0-9]+(?:-[a-z0-9]+)*)[ \t]*$", listing, re.M)
     require(sorted(names) == sorted(leaves), f"unexpected skills listing: {listing}")
     print(f"PASS skills {version} listed {len(names)} catalog entries")
     for name in [selected] if selected else leaves:

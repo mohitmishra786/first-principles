@@ -96,9 +96,25 @@ class Rejections(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "documentation link"):
             check.inventory(self.root)
 
-    def test_scenario_rejects_wrong_result(self):
-        leaf = check.inventory(self.root)["first-principles-code-reading"]
-        source = leaf / "examples/demo.py"
-        source.write_text(source.read_text().replace("value is not None", "value"))
-        with self.assertRaisesRegex(ValueError, "AssertionError"):
-            check.isolated(leaf)
+    def test_scenarios_reject_plausible_regressions(self):
+        # Each variant still runs. A behavioral assertion must detect the error.
+        changes = {
+            "thinking": ("demo", "<= window", "< window"),
+            "research": ("demo", "add(row.origin)", "add(row.label)"),
+            "learning": ("demo", "exposure += units", "exposure = units"),
+            "code-reading": ("demo", "value is not None", "value"),
+            "codebase-understanding": ("demo", "if preview", "if not preview"),
+            "system-design": ("demo", "capacity - arrivals", "capacity"),
+            "debugging": ("demo", 'list(template["tags"])', 'template["tags"]'),
+            "optimization": ("demo", "q in index", "q in ids"),
+            "code-review": ("base", "requested is None", "not requested"),
+        }
+        leaves = check.inventory(self.root)
+        for name, (module, old, new) in changes.items():
+            with self.subTest(name=name):
+                leaf = leaves["first-principles-" + name]
+                source = leaf / "examples" / (module + ".py")
+                self.assertIn(old, source.read_text())
+                source.write_text(source.read_text().replace(old, new))
+                with self.assertRaisesRegex(ValueError, "AssertionError"):
+                    check.isolated(leaf)

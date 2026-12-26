@@ -88,8 +88,8 @@ def package(leaf):
             "missing or unlinked worked example")
 
 
-def run(cwd, *args, negative=False):
-    result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=30)
+def run(cwd, *args, negative=False, timeout=30):
+    result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout)
     if not negative:
         require(result.returncode == 0, f"{args[0]} failed: {result.stderr[:800]}")
         return result.stdout.strip()
@@ -251,7 +251,8 @@ def main():
             check(name + " package", package, leaves[name])
             check(name + " cases", cases, ROOT / "evals" / name)
             check(name + " isolated example + transfer", isolated, leaves[name])
-    check("harness regressions", run, ROOT, sys.executable, "-m", "unittest", "discover", "-s", "tools")
+    check("harness regressions", lambda: run(
+        ROOT, sys.executable, "-m", "unittest", "discover", "-s", "tools", timeout=120))
     print(" | ".join(f"{n} {s}" for s, n in totals.items()))
     return int(bool(totals["FAIL"]))
 
