@@ -1,0 +1,162 @@
+"""Offline checks for trusted project source. Evaluation data cannot specify commands."""
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+C = "first-principles-reading-c"
+NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+CASES = {"normal", "tricky", "transfer", "near-miss"}
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def inventory(root):
+    leaves = {}
+    for md in root.rglob("SKILL.md"):
+        parts = md.relative_to(root).parts
+        if parts[0] in {".git", ".runs", ".agents", ".local-cases"}:
+            continue
+        require(len(parts) == 5 and parts[0] == "skills", f"wrong layout: {md}")
+        for part in parts[1:-1]:
+            require(len(part) <= 64 and re.fullmatch(NAME, part), f"bad name: {part}")
+        name = parts[-2]
+        require(name not in leaves, f"duplicate: {name}")
+        require(not any(p.is_symlink() for p in [md, *md.parents] if p != root),
+                f"linked path: {name}")
+        leaves[name] = md.parent
+    readme = (root / "README.md").read_text()
+    catalog = re.findall(r"\[(first-principles-[\w-]+)\]\((skills/[^)]+/SKILL.md)\)", readme)
+    expected = [(n, (p / "SKILL.md").relative_to(root).as_posix()) for n, p in leaves.items()]
+    require(leaves and sorted(catalog) == sorted(expected), "catalog mismatch")
+    require(set(leaves) == set(CHECKS), "missing skill or example check")
+    require(set(leaves) == {p.name for p in (root / "evals").iterdir() if p.is_dir()},
+            "unmatched evaluation directory")
+    return leaves
+
+
+def cases(folder):
+    prompts = json.loads((folder / "cases.json").read_text())
+    require(isinstance(prompts, dict) and set(prompts) == CASES and
+            all(isinstance(p, str) and p.strip() for p in prompts.values()),
+            "missing or empty prompt")
+    key = (folder / "rubric.md").read_text()
+    require(all(f"**{k}**" in key for k in prompts), "missing rubric case")
+    return prompts
+
+
+def package(leaf):
+    body = (leaf / "SKILL.md").read_text()
+    header = re.fullmatch(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n(.+)", body, re.S)
+    require(header and header[1] == leaf.name and header[3].strip(), "invalid frontmatter or body")
+    desc = header[2]
+    require(len(desc) <= 1024 and re.fullmatch(r"[A-Z][A-Za-z0-9 .,()/'-]*\.", desc)
+            and desc.strip() == desc, "invalid description")
+    examples = set()
+    for path in leaf.rglob("*"):
+        require(not path.is_symlink(), "symlink in leaf")
+        if path.is_file() and path.suffix == ".md":
+            for link in re.findall(r"\]\(([^)]*)\)", path.read_text()):
+                if link.startswith(("https://", "http://")):
+                    continue
+                dest = (path.parent / link).resolve()
+                require(not Path(link).is_absolute() and dest.is_relative_to(leaf.resolve())
+                        and dest.is_file(), f"broken or escaping link: {link}")
+                if path.name == "SKILL.md":
+                    examples.add(dest)
+    files = {p.resolve() for p in (leaf / "examples").rglob("*") if p.is_file()}
+    require(files and files <= examples and any(p.suffix == ".md" for p in files),
+            "missing or unlinked worked example")
+
+
+def run(cwd, *args, negative=False):
+    result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=30)
+    if not negative:
+        require(result.returncode == 0, f"{args[0]} failed: {result.stderr[:800]}")
+        return result.stdout.strip()
+    return result
+
+
+def output(cwd, expected, *cmd):
+    got = run(cwd, *cmd)
+    require(got == expected, f"expected {expected!r}, got {got!r}")
+
+
+def check_c(d):
+    compiler = next((c for c in ("cc", "gcc", "clang") if shutil.which(c)), None)
+    if not compiler:
+        raise Missing("need a C17 compiler")
+    flags = (compiler, "-std=c17", "-Wall", "-Wextra", "-Wpedantic", "-Werror")
+    run(d, *flags, "swap.c", "-o", "swap")
+    output(d, "distinct 7 2\nsame 7 2", "./swap")
+    (d / "transfer.c").write_text("""
+#include <assert.h>
+static void redirect(int *a, int *b) { a=b; *a=4; }
+static void write_two(int *p, int *q) { *p=3; *q=5; }
+int main(void) {
+    int x=2, y=8, *p=&x;
+    redirect(p,&y);
+    assert(p==&x && x==2 && y==4);
+    write_two(p,p);
+    assert(x==5);
+}
+""")
+    run(d, *flags, "transfer.c", "-o", "transfer")
+    run(d, "./transfer")
+
+
+class Missing(Exception):
+    pass
+
+
+CHECKS = {C: check_c}
+
+
+def isolated(leaf):
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = shutil.copytree(leaf, Path(tmp) / leaf.name, symlinks=True)
+        package(copy)
+        CHECKS[leaf.name](copy / "examples")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--all", action="store_true")
+    choice.add_argument("--skill", choices=CHECKS)
+    parser.add_argument("--strict", action="store_true")
+    args = parser.parse_args()
+    totals = {"PASS": 0, "FAIL": 0, "SKIP": 0}
+
+    def check(label, action, *params):
+        try:
+            value = action(*params)
+            state, detail = "PASS", ""
+        except (ValueError, OSError, subprocess.SubprocessError, Missing) as exc:
+            state = "SKIP" if isinstance(exc, Missing) and not args.strict else "FAIL"
+            detail, value = f" ({exc})", None
+        print(state, label + detail)
+        totals[state] += 1
+        return value
+
+    leaves = check("layout + catalog", inventory, ROOT)
+    for name in ([args.skill] if args.skill else CHECKS):
+        if leaves:
+            check(name + " package", package, leaves[name])
+            check(name + " cases", cases, ROOT / "evals" / name)
+            check(name + " isolated example + transfer", isolated, leaves[name])
+    check("harness regressions", run, ROOT, sys.executable, "-m", "unittest", "discover", "-s", "tools")
+    print(" | ".join(f"{n} {s}" for s, n in totals.items()))
+    return int(bool(totals["FAIL"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

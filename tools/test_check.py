@@ -1,0 +1,51 @@
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import check
+
+
+class Rejections(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for name in ["skills", "evals"]:
+            shutil.copytree(check.ROOT / name, self.root / name)
+        shutil.copy(check.ROOT / "README.md", self.root)
+        self.c = check.inventory(self.root)[check.C]
+
+    def test_layout(self):
+        other = self.root / "skills/other/c" / check.C
+        shutil.copytree(self.c, other)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            check.inventory(self.root)
+        (self.root / "skills/SKILL.md").touch()
+        with self.assertRaisesRegex(ValueError, "layout"):
+            check.inventory(self.root)
+
+    def test_package(self):
+        md = self.c / "SKILL.md"
+        body = md.read_text()
+        for bad in [body.replace(check.C, "wrong"), body.replace("Explain", "x" * 1025),
+                    body.replace("Explain", "Bad: field"), body + "[bad](missing)",
+                    body + "[bad](../../../..//README.md)", body.replace("examples/", "")]:
+            md.write_text(bad)
+            with self.assertRaises(ValueError):
+                check.package(self.c)
+
+    def test_cases(self):
+        folder = self.root / "evals" / check.C
+        (folder / "cases.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "prompt"):
+            check.cases(folder)
+
+    def test_wrong_output(self):
+        source = self.c / "examples/swap.c"
+        source.write_text(source.read_text().replace("same %d", "wrong %d"))
+        try:
+            with self.assertRaisesRegex(ValueError, "expected"):
+                check.isolated(self.c)
+        except check.Missing as exc:
+            self.skipTest(str(exc))

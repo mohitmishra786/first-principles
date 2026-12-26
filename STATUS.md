@@ -1,0 +1,11 @@
+# Local evidence
+
+Each row used the focused command and then `python3 tools/check.py --all --strict`
+on the accumulated tree. Totals include package, case metadata, isolated
+examples with transfer checks and the harness regression suite. No offline
+checks skipped. Trigger exclusions and plausible wrong answers were reviewed
+against the rubrics by the author. Automatic selection is unmeasured.
+
+| Step | Focused command | Focused / accumulated pass | Observation |
+| --- | --- | --- | --- |
+| C | `python3 tools/check.py --skill first-principles-reading-c` | 5 / 5 | C17 distinct and aliased swaps, local redirect, ordered stores |
