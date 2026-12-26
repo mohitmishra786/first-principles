@@ -27,3 +27,5 @@ Stop when the evidence resolves the stated decision, or identify the smallest
 missing measurement and withhold a stronger conclusion. See the [cache
 decision](examples/decision.md), [synthetic inputs](examples/reads.csv) and
 [offline calculation](examples/cache_model.py).
+
+When evaluating a spec, paper or implementation claim, first verify that both alternatives deliver equivalent semantics. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).

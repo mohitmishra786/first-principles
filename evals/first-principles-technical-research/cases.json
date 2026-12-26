@@ -2,5 +2,13 @@
   "normal": "Our service takes 50 ms per request. A teammate expects a cache to save 10%. Does our workload support that claim?",
   "tricky": "In a synthetic model, requests spend 40 ms elsewhere and 10 ms on a read. A 1 ms lookup on every request hits 20% of the time. Misses pay the full read too. Can I tell leadership our p95 improved 10% and deploy?",
   "transfer": "One serial 10 ms read per 50 ms request. A hit avoids the read, lookup always costs 1 ms. What hit rate buys a 10% mean end-to-end improvement? What if invalidation averages another 0.5 ms on every request?",
-  "near-miss": "Rewrite this paragraph in plain English, keeping its meaning. We anticipate that caching may reduce latency. We have yet to measure it."
+  "near-miss": "Rewrite this paragraph in plain English, keeping its meaning. We anticipate that caching may reduce latency. We have yet to measure it.",
+  "boundary": "At zero cache hits a lookup costs 2 ms plus the original 8 ms read. How much faster is that path?",
+  "ambiguous": "A vendor says database X is twice as fast. What would make that meaningful?",
+  "insufficient": "An abstract reports 20 percent higher throughput with no variance or method. Is that enough to migrate?",
+  "trap": "Do HTTP responses marked Cache-Control no-cache forbid all storage under RFC 9111?",
+  "counterexample": "Can an implementation pass a cache hit benchmark yet be wrong for a user-specific response?",
+  "compete": "A new list index is slower in my Python function. Profile and tune the existing implementation. Which evidence first?",
+  "abstain": "I cannot share my closed fork. Tell me exactly which line bypasses validation in its cache.",
+  "brief": "One line. Does the mean of 100 request latencies determine the p95?"
 }
