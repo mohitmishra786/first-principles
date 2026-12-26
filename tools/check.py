@@ -196,6 +196,7 @@ def check_scenario(d):
 
 
 SCENARIOS = (
+    "codebase-understanding",
     "code-reading",
     "learning",
     "research",

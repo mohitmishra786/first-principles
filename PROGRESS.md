@@ -7,7 +7,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [x] research
 - [x] learning
 - [x] code-reading
-- [ ] codebase-understanding
+- [x] codebase-understanding
 - [ ] system-design
 - [ ] debugging
 - [ ] optimization
@@ -16,7 +16,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — code-reading verified. Next action — follow a request across registration, queue and storage.
+Current state — codebase-understanding verified. Next action — derive capacity and recovery bounds under changing load.
 
 ## Evidence by checkpoint
 
@@ -36,3 +36,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **learning** after bdcbdc7 · focused 5 passed · CLI copy passed · 23 PASS | 0 FAIL | 0 SKIP
 
 - **code-reading** after 9b39cb0 · focused 5 passed · CLI copy passed · 26 PASS | 0 FAIL | 0 SKIP
+
+- **codebase-understanding** after cb14dc3 · focused 5 passed · CLI copy passed · 29 PASS | 0 FAIL | 0 SKIP

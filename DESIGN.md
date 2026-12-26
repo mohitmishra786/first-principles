@@ -85,3 +85,7 @@ A witness can refute a shortcut without teaching when to use it. Equal exposures
 ## Trace a single routine
 
 A local trace explains a skipped probe without a repository map or ownership analysis. The unconsumed 9 distinguishes early return from eager processing, and the cleanup test separates rebinding from mutation. An unknown callee remains an explicit boundary.
+
+## Follow a request across modules
+
+Reading submit alone yields a 202 and no writer. Changing one runtime binding redirected order 42 to the audit list with the same response. The unbound case also consumed the event. Only the composition site and observed states distinguish these paths.
