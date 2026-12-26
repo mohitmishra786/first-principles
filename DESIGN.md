@@ -46,3 +46,15 @@ The accepted pair printed tea then tea! and the reversed use produced E0502.
 A second reference kept the shared borrow live even after the first name's
 last use. This prompted the explicit alias check. A syntax-only regression
 tests the diagnostic filter separately.
+
+## Technical research
+
+Would caching justify its complexity? A plausible denominator error turns a
+10% read saving into a 10% service saving. Require two different percentages
+for the same 1 ms reduction, a break-even case and a loss. Vary invalidation
+cost to challenge a proposed threshold. These are synthetic arithmetic tests.
+A measured distribution or a different workload could reverse the decision.
+
+The 20% row returned 9 ms and 49 ms. Changing the denominator in a disposable
+copy left those times intact but failed the percentage check. Adding 0.5 ms
+per request moved the required hit fraction from 60% to 65%.

@@ -56,3 +56,10 @@ class Rejections(unittest.TestCase):
         source.write_text("fn main() { let = ; }")
         with self.assertRaisesRegex(ValueError, "expected only E0502"):
             check.rust_error(self.root, source.name, "E0502")
+
+    def test_wrong_denominator(self):
+        leaf = check.inventory(self.root)[check.RESEARCH]
+        source = leaf / "examples/cache_model.py"
+        source.write_text(source.read_text().replace("total / baseline", "path / args['read_ms']"))
+        with self.assertRaisesRegex(ValueError, "expected"):
+            check.isolated(leaf)

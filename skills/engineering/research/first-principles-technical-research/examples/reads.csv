@@ -1,0 +1,4 @@
+hit_fraction,read_ms,lookup_ms,other_ms,invalidation_ms
+0.05,10,1,40,0
+0.10,10,1,40,0
+0.20,10,1,40,0

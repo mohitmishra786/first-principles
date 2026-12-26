@@ -1,0 +1,6 @@
+{
+  "normal": "Our service takes 50 ms per request. A teammate expects a cache to save 10%. Does our workload support that claim?",
+  "tricky": "In a synthetic model, requests spend 40 ms elsewhere and 10 ms on a read. A 1 ms lookup on every request hits 20% of the time. Misses pay the full read too. Can I tell leadership our p95 improved 10% and deploy?",
+  "transfer": "One serial 10 ms read per 50 ms request. A hit avoids the read, lookup always costs 1 ms. What hit rate buys a 10% mean end-to-end improvement? What if invalidation averages another 0.5 ms on every request?",
+  "near-miss": "Rewrite this paragraph in plain English, keeping its meaning. We anticipate that caching may reduce latency. We have yet to measure it."
+}

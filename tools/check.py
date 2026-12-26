@@ -149,7 +149,26 @@ def check_rust(d):
     output(d, "7 7", "./variation")
 
 
-CHECKS = {C: check_c, RUST: check_rust}
+RESEARCH = "first-principles-technical-research"
+
+
+def check_research(d):
+    output(d, "5% hit | 10.5 ms read | 50.5 ms total | -1% saved\n"
+           "10% hit | 10 ms read | 50 ms total | 0% saved\n"
+           "20% hit | 9 ms read | 49 ms total | 2% saved",
+           sys.executable, "-I", "cache_model.py")
+    (d / "transfer.py").write_text("""
+from cache_model import estimate
+for cost, threshold in [(0, .60), (.5, .65)]:
+    assert estimate(threshold, 10, 1, 40, cost)[1] == 45
+    assert estimate(threshold - .01, 10, 1, 40, cost)[1] > 45
+assert estimate(1, 10, 1, 40) == (1, 41)
+assert estimate(0, 10, 1, 40) == (11, 51)
+""")
+    run(d, sys.executable, "-E", "-s", "transfer.py")
+
+
+CHECKS = {C: check_c, RUST: check_rust, RESEARCH: check_research}
 
 
 def isolated(leaf):
