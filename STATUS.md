@@ -34,7 +34,9 @@ compiler simulations produced two skips in default mode and two failures
 in strict mode. GitHub Actions passed the [Wave 1 base](https://github.com/mohitmishra786/first-principles/actions/runs/51988840989),
 [13-skill checkpoint](https://github.com/mohitmishra786/first-principles/actions/runs/51991257297)
 and [refined implementation](https://github.com/mohitmishra786/first-principles/actions/runs/51991896601).
-See [branch runs](https://github.com/mohitmishra786/first-principles/actions?query=branch%3Amain)
+A fresh GitHub clone at fa5c68e passed the strict suite, a separate
+34-test run and the installation matrix. [Both hosted jobs](https://github.com/mohitmishra786/first-principles/actions/runs/52021174359)
+passed for the same revision. See [branch runs](https://github.com/mohitmishra786/first-principles/actions?query=branch%3Amain)
 for the current revision.
 
 ## Installation and context
@@ -54,8 +56,10 @@ task. There were no eligible pairs. Sessions that produced no answers
 are missing observations. The earlier pilot remains
 inconclusive. Thirteen new unpublished local cases were reserved outside
 version control and were not used to revise answers. The automated suite
-prepares 312 pairs, checks archives and exercises synthetic scoring. These
-are preparation checks only.
+prepares 312 public pairs, checks archives and exercises synthetic scoring.
+A separate local check prepared 26 private pairs across both modes and
+verified that the archives excluded reviewer files. Neither exercise generated
+a model answer.
 
 **Historical C transfer pilot.** Two fresh agent contexts received the same transfer
 question with a one-minute budget and no tools. The second received the C

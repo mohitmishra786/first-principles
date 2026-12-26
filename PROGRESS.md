@@ -12,7 +12,11 @@ All leaf changes also require a focused isolated example and CLI copy.
 Outstanding evidence — the Codex CLI reports a ChatGPT login but generation
 returns HTTP 401 and refresh fails. No confirmed effectiveness measurements.
 
-Next action — verify a fresh clone of main, both hosted jobs and the published revision.
+Wave 5 implementation and checkout verification are complete. The next
+experiment requires authenticated independent sessions. Confirm a fresh
+session can answer a harmless prompt before preparing a new C transfer
+pair in explicit and routing modes. Follow the [review protocol](evals/README.md)
+for all 13 skills. Keep the local reserve private until the protocol works.
 
 - [x] Fast-forward and verify main, baseline 41 passes. Audit and workflow.
 - [x] Verified separate model and revision cohorts, missing metadata behavior, independent candidate archives and extended ratings. Host isolation still requires attestation.
@@ -39,3 +43,6 @@ Next action — verify a fresh clone of main, both hosted jobs and the published
 - [x] Linked each cohort summary to its trial IDs. Reproduced the ambiguity with three trials across two models and verified membership after the fix.
 - [x] Corrected an overly strong scheduling premise. Two reviewers with disjoint qualifications suffice when each has two tasks. Tested reassignment and an overloaded specialist, then measured the revised files.
 - [x] Completed a six-perspective inspection and documented evidence limits, alternatives and expansion criteria. Checked 36 external URLs. The [cohort fix](https://github.com/mohitmishra786/first-principles/actions/runs/52020883870) passed both hosted jobs.
+- [x] Verified the revised private GitHub source with skills 1.12.2. The CLI found all 13 leaves, copied and ran each separately and reproduced the 26 expected bulk copies.
+- [x] Prepared both modes for 13 distinct local reserve prompts in temporary storage. Checked archive separation without collecting responses or committing the prompts.
+- [x] Fresh GitHub clone at fa5c68e passed 42 strict checks with zero skips, 34 nested tests and the local installation matrix. Both [hosted jobs](https://github.com/mohitmishra786/first-principles/actions/runs/52021174359) passed at that revision. Only the verification record and this checklist changed in the follow-up.
