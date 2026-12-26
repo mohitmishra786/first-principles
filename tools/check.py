@@ -117,7 +117,39 @@ class Missing(Exception):
     pass
 
 
-CHECKS = {C: check_c}
+RUST = "first-principles-reading-rust"
+
+
+def rust_error(d, source, expected):
+    result = run(d, "rustc", "--edition=2021", "--error-format=json", source, negative=True)
+    errors = []
+    for line in result.stderr.splitlines():
+        msg = json.loads(line)
+        if msg.get("level") == "error" and msg.get("spans"):
+            errors.append((msg.get("code") or {}).get("code"))
+    require(result.returncode == 1 and errors == [expected],
+            f"expected only {expected}, got {errors}")
+
+
+def check_rust(d):
+    if not shutil.which("rustc"):
+        raise Missing("need rustc supporting edition 2021 and captured format arguments")
+    run(d, "rustc", "--edition=2021", "before.rs", "-o", "before")
+    output(d, "tea\ntea!", "./before")
+    rust_error(d, "after.rs", "E0502")
+    source = d / "variation.rs"
+    source.write_text('fn main(){let mut s=String::from("a");let r=&s;let t=r;'
+                      'println!("{r}");s.push_str("b");println!("{t}");}')
+    rust_error(d, source.name, "E0502")
+    template = 'fn main(){let x=VALUE;let y=x;println!("{x} {y}");}'
+    source.write_text(template.replace("VALUE", 'String::from("go")'))
+    rust_error(d, source.name, "E0382")
+    source.write_text(template.replace("VALUE", "7_i32"))
+    run(d, "rustc", "--edition=2021", source.name, "-o", "variation")
+    output(d, "7 7", "./variation")
+
+
+CHECKS = {C: check_c, RUST: check_rust}
 
 
 def isolated(leaf):

@@ -4,3 +4,4 @@ A growing collection of first-principles knowledge and agent skills for understa
 ## Catalog
 
 - [first-principles-reading-c](skills/engineering/languages/first-principles-reading-c/SKILL.md) · [Trace a swap](skills/engineering/languages/first-principles-reading-c/examples/trace.md)
+- [first-principles-reading-rust](skills/engineering/languages/first-principles-reading-rust/SKILL.md) · [Move a print across a mutation](skills/engineering/languages/first-principles-reading-rust/examples/trace.md)

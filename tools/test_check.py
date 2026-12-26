@@ -49,3 +49,10 @@ class Rejections(unittest.TestCase):
                 check.isolated(self.c)
         except check.Missing as exc:
             self.skipTest(str(exc))
+
+    @unittest.skipUnless(shutil.which("rustc"), "rustc unavailable")
+    def test_wrong_diagnostic(self):
+        source = self.root / "typo.rs"
+        source.write_text("fn main() { let = ; }")
+        with self.assertRaisesRegex(ValueError, "expected only E0502"):
+            check.rust_error(self.root, source.name, "E0502")

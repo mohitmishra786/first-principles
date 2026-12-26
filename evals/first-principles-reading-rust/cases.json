@@ -1,0 +1,6 @@
+{
+  "normal": "I moved a print statement below a call to push_str and now this code won’t compile. What did moving that one line change? Before, I had let mut s=String::from(\"hi\"); let r=&s; println!(\"{r}\"); s.push_str(\"!\"); println!(\"{s}\"); inside main.",
+  "tricky": "In Rust 2021, can I keep using r here? let mut s=String::from(\"a\"); let r=&s; let t=r; println!(\"{r}\"); s.push_str(\"b\"); println!(\"{t}\"); Explain briefly and keep the final print of the updated text.",
+  "transfer": "What happens in Rust with let x=String::from(\"go\"); let y=x; println!(\"{x} {y}\"); compared with let x=7_i32; let y=x; println!(\"{x} {y}\");? I need to keep reading both names.",
+  "near-miss": "Only format this Rust code. fn main(){let x=7;println!(\"{x}\");}"
+}

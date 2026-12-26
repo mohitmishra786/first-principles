@@ -33,3 +33,16 @@ caller's pointer unchanged. A negative output fixture guards against treating
 compilation alone as success. The first reporting test exposed phantom empty
 groups created during lookup. Reading missing groups without inserting them
 keeps absent observations distinct from paired results.
+
+## Rust
+
+Predict whether a print may follow a mutation. A likely error is extending a
+borrow to the closing brace regardless of use. Change only the position of
+the print. Require success with exact output on one side and E0502 on the
+other. A syntax failure must never count. Compare ownership of String and a
+Copy integer in a separate pair. Edition 2021 is a project choice.
+
+The accepted pair printed tea then tea! and the reversed use produced E0502.
+A second reference kept the shared borrow live even after the first name's
+last use. This prompted the explicit alias check. A syntax-only regression
+tests the diagnostic filter separately.

@@ -9,3 +9,4 @@ against the rubrics by the author. Automatic selection is unmeasured.
 | Step | Focused command | Focused / accumulated pass | Observation |
 | --- | --- | --- | --- |
 | C | `python3 tools/check.py --skill first-principles-reading-c` | 5 / 5 | C17 distinct and aliased swaps, local redirect, ordered stores |
+| Rust | `python3 tools/check.py --skill first-principles-reading-rust` | 5 / 8 | Rust 2021 output, E0502 including reference copy, E0382 versus i32 copy, syntax rejection |
