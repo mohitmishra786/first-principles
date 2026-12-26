@@ -58,3 +58,14 @@ A measured distribution or a different workload could reverse the decision.
 The 20% row returned 9 ms and 49 ms. Changing the denominator in a disposable
 copy left those times intact but failed the percentage check. Adding 0.5 ms
 per request moved the required hit fraction from 60% to 65%.
+
+## Construction
+
+Reject a fourth job while preserving three accepted jobs. A plausible mistake
+is silently evicting the first with bounded deque.append. Check both the
+return value and a full drain, including capacity one and reuse. If the user
+asks to retain only recent jobs, that same eviction becomes desirable.
+
+Appending D directly to a full bounded deque returned None and left B C D.
+The wrapper checks first and returned False with A B C intact. A disposable
+variant that dropped a job before returning False failed the drain test.

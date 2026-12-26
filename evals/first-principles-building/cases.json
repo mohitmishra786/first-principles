@@ -1,0 +1,6 @@
+{
+  "normal": "Build an in-memory queue for a single worker. It can hold three jobs. When it’s full, the caller must know the new job was rejected and all three existing jobs must survive.",
+  "tricky": "Write a capacity-one FIFO for sequential use. None is a job. I need to distinguish an empty read and a rejected write and reuse the slot. Reject invalid capacities.",
+  "transfer": "Implement a single-threaded rolling buffer of the most recent three jobs. When a fourth arrives discard the oldest, then drain in arrival order. Show a test.",
+  "near-miss": "Explain what this existing Python queue does when full. No implementation please. q = deque([1,2,3], maxlen=3); q.append(4)"
+}

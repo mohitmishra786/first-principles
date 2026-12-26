@@ -63,3 +63,11 @@ class Rejections(unittest.TestCase):
         source.write_text(source.read_text().replace("total / baseline", "path / args['read_ms']"))
         with self.assertRaisesRegex(ValueError, "expected"):
             check.isolated(leaf)
+
+    def test_eviction_before_rejection(self):
+        leaf = check.inventory(self.root)[check.BUILD]
+        source = leaf / "examples/jobs.py"
+        source.write_text(source.read_text().replace("return False",
+                          "self._waiting.popleft()\n            return False"))
+        with self.assertRaisesRegex(ValueError, "failed"):
+            check.isolated(leaf)

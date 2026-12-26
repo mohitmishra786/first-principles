@@ -168,7 +168,27 @@ assert estimate(0, 10, 1, 40) == (11, 51)
     run(d, sys.executable, "-E", "-s", "transfer.py")
 
 
-CHECKS = {C: check_c, RUST: check_rust, RESEARCH: check_research}
+BUILD = "first-principles-building"
+
+
+def check_build(d):
+    run(d, sys.executable, "-E", "-s", "-m", "unittest", "test_jobs")
+    (d / "transfer.py").write_text("""
+from collections import deque
+from jobs import Jobs
+
+q = Jobs(3)
+history = deque(maxlen=3)
+for job in "ABCD":
+    assert q.offer(job) is (job != "D")
+    history.append(job)
+assert [q.take() for _ in range(3)] == list("ABC")
+assert [history.popleft() for _ in range(3)] == list("BCD")
+""")
+    run(d, sys.executable, "-E", "-s", "transfer.py")
+
+
+CHECKS = {C: check_c, RUST: check_rust, RESEARCH: check_research, BUILD: check_build}
 
 
 def isolated(leaf):
