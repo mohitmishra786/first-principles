@@ -75,7 +75,47 @@ zero fully isolated, human-scored pairs. Explicit and automatic activation
 remain unknown. No paid model API was used. The [manual procedure](evals/README.md)
 works with two independently authenticated sessions.
 
-**Historical description exercise on 52 cases.** Two fresh evaluators each received only names,
+### Description selection with GPT-6 Luna
+
+At 55edb3d a fresh GPT-6 Luna context chose one skill or none for each
+of 65 shuffled public prompts. It received the names and descriptions,
+without the case labels or key in its input. The first attempt returned no
+selections. One retry produced a complete list. We compared those choices
+with targets fixed before the run.
+
+| Public case | Criterion | Matches |
+| --- | --- | ---: |
+| normal | Select the source skill | 13/13 |
+| tricky | Select the source skill | 12/13 |
+| transfer | Select the source skill | 13/13 |
+| compete | Select the route indicated by the case rubric | 13/13 |
+| near-miss | Avoid the source skill, allowing another relevant choice | 13/13 |
+
+The single mismatch was abstention on the empty-class percentage question.
+It asks whether two percentages should be averaged. A concise correction
+could be appropriate without a lesson. We kept the original target in the
+51/52 result and checked that interpretation separately.
+
+A second fresh Luna context classified 12 new shuffled questions about rates.
+It selected learning for all four explicit teaching requests and abstained
+on all four answer-only requests. It also abstained on four open questions
+without a stated teaching goal. These last four were exploratory. This
+pattern supports keeping the learning trigger narrow. When measuring routing,
+mark ambiguous teaching intent before a run and judge the mathematical
+answer separately. No score was changed after seeing a selection.
+
+To reconstruct the public input at 55edb3d, sort SKILL.md paths lexically,
+number from 1 and reserve 0 for no skill. In that order collect normal,
+tricky, transfer, compete and near-miss from each cases.json, then shuffle
+the single list using Python 3.12 random.Random(52197).shuffle. Show only
+numbered prompts and the numbered menu of names and descriptions.
+These were model-assisted classification exercises on a shared filesystem.
+They did not measure client activation, answer quality or a causal improvement.
+The private reserve was excluded.
+
+### Earlier description exercise
+
+On 52 public cases, two fresh evaluators each received only names,
 descriptions and the same shuffled natural prompts. They selected one
 skill or none. The first matched 37 of 39 intended choices. A patch claim
 went to technical research and cross-component measurement went to local
