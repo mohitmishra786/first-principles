@@ -19,7 +19,9 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 Current state — all four waves complete. The full implementation passed
 [Actions](https://github.com/mohitmishra786/first-principles/actions/runs/51991896601)
 at `3458575`. The catalog and full tree at `5eff971` passed the clean-clone
-suite and 13 isolated installs. This final checkpoint changes only this file.
+suite and 13 isolated installs. The [delivery run](https://github.com/mohitmishra786/first-principles/actions/runs/51992095794)
+at `9617510` passed and warned about the old checkout runtime. The workflow
+now pins checkout v7.0.1 for Node.js 24 with credential persistence disabled.
 Use `git rev-parse HEAD` and `gh run list --commit "$(git rev-parse HEAD)"`
 to identify the delivery commit and its [hosted result](https://github.com/mohitmishra786/first-principles/actions?query=branch%3Afeature%2Fwaves-2-4).
 
