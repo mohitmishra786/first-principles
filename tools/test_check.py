@@ -118,3 +118,36 @@ class Rejections(unittest.TestCase):
                 source.write_text(source.read_text().replace(old, new))
                 with self.assertRaisesRegex(ValueError, "AssertionError"):
                     check.isolated(leaf)
+
+    def test_case_independence_and_duplicates(self):
+        import json
+        folder = self.root / "evals" / check.C
+        path = folder / "cases.json"
+        original = json.loads(path.read_text())
+        for bad in ["What if all four must begin at 9 and no interviewer can take two at once?",
+                    "Explain this working list comprehension in plain language. There is no failure.",
+                    "Only explain how short-circuit evaluation works in this one boolean expression.",
+                    "Please diagnose why this code returns the wrong result before changing its performance.",
+                    "  " + original["normal"].upper()]:
+            path.write_text(json.dumps(dict(original, tricky=bad)))
+            with self.assertRaises(ValueError):
+                check.cases(folder)
+        path.write_text('{"normal":"duplicate",' + json.dumps(original)[1:])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            check.cases(folder)
+
+    def test_contamination(self):
+        for extra in ("rubric.md", "AGENTS.md", "before", "result.o", ".env"):
+            path = self.c / extra
+            path.touch()
+            with self.assertRaises(ValueError):
+                check.package(self.c)
+            path.unlink()
+
+    def test_install_has_no_extras(self):
+        import discovery
+        dest = self.root / "copy" / check.C
+        shutil.copytree(self.c, dest)
+        (dest / "extra.txt").write_text("not in source")
+        with self.assertRaises(ValueError):
+            discovery.verify_copy(self.c, dest)

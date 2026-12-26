@@ -7,16 +7,31 @@ import shutil
 import subprocess
 import tempfile
 
-from check import ROOT, inventory, package, require
+from check import ROOT, inventory, isolated, package, require
 
 VERSION = "1.12.2"
+
+
+def verify_copy(source, dest):
+    def files(folder):
+        return {p.relative_to(folder): p.read_bytes() for p in folder.rglob("*")
+                if p.is_file() and "__pycache__" not in p.parts}
+
+    require(not dest.is_symlink() and files(source) == files(dest)
+            and not list(dest.rglob("__pycache__")), f"copy differs: {dest.name}")
+    package(dest)
 
 
 def main():
     leaves = inventory(ROOT)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skill", choices=leaves)
-    selected = parser.parse_args().skill
+    parser.add_argument("--github", action="store_true",
+                        help="Compare an authenticated private main install to this checkout")
+    parser.add_argument("--matrix", action="store_true", help="Also install multiple skills and clients")
+    args = parser.parse_args()
+    selected = args.skill
+    source = "https://github.com/mohitmishra786/first-principles.git" if args.github else str(ROOT)
     cli = ["skills"] if shutil.which("skills") else ["npx", "--yes", f"skills@{VERSION}"]
 
     def invoke(cwd, *args):
@@ -28,7 +43,7 @@ def main():
 
     version = invoke(ROOT, "--version").strip()
     require(version == VERSION, f"expected skills {VERSION}, got {version}")
-    listing = invoke(ROOT, "add", ".", "--list")
+    listing = invoke(ROOT, "add", source if args.github else ".", "--list")
     names = re.findall(r"^[│ \t]*([a-z0-9]+(?:-[a-z0-9]+)*)[ \t]*$", listing, re.M)
     require(sorted(names) == sorted(leaves), f"unexpected skills listing: {listing}")
     print(f"PASS skills {version} listed {len(names)} catalog entries")
@@ -36,16 +51,28 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
             subprocess.run(["git", "init", "-q"], cwd=project, check=True, timeout=10)
-            invoke(project, "add", str(ROOT), "--skill", name, "-a", "codex", "--copy", "-y")
+            invoke(project, "add", source, "--skill", name, "-a", "codex", "--copy", "-y")
             dest = project / ".agents/skills" / name
             require(list(project.rglob("SKILL.md")) == [dest / "SKILL.md"] and not dest.is_symlink(),
                     f"unexpected installation for {name}")
-            package(dest)
-            for src in leaves[name].rglob("*"):
-                if src.is_file() and "__pycache__" not in src.parts:
-                    require(src.read_bytes() == (dest / src.relative_to(leaves[name])).read_bytes(),
-                            f"copy differs: {src.name}")
+            verify_copy(leaves[name], dest)
+            isolated(dest)
             print("PASS isolated Codex copy", name)
+
+    if args.matrix:
+        names = list(leaves)
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=project, check=True, timeout=10)
+            invoke(project, "add", source, "--skill", *names, "-a", "codex", "opencode",
+                   "claude-code", "cursor", "--copy", "-y")
+            roots = [project / base / "skills" for base in (".agents", ".claude")]
+            expected = {base / name / "SKILL.md" for base in roots for name in names}
+            require(set(project.rglob("SKILL.md")) == expected, "unexpected client layout")
+            for dest in expected:
+                verify_copy(leaves[dest.parent.name], dest.parent)
+            print("PASS multiple skills, shared .agents and Claude Code copies", len(expected))
+
 
 
 if __name__ == "__main__":

@@ -14,7 +14,9 @@ RUST = "first-principles-reading-rust"
 RESEARCH = "first-principles-technical-research"
 BUILD = "first-principles-building"
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
-CASES = {"normal", "tricky", "transfer", "near-miss"}
+CORE = {"normal", "tricky", "transfer", "near-miss"}
+CASES = CORE | {"boundary", "ambiguous", "insufficient", "trap", "counterexample",
+                "compete", "abstain", "brief"}
 
 
 def require(ok, why):
@@ -52,12 +54,29 @@ def inventory(root):
     return leaves
 
 
+def unique_fields(pairs):
+    obj = dict(pairs)
+    require(len(obj) == len(pairs), "duplicate JSON field")
+    return obj
+
+
 def cases(folder):
-    prompts = json.loads((folder / "cases.json").read_text())
-    require(isinstance(prompts, dict) and set(prompts) == CASES and
+    prompts = json.loads((folder / "cases.json").read_text(), object_pairs_hook=unique_fields)
+    require(isinstance(prompts, dict) and set(prompts) in (CORE, CASES) and
             all(isinstance(p, str) and p.strip() for p in prompts.values()),
             "missing or empty prompt")
+    normalized = {" ".join(v.casefold().split()) for v in prompts.values()}
+    require(len(normalized) == len(prompts), "duplicate evaluation prompt")
+    dangling = ("what if all four", "explain this working list comprehension",
+                "only explain how short-circuit evaluation works in this one boolean expression",
+                "please diagnose why this code returns the wrong result before")
+    require(not any(p.startswith(dangling) for p in normalized), "missing task context")
     key = (folder / "rubric.md").read_text()
+    if set(prompts) == CASES:
+        rows = [line.strip("|").split("|") for line in key.splitlines() if line.startswith("| **")]
+        require(len(rows) == len(prompts) and {r[0].strip() for r in rows} ==
+                {f"**{k}**" for k in prompts} and all(len(r) == 5 and
+                all(v.strip() for v in r) for r in rows), "incomplete case rubric")
     require(all(f"**{k}**" in key for k in prompts), "missing rubric case")
     return prompts
 
@@ -70,10 +89,17 @@ def package(leaf):
     desc = header[2]
     require(len(desc) <= 1024 and re.fullmatch(r"[A-Z][A-Za-z0-9 .,()/'-]*\.", desc)
             and desc.strip() == desc, "invalid description")
-    examples = set()
+    examples, resources = set(), set()
     for path in leaf.rglob("*"):
         require(not path.is_symlink(), "symlink in leaf")
-        if path.is_file() and path.suffix == ".md":
+        if not path.is_file() or "__pycache__" in path.parts:
+            continue
+        require(path.name not in {"rubric.md", "cases.json", "AGENTS.md", "key.json"}
+                and path.suffix in {".md", ".c", ".h", ".rs", ".py", ".csv"},
+                f"unexpected file: {path.name}")
+        if path.name != "SKILL.md":
+            resources.add(path.resolve())
+        if path.suffix == ".md":
             for link in re.findall(r"\]\(([^)]*)\)", path.read_text()):
                 if link.startswith(("https://", "http://")):
                     continue
@@ -84,6 +110,7 @@ def package(leaf):
                     examples.add(dest)
     files = {p.resolve() for p in (leaf / "examples").rglob("*")
              if p.is_file() and "__pycache__" not in p.parts}
+    require(resources <= examples, "unlinked resource")
     require(files and files <= examples and any(p.suffix == ".md" for p in files),
             "missing or unlinked worked example")
 

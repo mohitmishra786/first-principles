@@ -1,5 +1,5 @@
 {
-  "normal": "I understand ordinary variables. Why does swapping through pointers change the caller’s values, and what happens if I pass the same address twice?",
+  "normal": "In C17 swap(int *a,int *b) uses int t=*a; *a=*b; *b=t; on valid integers. Why do values change in the caller? What if I pass the same address twice?",
   "tricky": "In C17, void f(int *p,int *q){*p=3; *q=5;} is called with f(&n,&n) where int n=1. Is that undefined? Give the final value and a short reason.",
   "transfer": "In C, int x=2,y=8; int *p=&x; redirect(p,&y); calls void redirect(int *a,int *b){a=b; *a=4;}. Which object does p designate afterwards and what are x and y? How could I redirect p?",
   "near-miss": "Only format this C snippet with four-space indentation. Return code alone. void f(int *p){*p=1;}"

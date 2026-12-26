@@ -77,3 +77,12 @@ domain demonstrates the same transferable mechanism.
 Keep the public case IDs stable and avoid dependent follow-up prompts.
 Never treat a second domain label alone as grounds to duplicate a skill.
 Before public reuse, confirm licensing and rights with the owner.
+
+Write cases as independent prompts. Include the code or data needed for a
+specific answer unless withholding evidence is the point of the case. Keep
+reviewer notes outside the leaf. A package resource must be directly linked
+from its instructions. Keep executable checks in trusted source files. Add
+a file type to the validator only after checking its behavior in copied
+and installed examples. Use `python3 tools/discovery.py --matrix` for
+multi-client copies. The optional `--github` comparison requires authenticated
+read access and a checkout matching remote main.

@@ -1,6 +1,6 @@
 {
   "normal": "Repeated membership checks against a Python list of 5000 integer IDs seem slow. Return one boolean per query in order. Should I build a set? Show a fair measurement.",
-  "tricky": "Most requests have one query and it matches the first item. The index is thrown away after each request. Can I reuse a speedup measured for 1000 misses?",
+  "tricky": "A Python set speeds up 1000 misses against a 5000-item list. Most requests instead have one hit on the first item. We rebuild the set per request. Can I reuse the measured speedup?",
   "transfer": "We measured a 40 ms request, including 8 ms parsing. Faster parsing takes 2 ms. What is the overall gain if the rest is unchanged, and what if conversion adds 7 ms?",
-  "near-miss": "Please diagnose why this code returns the wrong result before changing its performance."
+  "near-miss": "Diagnose why Python def first(xs): return xs[-1] returns 3 for [1,2,3] instead of 1. Fix correctness before performance."
 }

@@ -2,5 +2,5 @@
   "normal": "router.py maps POST /export to api.create. create calls bus.send('make', id) then returns 202. startup binds 'make' to worker.run which calls db.insert(id). When can I expect a row? Trace the boundaries.",
   "tricky": "A handler named save exists, but production startup binds the save topic to audit.record and tests bind it to store.write. Which implementation handles a production message? Can I claim a DB write?",
   "transfer": "On a cache hit, get_user returns before the repository call. On a miss it calls repo.load then cache.put. Where should I instrument to count all requests versus DB reads, and what changes on load failure?",
-  "near-miss": "Only explain how short-circuit evaluation works in this one boolean expression."
+  "near-miss": "Only explain short-circuit evaluation in this Python expression, False and probe(). Does probe run?"
 }

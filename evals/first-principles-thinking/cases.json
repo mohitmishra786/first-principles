@@ -1,6 +1,6 @@
 {
   "normal": "Four one-hour interviews, one interviewer each, two interviewers available 9–11. My manager insists we need four interviewers. Is that logically necessary?",
-  "tricky": "What if all four must begin at 9 and no interviewer can take two at once? Is there any way to use two?",
+  "tricky": "Four one-hour interviews must all start at 9. Each requires a dedicated interviewer for the full hour. Can two interviewers cover them?",
   "transfer": "Can 3 indivisible two-hour jobs run on two identical machines in 3 hours? A colleague says six machine-hours proves it. What changes if splitting and resuming on another machine is free?",
   "near-miss": "Reword 'interviews start at nine' formally."
 }

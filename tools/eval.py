@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from check import CASES, CHECKS, ROOT, cases, copy_leaf, inventory, package, require
+from check import CASES, CHECKS, ROOT, cases, copy_leaf, inventory, package, require, unique_fields
 
 CONDITIONS = ("baseline", "treatment")
 DIMENSIONS = ("correctness", "mechanism", "verification", "usefulness")
@@ -43,7 +43,7 @@ def save(path, data):
 
 
 def read(path):
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(), object_pairs_hook=unique_fields)
     require(isinstance(data, dict), f"expected JSON object in {path}")
     return data
 
@@ -60,6 +60,7 @@ def prepare(root, name, case, mode, parent=None, *, leaves=None):
         prompt = (local / "prompt.txt").read_text().strip()
         require(prompt and (local / "rubric.md").read_text().strip(), "empty local case")
     else:
+        require(case in prompts, "case unavailable for this skill")
         prompt = prompts[case]
     parent = Path(parent or tempfile.gettempdir()).resolve()
     require(not parent.is_relative_to(root.resolve()), "choose a workspace outside checkout")

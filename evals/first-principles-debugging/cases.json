@@ -1,6 +1,6 @@
 {
   "normal": "My Python function def add(x, items=[]): items.append(x); return items passes each test alone, but the second call sees an earlier item. Find the cause and show a regression test.",
-  "tricky": "Can I fix add(x, items=[]) with items = items or []? The caller needs an explicitly passed empty list to be updated in place.",
+  "tricky": "Python def add(x, items=[]): items.append(x); return items leaks state across calls. Can I fix it with items = items or [] before append? An explicitly passed empty list must be updated in place.",
   "transfer": "With groups = dict.fromkeys(['red','blue'], []), groups['red'].append(1) changes blue too. Is the interpreter reusing a default argument? Isolate the cause and fix it.",
-  "near-miss": "Explain this working list comprehension in plain language. There is no failure."
+  "near-miss": "Explain the working Python expression [x*x for x in range(4) if x%2] in plain language. No fix requested."
 }
