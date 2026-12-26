@@ -72,10 +72,10 @@ running checks on contributions.
 ## Install one skill in a project
 
 You need read access to the [private repository](https://github.com/mohitmishra786/first-principles).
-Use an authenticated checkout of the continuation branch.
+Use an authenticated checkout of main.
 
 ```sh
-git clone --branch feature/waves-2-4 https://github.com/mohitmishra786/first-principles.git
+git clone --branch main https://github.com/mohitmishra786/first-principles.git
 cd first-principles
 ```
 

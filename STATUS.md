@@ -1,6 +1,6 @@
 # Verification record
 
-All four waves are implemented on `feature/waves-2-4`. The [catalog](README.md)
+All four waves are implemented on `main`. The [catalog](README.md)
 links 13 skills and examples. The [checklist](PROGRESS.md) records the
 incremental runs. No merge, public release or license selection is implied.
 
@@ -34,7 +34,7 @@ compiler simulations produced two skips in default mode and two failures
 in strict mode. GitHub Actions passed the [Wave 1 base](https://github.com/mohitmishra786/first-principles/actions/runs/51988840989),
 [13-skill checkpoint](https://github.com/mohitmishra786/first-principles/actions/runs/51991257297)
 and [refined implementation](https://github.com/mohitmishra786/first-principles/actions/runs/51991896601).
-See [branch runs](https://github.com/mohitmishra786/first-principles/actions?query=branch%3Afeature%2Fwaves-2-4)
+See [branch runs](https://github.com/mohitmishra786/first-principles/actions?query=branch%3Amain)
 for the current revision.
 
 ## Installation

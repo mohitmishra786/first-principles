@@ -18,3 +18,20 @@ and support files. Keep [progress](PROGRESS.md) current with the revision,
 test outcomes, limitations and exact resumption action. Keep host-specific
 setup and review responses outside version control. Never infer model
 activation from a package listing.
+
+## Main development workflow
+
+Fetch and inspect origin/main before starting. Work directly on main and
+preserve unrelated edits and historical branches. Use small verified commits
+and ordinary fast-forward pushes. Never force a push or bypass protections.
+Verify the exact remote revision and Actions result. Keep the project private.
+Use the repository owner's configured identity without attribution trailers.
+Do not select a license or publish. If the remote advances, inspect the new
+commits and integrate without overwriting work.
+
+Before an edit record a failing check or observable acceptance criterion.
+Test one coherent change at a time. Give cases independent context and
+retain stable IDs. When a skill changes verify its isolated installation,
+run focused checks, then the accumulated strict suite. Update PROGRESS.md
+with the next unverified action. Distinguish packaged examples, public
+prompts, unseen trials, model judgments and independent human ratings.

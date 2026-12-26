@@ -1,0 +1,51 @@
+# What would justify a skill?
+
+A capable model can often state a familiar rule. In the earlier C pilot
+both answers got the values right. More instructions can add a gratuitous
+table or anchor the answer to an irrelevant example. A useful intervention
+changes a decision, catches a specific mistake or reduces the work of
+checking it. Plausible failure modes below are hypotheses about answers,
+not claims about population error rates.
+
+Test the rule with a case that breaks the shortcut. Change the domain
+while keeping the mechanism, then reverse one premise. Favor a short
+decision cue and optional evidence over compulsory output. Check actual
+consequences separately from clarity. Retain a separate leaf when its
+trigger, decisive observation and failure cost differ. Merge or retire it
+if blinded repeated trials on unfamiliar tasks show no useful distinction,
+higher error rates or added effort without benefit.
+
+## Inspection at 813da5d
+
+All 13 leaves copied and their examples passed. Each had four public
+cases, a short instruction and no optional decision reference. The
+examples were readable, but none alone established broad transfer.
+For each row the test is also the criterion for revising the package.
+The final column marks where a confident answer should stop or reroute.
+
+| Leaf suffix | Risk or missing mechanism | Distinguishing check | Limit |
+| --- | --- | --- | --- |
+| thinking | Packing treated as a general proof | Reverse an implication and vary a causal confounder | Skip edits |
+| research | Root ID assumed known | Trace selective reports to missing units | Withhold an unsupported rate |
+| learning | Worked result mistaken for learning | Vary exposure then ask for delayed recall | Respect answer-only requests |
+| reading-c | Swap hides bounds and allocation | Check array decay, ownership and a failed resize | No ABI guess |
+| reading-rust | Last use shortcut hides destruction | Compare dynamic borrow errors and scope exit | Require concrete trait bounds |
+| technical-research | Means hide validity and semantics | Reconcile a spec with a measured implementation | No p95 inference |
+| building | Sequential guard copied to concurrent callers | Account for in-flight work and atomic admission | Avoid production guarantees |
+| code-reading | Single loop hides unwinding | Trace recursive exits and callbacks | No invented schedule |
+| codebase-understanding | Dispatch hides commit boundary | Correlate publish, replay and persistence | No inference from a diagram alone |
+| system-design | Fluid average hides skew | Budget a hot partition and failure domain | No latency percentile guarantee |
+| debugging | One stable leak hides intermittency | Force an interleaving and challenge the fix | Distinguish reduced frequency from elimination |
+| optimization | Throughput proxies hide tails | Compute setup crossover and bound the gain | Require equivalent semantics |
+| code-review | Single comparator hides compatibility | Exercise cleanup failure and concurrent access | No speculative blocker |
+
+## Tooling findings
+
+The original report keyed summaries only by mode and case. Adjacent
+candidate folders could be read together on a shared host. A four-ID
+allowlist prevented expansion. Several questions assumed prior context.
+The installer checked for missing files but accepted extras. The sole CI
+job exercised no installation path. The README pointed at a historical
+branch. These observations motivate targeted regressions before edits.
+Keep the three-level layout while both structural checks and actual CLI
+discovery agree. Revisit it if a supported client loses descendants.
