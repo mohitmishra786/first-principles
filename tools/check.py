@@ -39,10 +39,12 @@ def inventory(root):
     readme = (root / "README.md").read_text()
     catalog = re.findall(r"\[([a-z0-9-]+)\]\((skills/[^)]+/SKILL.md)\)", readme)
     expected = [(n, (p / "SKILL.md").relative_to(root).as_posix()) for n, p in leaves.items()]
-    for page in [root / "README.md", *(root / "evals").rglob("*.md")]:
+    for page in [*root.glob("*.md"), *(root / "evals").rglob("*.md")]:
         for link in re.findall(r"\]\(([^)]*)\)", page.read_text()):
             if not link.startswith(("https://", "http://")):
-                require((page.parent / link).is_file(), f"broken documentation link: {link}")
+                target = (page.parent / link).resolve()
+                require(not Path(link).is_absolute() and target.is_relative_to(root.resolve())
+                        and target.is_file(), f"broken documentation link: {page.name} → {link}")
     require(leaves and sorted(catalog) == sorted(expected), "catalog mismatch")
     require(set(leaves) == set(CHECKS), "missing skill or example check")
     require(set(leaves) == {p.name for p in (root / "evals").iterdir() if p.is_dir()},
@@ -80,7 +82,8 @@ def package(leaf):
                         and dest.is_file(), f"broken or escaping link: {link}")
                 if path.name == "SKILL.md":
                     examples.add(dest)
-    files = {p.resolve() for p in (leaf / "examples").rglob("*") if p.is_file()}
+    files = {p.resolve() for p in (leaf / "examples").rglob("*")
+             if p.is_file() and "__pycache__" not in p.parts}
     require(files and files <= examples and any(p.suffix == ".md" for p in files),
             "missing or unlinked worked example")
 
@@ -210,9 +213,14 @@ CHECKS = {C: check_c, RUST: check_rust, RESEARCH: check_research, BUILD: check_b
 CHECKS.update({f"first-principles-{slug}": check_scenario for slug in SCENARIOS})
 
 
+def copy_leaf(leaf, destination):
+    return shutil.copytree(leaf, destination, symlinks=True,
+                           ignore=shutil.ignore_patterns("__pycache__"))
+
+
 def isolated(leaf):
     with tempfile.TemporaryDirectory() as tmp:
-        copy = shutil.copytree(leaf, Path(tmp) / leaf.name, symlinks=True)
+        copy = copy_leaf(leaf, Path(tmp) / leaf.name)
         package(copy)
         CHECKS[leaf.name](copy / "examples")
 

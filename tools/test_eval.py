@@ -16,7 +16,7 @@ class Synthetic(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.parent = Path(tmp.name)
         self.root = self.parent / "checkout"
-        for name in ("skills", "evals"):
+        for name in ("skills", "evals", ".github"):
             shutil.copytree(check.ROOT / name, self.root / name)
         for page in check.ROOT.glob("*.md"):
             shutil.copy(page, self.root)

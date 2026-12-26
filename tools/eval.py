@@ -3,12 +3,11 @@ import argparse
 import collections
 import json
 import secrets
-import shutil
 import sys
 import tempfile
 from pathlib import Path
 
-from check import CASES, CHECKS, ROOT, cases, inventory, package, require
+from check import CASES, CHECKS, ROOT, cases, copy_leaf, inventory, package, require
 
 CONDITIONS = ("baseline", "treatment")
 DIMENSIONS = ("correctness", "mechanism", "verification", "usefulness")
@@ -54,7 +53,7 @@ def prepare(root, name, case, mode, parent=None):
         project.mkdir()
         text = prompt
         if side == "treatment":
-            shutil.copytree(leaf, project / ".agents/skills" / name)
+            copy_leaf(leaf, project / ".agents/skills" / name)
             if mode == "explicit":
                 text = f"${name}\n\n{prompt}"
         (project / "task.txt").write_text(text + "\n")
@@ -80,7 +79,7 @@ def blind(trial):
     review.mkdir()
     save(trial / "key.json", mapping)
     for label, side in mapping.items():
-        shutil.copyfile(trial / f"{side}.txt", review / f"{label}.txt")
+        (review / f"{label}.txt").write_bytes((trial / f"{side}.txt").read_bytes())
     blank = dict.fromkeys(DIMENSIONS)
     blank.update(critical=[], excessive=None, irrelevant=None)
     save(review / "scores.json", dict.fromkeys(LABELS, blank))

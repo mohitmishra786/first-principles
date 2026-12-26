@@ -1,4 +1,4 @@
-"""Deterministic fluid lower bounds. None means an existing backlog cannot drain."""
+"""Integer quantities and rates. Ideal fluid lower bounds. None means an existing backlog cannot drain."""
 from fractions import Fraction
 
 

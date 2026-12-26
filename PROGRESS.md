@@ -16,7 +16,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — code-review verified. Next action — review all skills and run the behavioral and package checks.
+Current state — package review verified. Next action — check scoring and candidate isolation across all public prompts.
 
 ## Evidence by checkpoint
 
@@ -46,3 +46,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **optimization** after d88bc2c · focused 5 passed · CLI copy passed · 38 PASS | 0 FAIL | 0 SKIP
 
 - **code-review** after 821c374 · focused 5 passed · CLI copy passed · 41 PASS | 0 FAIL | 0 SKIP
+
+- **Review** after 009a22a · [CI passed](https://github.com/mohitmishra786/first-principles/actions/runs/51991257297). Reproduced the bytecode packaging failure and unchecked root links. Both regressions now pass. All 13 external documentation URLs responded with HTTP 200, with referenced fragments present where specified.

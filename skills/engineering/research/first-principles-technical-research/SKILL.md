@@ -1,6 +1,6 @@
 ---
 name: first-principles-technical-research
-description: Investigate a technical claim or compare engineering options using falsifiable predictions, workload evidence and a decision threshold. Skip plain rewrites.
+description: Assess an engineering claim before a decision using falsifiable predictions, workload evidence and a decision threshold. Skip prose edits and implementation tuning.
 ---
 
 # Test a technical claim

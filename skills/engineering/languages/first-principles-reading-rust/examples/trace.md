@@ -14,8 +14,9 @@ No line runs. To read the updated value, create view after the push instead.
 From this directory, run the commands separately with Rust 2021.
 
 ```sh
-rustc --edition=2021 before.rs -o before && ./before
-rustc --edition=2021 after.rs -o after
+out=$(mktemp -d)
+rustc --edition=2021 before.rs -o "$out/before" && "$out/before"
+rustc --edition=2021 after.rs -o "$out/after"
 ```
 
 Verify the [receiver type](https://doc.rust-lang.org/std/string/struct.String.html#method.push_str)

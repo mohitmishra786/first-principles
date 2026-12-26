@@ -1,4 +1,5 @@
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,7 +12,7 @@ class Rejections(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for name in ["skills", "evals"]:
+        for name in ("skills", "evals", ".github"):
             shutil.copytree(check.ROOT / name, self.root / name)
         for page in check.ROOT.glob("*.md"):
             shutil.copy(page, self.root)
@@ -82,3 +83,22 @@ class Rejections(unittest.TestCase):
         (self.c / "examples/trace.md").unlink()
         with self.assertRaisesRegex(ValueError, "broken"):
             check.package(self.c)
+
+    def test_after_running_the_tutorial(self):
+        leaf = check.inventory(self.root)[check.BUILD]
+        check.run(leaf / "examples", sys.executable, "-E", "-m", "unittest", "test_jobs")
+        check.package(leaf)
+        check.isolated(leaf)
+
+    def test_root_links(self):
+        with (self.root / "DESIGN.md").open("a") as page:
+            page.write("[missing](NO_SUCH_DOCUMENT.md)")
+        with self.assertRaisesRegex(ValueError, "documentation link"):
+            check.inventory(self.root)
+
+    def test_scenario_rejects_wrong_result(self):
+        leaf = check.inventory(self.root)["first-principles-code-reading"]
+        source = leaf / "examples/demo.py"
+        source.write_text(source.read_text().replace("value is not None", "value"))
+        with self.assertRaisesRegex(ValueError, "AssertionError"):
+            check.isolated(leaf)

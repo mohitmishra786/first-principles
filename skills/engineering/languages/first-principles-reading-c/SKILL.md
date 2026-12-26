@@ -23,6 +23,7 @@ changes the result. State necessary assumptions briefly.
    ran and the dialect, or label a prediction. A successful run cannot prove
    defined behavior.
 
-Give an expert the rule and consequence. For a learner show a short trace
+For a direct question, lead with the result and decisive store. Use a table
+only if it helps track changing targets. For a learner show a short trace
 and, if useful, vary one target. Stop once the requested outcome and its
 limits are clear.

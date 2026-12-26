@@ -1,6 +1,6 @@
 ---
 name: first-principles-research
-description: Reconcile conflicting accounts, trace source dependence and report justified uncertainty across domains. Skip copyediting and engineering benchmark design.
+description: Reconcile conflicting accounts, trace source dependence and report justified uncertainty across domains. Use for source disputes. Skip copyediting and engineering performance predictions.
 ---
 
 # What can the sources support?
