@@ -1,0 +1,6 @@
+{
+  "normal": "Review the change to limits.py:12. The contract accepts amounts up to and including balance. Before: return amount <= balance. After: return amount < balance. What should block this patch?",
+  "tricky": "The patch changes names only and tests still pass. Can I conclude that performance regressed because the new variable names are longer?",
+  "transfer": "Review retry.py:8 where max_retries means retries after the first attempt. The patch changes range(max_retries + 1) to range(max_retries). The operation can fail on every attempt. Give the smallest failing test.",
+  "near-miss": "Design and implement a new retry library from scratch. There is no existing diff."
+}

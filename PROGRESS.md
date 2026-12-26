@@ -11,12 +11,12 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [x] system-design
 - [x] debugging
 - [x] optimization
-- [ ] code-review
+- [x] code-review
 - [ ] Behavioral evaluation and limitations
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — optimization verified. Next action — review a changed predicate against its contract.
+Current state — code-review verified. Next action — review all skills and run the behavioral and package checks.
 
 ## Evidence by checkpoint
 
@@ -44,3 +44,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **debugging** after a9d000f · focused 5 passed · CLI copy passed · 35 PASS | 0 FAIL | 0 SKIP
 
 - **optimization** after d88bc2c · focused 5 passed · CLI copy passed · 38 PASS | 0 FAIL | 0 SKIP
+
+- **code-review** after 821c374 · focused 5 passed · CLI copy passed · 41 PASS | 0 FAIL | 0 SKIP

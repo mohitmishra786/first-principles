@@ -34,6 +34,7 @@ python3 skills/engineering/research/first-principles-technical-research/examples
 - [first-principles-system-design](skills/engineering/design/first-principles-system-design/SKILL.md) · [Size for recovery](skills/engineering/design/first-principles-system-design/examples/guide.md)
 - [first-principles-debugging](skills/engineering/diagnostics/first-principles-debugging/SKILL.md) · [Isolate a state leak](skills/engineering/diagnostics/first-principles-debugging/examples/guide.md)
 - [first-principles-optimization](skills/engineering/diagnostics/first-principles-optimization/SKILL.md) · [Measure a lookup change](skills/engineering/diagnostics/first-principles-optimization/examples/guide.md)
+- [first-principles-code-review](skills/engineering/quality/first-principles-code-review/SKILL.md) · [Review a behavioral regression](skills/engineering/quality/first-principles-code-review/examples/guide.md)
 
 ## Check the examples
 

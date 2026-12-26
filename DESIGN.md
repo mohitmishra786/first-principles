@@ -109,3 +109,7 @@ for the latter. Consider indexing repeated misses if memory permits. A CI
 time threshold would depend on the host, so tests check equivalence and
 sampling while the experiment reports performance. Neither workload
 establishes the production mix.
+
+## Review a behavioral regression
+
+Debugging starts from a symptom. A review must attribute the change to a specific edit. The base and patch agree for missing and positive sizes. At zero only the proposed version fails the count-only contract. Keeping the intentionally faulty version separate makes the finding reproducible.
