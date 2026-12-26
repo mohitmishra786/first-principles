@@ -6,6 +6,7 @@ import json
 import secrets
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 from check import CASES, CHECKS, ROOT, cases, copy_leaf, inventory, package, require, unique_fields
@@ -18,6 +19,7 @@ OLD_SETTINGS = ("model", "effort", "tools", "budget")
 SETTINGS = (*OLD_SETTINGS, "model_version", "environment", "reviewer")
 REVISIONS = ("skill_revision", "prompt_revision", "rubric_revision")
 METRICS = ("tool_calls", "tokens", "elapsed_ms")
+UNKNOWN = ("", "unknown", "n/a", "unavailable")
 EXTRA = ("assumptions", "adherence", "transfer", "unsupported", "completed")
 
 
@@ -33,7 +35,7 @@ def cohort(meta, trial):
     keys = ("mode", "case", *SETTINGS, *REVISIONS)
     values = tuple(meta.get(k) or "unknown" for k in keys)
     # Missing identifiers must never cause even two historical trials to pool.
-    if any(v.strip().lower() in ("", "unknown", "n/a", "unavailable") for v in values):
+    if any(v.strip().lower() in UNKNOWN for v in values):
         return (*values, trial.name)
     return values
 
@@ -80,7 +82,6 @@ def prepare(root, name, case, mode, parent=None, *, leaves=None):
                                                for p in sorted(leaf.rglob("*"))
                                                if p.is_file() and "__pycache__" not in p.parts))
     # Transfer only one archive to each clean host. Never expose the trial folder.
-    import zipfile
     activation = {}
     for side in CONDITIONS:
         project = work / secrets.token_hex(5)
@@ -97,7 +98,8 @@ def prepare(root, name, case, mode, parent=None, *, leaves=None):
                     bundle.write(path, path.relative_to(project))
         (trial / f"{side}.txt").touch()
         activation[side] = {"state": "unknown", "evidence": ""}
-        print(f"{side}  Stage {project} as /task on a separate clean host. Send task.txt verbatim.")
+        print(f"{side}  Transfer only {trial / (side + '.zip')} to its own clean host.")
+        print(f"  Local staging copy {project}. On the host unpack as /task and send task.txt verbatim.")
         print(f"  Save final answer in {trial / (side + '.txt')}")
     save(trial / "session.json", dict(skill=name, case=case, mode=mode, synthetic=False,
                                       activation=activation, **settings))
@@ -186,7 +188,7 @@ def compare(trial, name, synthetic=False):
     for item in meta["activation"].values():
         fields(item, ("state", "evidence"))
         require(item["state"] in ("yes", "no", "unknown") and isinstance(item["evidence"], str)
-                and (item["state"] == "unknown" or item["evidence"].strip()),
+                and (item["state"] == "unknown" or item["evidence"].strip().lower() not in UNKNOWN),
                 "known activation needs evidence")
     require(all(isinstance(meta[k], str) for k in (OLD_SETTINGS if legacy else SETTINGS)), "invalid settings")
     if not synthetic and meta["real"] is not True:
@@ -195,10 +197,14 @@ def compare(trial, name, synthetic=False):
         return mode, case, "inconclusive", "historical revisions, environment or reviewer unknown"
     require(meta["reviewer"] in ("", "human", "model", "automated", "unknown"), "invalid reviewer")
     required = [k for k in SETTINGS if k != "model_version"]
-    if not (meta["isolated"] and meta["matched"] and meta["isolation_evidence"].strip()
-            and all(meta[k].strip().lower() not in ("", "unknown", "n/a", "unavailable")
+    if meta["activation"]["baseline"]["state"] == "yes":
+        return mode, case, "inconclusive", "target appeared in baseline"
+    if mode == "explicit" and meta["activation"]["treatment"]["state"] != "yes":
+        return mode, case, "inconclusive", "explicit treatment activation unconfirmed"
+    if not (meta["isolated"] and meta["matched"]
+            and meta["isolation_evidence"].strip().lower() not in UNKNOWN
+            and all(meta[k].strip().lower() not in UNKNOWN
                     for k in required)):
-
         return mode, case, "inconclusive", "isolation or matching unconfirmed"
     review = trial / "review"
     if not (review / "scores.json").exists():

@@ -34,3 +34,4 @@ Next action — verify the private install matrix, source links and final review
 - [x] Added a separate npm installation job on main pushes and pull requests. Toolchains and authentication are separate from offline checking.
 - [x] Both jobs passed [on main](https://github.com/mohitmishra786/first-principles/actions/runs/51995224044). Verified learning abstracts in Europe PMC and linked the accessible records after publisher redirects returned 403.
 - [x] Verified the original Amdahl paper identifier and made the derivation independent of unavailable publisher full text.
+- [x] Rejected three contradictory evidence patterns that could previously be counted as wins. Verified separate Linux mounts for both C conditions in both modes. CLI refresh still failed before inference.

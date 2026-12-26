@@ -37,6 +37,8 @@ class Synthetic(unittest.TestCase):
         meta = runner.read(trial / "session.json")
         meta.update(dict.fromkeys(runner.SETTINGS, "synthetic"), synthetic=True, real=False, reviewer="human", isolation_evidence="simulated",
                     isolated=True, matched=True)
+        if mode == "explicit":
+            meta["activation"]["treatment"] = dict(state="yes", evidence="simulated trace")
         runner.save(trial / "session.json", meta)
         runner.blind(trial)
         path = trial / "review/scores.json"
@@ -208,3 +210,17 @@ class Synthetic(unittest.TestCase):
         runner.save(path, m)
         with self.assertRaisesRegex(ValueError, "tokens"):
             runner.compare(t, check.C, True)
+
+    def test_conflicting_evidence(self):
+        trial = self.fixture(1, 2, mode="explicit")
+        path = trial / "session.json"
+        original = runner.read(path)
+        self.assertEqual(runner.compare(trial, check.C, True)[2], "win")
+        for side, state in [("baseline", "yes"), ("treatment", "no"), ("treatment", "unknown")]:
+            m = dict(original, activation=dict(original["activation"]))
+            m["activation"][side] = dict(state=state, evidence="simulated trace")
+            runner.save(path, m)
+            with self.subTest(side=side):
+                self.assertEqual(runner.compare(trial, check.C, True)[2], "inconclusive")
+        runner.save(path, dict(original, isolation_evidence="unknown"))
+        self.assertEqual(runner.compare(trial, check.C, True)[2], "inconclusive")

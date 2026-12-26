@@ -127,3 +127,23 @@ For routing, distinguish missing activation on a relevant prompt, unnecessary
 activation on a near miss and missing telemetry. Keep unknowns out of rates
 and report their number. The public cases and worked examples can overlap,
 so reserve local cases for claims about unfamiliar tasks.
+
+## Evidence gates
+
+A session trace showing the target in baseline invalidates the comparison.
+Explicit treatment requires positive invocation evidence. For automatic
+routing the answer can still be judged if activation is unknown, but that
+trial contributes no activation evidence. A trace contradicting the
+isolation checklist takes precedence over a checked box.
+
+For each skill, run the same natural prompt in separate explicit and routing
+pairs. Start with normal, transfer, near-miss and compete. Use the expected
+task in the rubric for compete, which can legitimately belong to another
+skill. Keep reasons and correct actions in the reviewer workspace. Repeat
+under the same settings with fresh sessions. Do not pool a public trial with
+a locally reserved one. Refresh local cases after seeing any answers.
+
+Under each skill, the twelve IDs cover ordinary and difficult work, a
+boundary, an ambiguity, missing information, a misleading premise, a
+counterexample, transfer, competition, exclusion, abstention and brevity.
+A field value of unknown never confirms isolation.
