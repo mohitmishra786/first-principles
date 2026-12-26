@@ -5,16 +5,19 @@ a separate skill only with an example where that approach fails and a clear
 routing boundary. Cross-link related work in the catalog. Avoid duplicating
 a leaf under multiple subjects.
 
-1. Write a failing case first. In `evals/<name>/` give cases.json four stable
-   prompt IDs (normal, tricky, transfer and near-miss). In rubric.md use each
-   ID in bold and state expected observations and critical errors. Use the
+1. Write a failing case first. In `evals/<name>/` use the twelve stable
+   IDs in tools/check.py. Match the [rubric table](evals/first-principles-thinking/rubric.md)
+   with one row per prompt. Explain full credit, an alternative, a critical
+   failure and why the case matters. Avoid literal pipe characters in cells. Use the
    [shared anchors](evals/README.md). For revisions preserve old cases and
    add a focused regression in tools. Record the starting result or the
    absence of an independent baseline.
 2. Work on one `skills/<domain>/<family>/<name>/SKILL.md` at a time.
    Include a trigger, exclusions, relevant inputs, mechanism, output, check
    and stopping rule. Keep a worked Markdown example and its runnable
-   sources under examples/. Link every example from SKILL.md using ordinary
+   sources under examples/. Add a concise references/decisions.md with
+   primary evidence, limits and a transfer exercise. Use examples/experiment.py
+   for a second runnable check or register an equivalent compiler case. Link every example from SKILL.md using ordinary
    inline relative paths without fragments or spaces. Keep supporting files
    in the leaf, with external sources for optional verification. No symlinks,
    category skills, templates or evaluation keys in the installation.

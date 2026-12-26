@@ -62,7 +62,7 @@ def unique_fields(pairs):
 
 def cases(folder):
     prompts = json.loads((folder / "cases.json").read_text(), object_pairs_hook=unique_fields)
-    require(isinstance(prompts, dict) and set(prompts) in (CORE, CASES) and
+    require(isinstance(prompts, dict) and set(prompts) == CASES and
             all(isinstance(p, str) and p.strip() for p in prompts.values()),
             "missing or empty prompt")
     normalized = {" ".join(v.casefold().split()) for v in prompts.values()}
@@ -72,13 +72,21 @@ def cases(folder):
                 "please diagnose why this code returns the wrong result before")
     require(not any(p.startswith(dangling) for p in normalized), "missing task context")
     key = (folder / "rubric.md").read_text()
-    if set(prompts) == CASES:
-        rows = [line.strip("|").split("|") for line in key.splitlines() if line.startswith("| **")]
-        require(len(rows) == len(prompts) and {r[0].strip() for r in rows} ==
-                {f"**{k}**" for k in prompts} and all(len(r) == 5 and
-                all(v.strip() for v in r) for r in rows), "incomplete case rubric")
-    require(all(f"**{k}**" in key for k in prompts), "missing rubric case")
+    rows = [line.strip("|").split("|") for line in key.splitlines() if line.startswith("| **")]
+    require(len(rows) == len(prompts) and {r[0].strip() for r in rows} ==
+            {f"**{k}**" for k in prompts} and all(len(r) == 5 and
+            all(v.strip() for v in r) for r in rows), "incomplete case rubric")
     return prompts
+
+
+def catalog_cases(root):
+    owners = {}
+    for name in CHECKS:
+        for key, prompt in cases(root / "evals" / name).items():
+            value = " ".join(prompt.casefold().split())
+            require(value not in owners, f"duplicate prompt {name}/{key} and {owners.get(value)}")
+            owners[value] = (name, key)
+    return len(owners)
 
 
 def package(leaf):
@@ -94,6 +102,7 @@ def package(leaf):
         require(not path.is_symlink(), "symlink in leaf")
         if not path.is_file() or "__pycache__" in path.parts:
             continue
+        require(path.stat().st_size > 0, f"empty resource: {path.name}")
         require(path.name not in {"rubric.md", "cases.json", "AGENTS.md", "key.json"}
                 and path.suffix in {".md", ".c", ".h", ".rs", ".py", ".csv"},
                 f"unexpected file: {path.name}")
@@ -110,6 +119,10 @@ def package(leaf):
                     examples.add(dest)
     files = {p.resolve() for p in (leaf / "examples").rglob("*")
              if p.is_file() and "__pycache__" not in p.parts}
+    reference = leaf / "references" / "decisions.md"
+    require(reference.is_file() and "https://" in reference.read_text(), "missing decision source")
+    experiment = {C: "buffer.c", RUST: "ledger.rs"}.get(leaf.name, "experiment.py")
+    require((leaf / "examples" / experiment).is_file(), "missing experiment")
     require(resources <= examples, "unlinked resource")
     require(files and files <= examples and any(p.suffix == ".md" for p in files),
             "missing or unlinked worked example")
@@ -280,6 +293,8 @@ def main():
         return value
 
     leaves = check("layout + catalog", inventory, ROOT)
+    if args.all:
+        check("independent case catalog", catalog_cases, ROOT)
     for name in ([args.skill] if args.skill else CHECKS):
         if leaves:
             check(name + " package", package, leaves[name])

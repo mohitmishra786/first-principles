@@ -98,7 +98,7 @@ leaf directory under the project's `.agents/skills/`.
 
 ## What has been tested?
 
-The four waves cover 13 independently installable skills and 52 public prompts.
+There are 13 independently installable skills and 156 public prompts.
 The strict suite checks runnable examples, transfer cases, failure detection
 and evaluation inputs. Run `python3 tools/discovery.py` separately to compare
 the CLI listing and verify all 13 installs in disposable projects. It may use

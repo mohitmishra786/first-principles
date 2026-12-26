@@ -151,3 +151,32 @@ class Rejections(unittest.TestCase):
         (dest / "extra.txt").write_text("not in source")
         with self.assertRaises(ValueError):
             discovery.verify_copy(self.c, dest)
+
+    def test_incomplete_and_unrated_cases(self):
+        import json
+        folder = self.root / "evals" / check.C
+        file = folder / "cases.json"
+        prompts = json.loads(file.read_text())
+        file.write_text(json.dumps({k: prompts[k] for k in check.CORE}))
+        with self.assertRaisesRegex(ValueError, "prompt"):
+            check.cases(folder)
+        file.write_text(json.dumps(prompts))
+        key = folder / "rubric.md"
+        key.write_text(key.read_text().replace("**transfer**", "**normal**"))
+        with self.assertRaisesRegex(ValueError, "rubric"):
+            check.cases(folder)
+
+    def test_reference_cannot_disappear_silently(self):
+        ref = self.c / "references/decisions.md"
+        ref.write_text("")
+        with self.assertRaises(ValueError):
+            check.package(self.c)
+
+    def test_cross_skill_duplicate(self):
+        import json
+        directory = self.root / "evals"
+        prompts = check.cases(directory / check.RUST)
+        prompts["brief"] = check.cases(directory / check.C)["brief"]
+        (directory / check.RUST / "cases.json").write_text(json.dumps(prompts))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            check.catalog_cases(self.root)
