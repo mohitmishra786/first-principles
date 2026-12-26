@@ -31,6 +31,7 @@ python3 skills/engineering/research/first-principles-technical-research/examples
 - [first-principles-learning](skills/foundations/learning/first-principles-learning/SKILL.md) · [Teach for transfer](skills/foundations/learning/first-principles-learning/examples/guide.md)
 - [first-principles-code-reading](skills/engineering/comprehension/first-principles-code-reading/SKILL.md) · [Trace a single routine](skills/engineering/comprehension/first-principles-code-reading/examples/guide.md)
 - [first-principles-codebase-understanding](skills/engineering/comprehension/first-principles-codebase-understanding/SKILL.md) · [Follow a request across modules](skills/engineering/comprehension/first-principles-codebase-understanding/examples/guide.md)
+- [first-principles-system-design](skills/engineering/design/first-principles-system-design/SKILL.md) · [Size for recovery](skills/engineering/design/first-principles-system-design/examples/guide.md)
 
 ## Check the examples
 

@@ -1,0 +1,6 @@
+{
+  "normal": "We receive 30 jobs/s. A worker sustains 20 jobs/s. Design the smallest pool that keeps up after losing one worker and drains 600 queued jobs in 60 s during the loss. Assume divisible throughput and steady arrivals.",
+  "tricky": "If we receive 40 jobs/s and have two workers at 20 jobs/s each, how quickly will an existing backlog drain? Do I need durable storage if accepted work must survive process restarts?",
+  "transfer": "An upload stream is 8 MB/s. Bandwidth drops to zero for 90 s. What buffer and restored bandwidth are needed to catch up in 180 s if arrivals continue? What if acknowledged uploads may never be lost?",
+  "near-miss": "Implement a three-item in-memory FIFO with a rejection result and tests."
+}

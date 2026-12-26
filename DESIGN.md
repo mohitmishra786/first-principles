@@ -89,3 +89,7 @@ A local trace explains a skipped probe without a repository map or ownership ana
 ## Follow a request across modules
 
 Reading submit alone yields a 202 and no writer. Changing one runtime binding redirected order 42 to the audit list with the same response. The unbound case also consumed the event. Only the composition site and observed states distinguish these paths.
+
+## Size for recovery
+
+A working queue by itself cannot tell us how many consumers meet a recovery deadline. One connection required 150 seconds, two required 30. A shared limit of 9 MB/s reverses that recommendation. This is a bound under constant rates, with durability decided separately.

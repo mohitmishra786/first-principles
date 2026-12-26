@@ -8,7 +8,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [x] learning
 - [x] code-reading
 - [x] codebase-understanding
-- [ ] system-design
+- [x] system-design
 - [ ] debugging
 - [ ] optimization
 - [ ] code-review
@@ -16,7 +16,7 @@ Base verified locally and in [Actions](https://github.com/mohitmishra786/first-p
 - [ ] Full review, documentation and clean checkout
 - [ ] Push and check hosted CI
 
-Current state — codebase-understanding verified. Next action — derive capacity and recovery bounds under changing load.
+Current state — system-design verified. Next action — isolate a failure by varying state lifetime.
 
 ## Evidence by checkpoint
 
@@ -38,3 +38,5 @@ exploratory. No confirmed automatic selection or human-scored pairs yet.
 - **code-reading** after 9b39cb0 · focused 5 passed · CLI copy passed · 26 PASS | 0 FAIL | 0 SKIP
 
 - **codebase-understanding** after cb14dc3 · focused 5 passed · CLI copy passed · 29 PASS | 0 FAIL | 0 SKIP
+
+- **system-design** after ef73d4f · focused 5 passed · CLI copy passed · 32 PASS | 0 FAIL | 0 SKIP
