@@ -69,3 +69,7 @@ asks to retain only recent jobs, that same eviction becomes desirable.
 Appending D directly to a full bounded deque returned None and left B C D.
 The wrapper checks first and returned False with A B C intact. A disposable
 variant that dropped a job before returning False failed the drain test.
+
+## Test necessity
+
+An engineering decision threshold cannot prove a universal necessity. Two rooms work in four hours but fail in three despite the same aggregate lower bound. Checking the witness and a migration variant prevents a false impossibility claim when preemption is allowed.

@@ -187,7 +187,19 @@ assert [history.popleft() for _ in range(3)] == list("BCD")
     run(d, sys.executable, "-E", "-s", "transfer.py")
 
 
+def check_scenario(d):
+    # Run shipped code alone before introducing the external acceptance test.
+    run(d, sys.executable, "-E", "-s", "-B", "demo.py")
+    slug = d.parent.name.removeprefix("first-principles-")
+    shutil.copyfile(ROOT / "tools/scenarios" / f"{slug}.py", d / "_acceptance.py")
+    run(d, sys.executable, "-E", "-s", "-B", "_acceptance.py")
+
+
+SCENARIOS = (
+    "thinking",
+)
 CHECKS = {C: check_c, RUST: check_rust, RESEARCH: check_research, BUILD: check_build}
+CHECKS.update({f"first-principles-{slug}": check_scenario for slug in SCENARIOS})
 
 
 def isolated(leaf):
