@@ -2,5 +2,13 @@
   "normal": "I keep averaging the two percentages. Teach me how to combine 1 of 2 successful deliveries and 9 of 10, then check whether I can apply the idea elsewhere.",
   "tricky": "An empty class scored 0 of 0 and another had 7 passes out of 10. Do I average 0% and 70%?",
   "transfer": "I understand pooled percentages. How do I find the average speed for two equal 60 km legs driven at 30 and 60 km/h?",
-  "near-miss": "Just give the fraction 6/8 in lowest terms."
+  "near-miss": "Just give the fraction 6/8 in lowest terms.",
+  "boundary": "Teach a beginner why a fraction with zero denominator cannot be evaluated, including 0/0.",
+  "ambiguous": "I memorized rate formulas but cannot choose one. How do I start?",
+  "insufficient": "A student answered one familiar question correctly. What mastery level does that prove?",
+  "trap": "I can recognize every answer in my notes. Is rereading enough to verify recall?",
+  "counterexample": "Can averaging group means ever be correct? Give one situation and its limit.",
+  "compete": "In Rust, explain precisely why let s=String::new(); let t=s; drop(s); fails. I already know ownership.",
+  "abstain": "Can you certify my child has a learning disorder from one mistaken multiplication answer?",
+  "brief": "Give just one hint to a learner adding speeds to find an average."
 }

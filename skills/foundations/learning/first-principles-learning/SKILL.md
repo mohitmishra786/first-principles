@@ -13,3 +13,5 @@ Find the decision the learner wants to make. Use their attempt to identify a pla
 4. If the learner responds, distinguish a calculation slip from a model error. Give one targeted hint and retry a different example. A copied answer is weak evidence. Stop at the requested depth and leave transfer unverified until observed.
 
 Try the [rates lesson](examples/guide.md) and [exact calculation](examples/demo.py).
+
+When a learner gets the right number for the wrong reason, vary the representation before adding detail. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
