@@ -49,3 +49,25 @@ job exercised no installation path. The README pointed at a historical
 branch. These observations motivate targeted regressions before edits.
 Keep the three-level layout while both structural checks and actual CLI
 discovery agree. Revisit it if a supported client loses descendants.
+
+## Wave 5 review
+
+This is a second inspection of the artifacts and executable evidence.
+It does not substitute for independent user testing. The [catalog](README.md)
+links each worked example and decision guide. Compare the [measurements](COMPATIBILITY.md)
+with the [test record](STATUS.md) before inferring runtime behavior.
+
+| Perspective | Question and finding | Change or remaining limit |
+| --- | --- | --- |
+| Beginner | Can I check a claim before installing anything? The earlier entry point emphasized a synthetic cache calculation. | Lead with a measured workload reversal, a runnable command and direct paths to all 13 guides. Comprehension still needs observation. |
+| Experienced engineer | Can the rule fail on a real boundary? A guide incorrectly made universal reviewer eligibility necessary. | Two disjoint pairs of tasks refute it. The executable check also overloads one reviewer and restores feasibility by changing one permission. |
+| Agent with limited context | Can I route a simple request without opening every example? Does the copy contain extra files? | Inspect exclusions, count descriptions separately and compare installed files byte for byte. Client loading and automatic activation remain unobserved. |
+| Researcher | Can I audit sources and trace a reported win? Authentication failed, publisher pages were inaccessible and the report omitted cohort membership. | Mark abstract and metadata limits, require isolation evidence and list trial IDs under each cohort. Synthetic scores never enter real counts. |
+| Contributor | Can I add a case without depending on an earlier question or shipping the answer? | Keep stable case IDs, enforce prompt uniqueness and check candidate contents. Human review is still needed for meaning and contextual independence. |
+| Maintainer | Can I tell a broken compiler example from a registry outage? Does the default install follow the maintained branch? | Separate offline and npm jobs, point instructions to main and verify authenticated copies independently. Hosted toolchain versions may change. |
+
+All 36 distinct external documentation and source URLs outside the private
+repository returned HTTP 200 during the link check. Availability can change.
+A reachable URL alone does not establish the proposition cited. In particular,
+the Amdahl citation establishes the publication identity. The speedup check
+uses the stated fixed-work model and exact fractions.

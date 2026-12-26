@@ -11,7 +11,8 @@ constrain discovery and copying. We chose Markdown, Python's standard library
 and direct compiler calls to keep reading free of setup and checking offline.
 One leaf gives a routing description, a short decision procedure and an example
 to try. Scripts earn their place by checking something prose could get wrong.
-Review criteria live separately so the candidate cannot read the key.
+Review criteria live outside the installed leaf. Candidate isolation
+also requires controlling the files visible on the host.
 
 Before writing each example, define a prediction, a contrasting case and an
 observation that would overturn the answer. Check the copied example and a
@@ -30,7 +31,7 @@ real discovery. Runtime selection still needs independent observations.
 
 The offline entry point finds leaves recursively, checks catalog equality
 and copies one package at a time. Compiler cases require diagnostic or
-output checks. The nine newer Python examples share a two-step runner.
+output checks. Nine Python demos share a two-step runner.
 It runs the demo alone, then adds an external acceptance script in the
 temporary example directory. This avoids shipping test answers and keeps
 the check independent of any commands in evaluation data. Trusted code
@@ -44,7 +45,48 @@ instruction quality. Natural prompts test routing. Human judgment is
 required for correctness and usefulness in context. See the [review
 guide](evals/README.md).
 
-## C
+## How much knowledge to load
+
+Start with the cheapest observation that can change a decision. For a simple
+C swap, name the objects and track the writes. For a resize, the previous
+object may no longer exist. That extra question earns a link to the lifetime
+guide and a separate compiled experiment. Requiring a long trace every time
+would add work to the simple case without testing the harder one.
+
+We kept a single optional decision guide per skill. A shared reference
+library would break independent copying. Inlining every guide would add
+5,775 tokens across the 13 instruction files under the [measured encoding](COMPATIBILITY.md).
+The instruction files grew by 482 tokens in total. This comparison is about file size.
+A live client may load more or less. Reconsider the split if repeated trials
+miss relevant caveats or load irrelevant material.
+
+## What counts as evidence
+
+Each guide specifies the rule, a condition that changes its application and
+a check. Prefer a language definition for guarantees, a deployment trace for
+runtime paths and a matched workload for performance. Keep the evidence
+boundary visible. A C draft cannot establish a platform ABI. A successful
+SQLite rollback cannot establish broker delivery semantics. A paper abstract
+can motivate an exercise without predicting an individual's learning.
+
+Use public cases for debugging the intervention. Keep fresh tasks and
+scoring keys private. Two independent archives reduce accidental disclosure
+during transport. Only verified host separation addresses access during
+execution. Hash the installed content, prompt and scoring materials so a
+changed example cannot silently join an earlier comparison. List the
+contributing trial IDs under each cohort. Compare explicit instruction use
+and natural routing separately. A trace can show invocation. Only a scored
+answer can support a claim about usefulness.
+
+Reject a confident but materially wrong answer even if it is clear and
+well organized. Keep effort and length visible alongside correctness.
+A repeated increase in critical errors, unnecessary activation or work on
+fresh matched tasks would justify narrowing or retiring a skill. See the
+[audit](AUDIT.md) for the risks and [roadmap](ROADMAP.md) for admission criteria.
+
+## Evidence from the original lessons
+
+### C
 
 Can the caller observe a change after an aliased swap? Two valid pointers,
 a temporary and one extra call suffice. A different final value or a caller
@@ -60,7 +102,7 @@ compilation alone as success. The first reporting test exposed phantom empty
 groups created during lookup. Reading missing groups without inserting them
 keeps absent observations distinct from paired results.
 
-## Rust
+### Rust
 
 Predict whether a print may follow a mutation. A likely error is extending a
 borrow to the closing brace regardless of use. Change only the position of
@@ -73,7 +115,7 @@ A second reference kept the shared borrow live even after the first name's
 last use. This prompted the explicit alias check. A syntax-only regression
 tests the diagnostic filter separately.
 
-## Technical research
+### Technical research
 
 Would caching justify its complexity? A plausible denominator error turns a
 10% read saving into a 10% service saving. Require two different percentages
@@ -85,7 +127,7 @@ The 20% row returned 9 ms and 49 ms. Changing the denominator in a disposable
 copy left those times intact but failed the percentage check. Adding 0.5 ms
 per request moved the required hit fraction from 60% to 65%.
 
-## Construction
+### Construction
 
 Reject a fourth job while preserving three accepted jobs. A plausible mistake
 is silently evicting the first with bounded deque.append. Check both the
@@ -96,35 +138,35 @@ Appending D directly to a full bounded deque returned None and left B C D.
 The wrapper checks first and returned False with A B C intact. A disposable
 variant that dropped a job before returning False failed the drain test.
 
-## Test necessity
+### Test necessity
 
 An engineering decision threshold cannot prove a universal necessity. Two rooms work in four hours but fail in three despite the same aggregate lower bound. Checking the witness and a migration variant prevents a false impossibility claim when preemption is allowed.
 
-## Reconcile conflicting sources
+### Reconcile conflicting sources
 
 The cache skill tests a workload hypothesis. The archive question needs lineage, definitions and explicit supersession. Two reports collapsed to one root, while two independent survey counts stayed unresolved. The ledger assumes correct coding and cannot authenticate a source.
 
-## Teach for transfer
+### Teach for transfer
 
 A witness can refute a shortcut without teaching when to use it. Equal exposures masked the error, unequal ones separated 75% from 90%. Moving to speed tests whether the learner can recover the denominator. Correct arithmetic verifies the material only.
 
-## Trace a single routine
+### Trace a single routine
 
 A local trace explains a skipped probe without a repository map or ownership analysis. The unconsumed 9 distinguishes early return from eager processing, and the cleanup test separates rebinding from mutation. An unknown callee remains an explicit boundary.
 
-## Follow a request across modules
+### Follow a request across modules
 
 Reading submit alone yields a 202 and no writer. Changing one runtime binding redirected order 42 to the audit list with the same response. The unbound case also consumed the event. Only the composition site and observed states distinguish these paths.
 
-## Size for recovery
+### Size for recovery
 
 A working queue by itself cannot tell us how many consumers meet a recovery deadline. One connection required 150 seconds, two required 30. A shared limit of 9 MB/s reverses that recommendation. This is a bound under constant rates, with durability decided separately.
 
-## Isolate a state leak
+### Isolate a state leak
 
 A trace of a single ticket creation hides the failure. Two creations and two identity probes distinguish shared dictionaries from shared child lists. Copying the list eliminated the leak and retained the default tag. Mutable elements would require a deeper contract.
 
-## Measure a lookup change
+### Measure a lookup change
 
 The change must preserve ordered membership results. Local CPython 3.12,
 seven alternating rounds on synthetic integer batches, milliseconds per batch
@@ -136,11 +178,11 @@ time threshold would depend on the host, so tests check equivalence and
 sampling while the experiment reports performance. Neither workload
 establishes the production mix.
 
-## Review a behavioral regression
+### Review a behavioral regression
 
 Debugging starts from a symptom. A review must attribute the change to a specific edit. The base and patch agree for missing and positive sizes. At zero only the proposed version fails the count-only contract. Keeping the intentionally faulty version separate makes the finding reproducible.
 
-## What review changed
+### What review changed
 
 Running the queue tutorial wrote a Python cache directory that invalidated
 the package. The validator now excludes those generated files and leaves

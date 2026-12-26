@@ -12,7 +12,7 @@ All leaf changes also require a focused isolated example and CLI copy.
 Outstanding evidence — the Codex CLI reports a ChatGPT login but generation
 returns HTTP 401 and refresh fails. No confirmed effectiveness measurements.
 
-Next action — finish the expansion criteria and review the collection from six perspectives.
+Next action — verify a fresh clone of main, both hosted jobs and the published revision.
 
 - [x] Fast-forward and verify main, baseline 41 passes. Audit and workflow.
 - [x] Verified separate model and revision cohorts, missing metadata behavior, independent candidate archives and extended ratings. Host isolation still requires attestation.
@@ -38,3 +38,4 @@ Next action — finish the expansion criteria and review the collection from six
 - [x] Measured all packaged text with o200k_base, verified the catalog links to all 13 decision guides and documented installation evidence separately from runtime support.
 - [x] Linked each cohort summary to its trial IDs. Reproduced the ambiguity with three trials across two models and verified membership after the fix.
 - [x] Corrected an overly strong scheduling premise. Two reviewers with disjoint qualifications suffice when each has two tasks. Tested reassignment and an overloaded specialist, then measured the revised files.
+- [x] Completed a six-perspective inspection and documented evidence limits, alternatives and expansion criteria. Checked 36 external URLs. The [cohort fix](https://github.com/mohitmishra786/first-principles/actions/runs/52020883870) passed both hosted jobs.
