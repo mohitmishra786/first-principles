@@ -1,14 +1,14 @@
-"""Integer quantities and rates. Ideal fluid lower bounds. None means an existing backlog cannot drain."""
+"""Integer quantities and rates. Ideal fluid lower bounds. None means the queue cannot reach zero and stay there."""
 from fractions import Fraction
 
 
 def recovery(backlog, arrivals, capacity):
     if min(backlog, arrivals, capacity) < 0:
         raise ValueError("negative quantity")
+    if capacity < arrivals or (backlog and capacity == arrivals):
+        return None
     if backlog == 0:
         return 0
-    if capacity <= arrivals:
-        return None
     return Fraction(backlog, capacity - arrivals)
 
 
