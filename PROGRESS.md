@@ -52,3 +52,15 @@ for all 13 skills. Keep the local reserve private until the protocol works.
 
 * Adopted a single MIT license for original code and documentation with the owner's approval. The repository stays private. Next, verify the reader and contributor paths and prepare the community files.
 * Added learning paths, reporting templates, community documents and an unreleased changelog. Verified the README's OpenCode copy command in an empty project and ran both Python demonstrations. The next independent work is the private publication audit and local model evaluation. Neither is a release approval.
+
+## Knowledge review
+
+Branch review/knowledge-depth from 0914ffa. The owner authorized a branch and
+pull request for this assignment as an exception to working on main.
+
+* The base passed 42 strict checks with zero skips in a Linux container without network access.
+* Nine lessons changed after a specific input separated the lesson from a plausible wrong answer. One guide gained an RFC exception. Three rubric or prompt entries were corrected. Building and code review needed no change. See [audit](AUDIT.md).
+* The suite now has 36 nested test methods. New regressions were run against the previous lessons and the corrected ones.
+* The edited checkout passed 42 strict checks with zero skips. The pinned CLI copied and ran all 13 skills separately and reproduced the 26 bulk copies.
+* No model answers were collected, and new held-out cases stay outside version control.
+* Next, a maintainer reviews the pull request. After a merge, run the installation matrix against the GitHub source, which this branch cannot test.
