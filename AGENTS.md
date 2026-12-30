@@ -21,11 +21,17 @@ activation from a package listing.
 
 ## Main development workflow
 
+This direct-to-main workflow applies to the repository owner. Other
+contributors work on a focused branch and open a pull request as described
+in [contributing](CONTRIBUTING.md); they must not push to main, change
+repository permissions or branch policy, or reuse the owner's identity.
+
 Fetch and inspect origin/main before starting. Work directly on main and
 preserve unrelated edits and historical branches. Use small verified commits
 and ordinary fast-forward pushes. Never force a push or bypass protections.
 Verify the exact remote revision and Actions result. Keep the project private.
-Use the repository owner's configured identity without attribution trailers.
+When acting for the repository owner, use the owner's configured identity
+without attribution trailers; unrelated contributors use their own identity.
 Preserve the MIT license. Do not publish. If the remote advances, inspect the new
 commits and integrate without overwriting work.
 

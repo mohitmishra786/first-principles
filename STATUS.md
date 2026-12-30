@@ -8,7 +8,7 @@ incremental runs. The private repository has no public release. The project uses
 
 `python3 tools/check.py --all --strict` passed 42 top-level checks locally.
 These comprise an inventory, a prompt catalog, three checks per skill and one regression
-suite. The nested suite has 36 test methods. It prepares both modes of all 156 public
+suite. The nested suite has 42 test methods. It prepares both modes of all 156 public
 prompts in temporary directories, compares the candidate contents and checks
 the scoring workflow using synthetic records. It also tests broken examples,
 invalid packages and deliberately altered behavior. These are software tests.

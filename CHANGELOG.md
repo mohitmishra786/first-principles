@@ -25,5 +25,6 @@
 
 * Adopted the MIT license for the original code and documentation.
 * Added learning paths, installation instructions, community guidelines and reporting templates.
+* Documented contribution paths, contributor branches and pull requests alongside the owner workflow, roles and authority, lesson proposal decisions, acceptance evidence, proportional review, triage, correction and retirement, and versioning.
 
 See the [verification record](STATUS.md) for measured results and open questions.
