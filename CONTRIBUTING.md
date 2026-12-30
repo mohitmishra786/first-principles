@@ -37,6 +37,42 @@ a leaf under multiple subjects.
    1.12.2 on PATH or Node.js and npm via npx. See [CLI discovery rules](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md).
    Use fresh sessions for claims about answer quality.
 
+## What each check catches
+
+Each row was tested by adding one fault to a disposable copy.
+
+| Fault | Detector | Failure signal |
+| --- | --- | --- |
+| Deleted example or broken relative link, including `.github` templates | `check`, layout + catalog | broken documentation link |
+| Link to a missing file or heading on this repository's main branch | `check`, layout + catalog | broken documentation link, missing heading |
+| Prompt repeated in another skill | `check`, independent case catalog | duplicate prompt |
+| Wrong C output or an unrelated Rust error | `check`, isolated example | expected and actual result |
+| Missing compiler, or `CC` naming no executable | `check`, isolated example | need a C17 compiler, CC must name |
+| Extra file in a leaf | `check`, package | unexpected file |
+| Trial cohorts pooled across settings | `check`, harness regressions | name of the failing test |
+| Regression tests deleted or skipped in strict mode | `check`, harness regressions | no regression tests ran, tests skipped |
+| Unpinned action, wider token, retained credentials or no timeout | `check`, workflow policy | the workflow and rule |
+| Private or generated file committed despite `.gitignore` | `check`, first step | list of tracked paths |
+| Example that needs the network | `check`, strict step | failing example |
+| Syntax newer than Python 3.11 or Rust 1.58 | `Toolchains` | failing example or test |
+| Installed copy differs from its source | `CLI installation (npm)` | copy differs |
+| Public web page removed | `Web links`, weekly or manual | missing |
+
+Reproduce the first group with `python3 tools/check.py --all --strict`. List
+wrongly tracked files with `git ls-files --cached --ignored --exclude-standard`.
+Repeat a toolchain leg with `CC=clang` or `RUSTUP_TOOLCHAIN=1.58.0` before
+the same command. Reproduce the installation job with
+`python3 tools/discovery.py --matrix`.
+
+The strict suite needs no network. `Toolchains` downloads Python and Rust,
+and the installation job downloads the CLI from npm. Retry those two only
+when a download step failed. A failed assertion will fail again.
+`python3 tools/links.py` requests public pages from the current checkout, so
+run it on reviewed text only. It fails for missing pages and for addresses
+that are not public HTTPS. It reports redirects, rate limits, consent pages,
+blocked requests and outages without failing. A reachable page does not
+verify a citation.
+
 ## Metadata subset
 
 The [Agent Skills specification](https://agentskills.io/specification) allows

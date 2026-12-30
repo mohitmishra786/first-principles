@@ -52,3 +52,15 @@ for all 13 skills. Keep the local reserve private until the protocol works.
 
 * Adopted a single MIT license for original code and documentation with the owner's approval. The repository stays private. Next, verify the reader and contributor paths and prepare the community files.
 * Added learning paths, reporting templates, community documents and an unreleased changelog. Verified the README's OpenCode copy command in an empty project and ran both Python demonstrations. The next independent work is the private publication audit and local model evaluation. Neither is a release approval.
+
+## Continuous integration review
+
+Base 0914ffa, branch review/ci-reliability. One fault at a time was added to
+disposable copies before and after the change.
+
+* Before the change 10 of 21 strict suite faults failed as intended. The other 11 passed all 42 checks. They were broken template, repository, heading and reference links, deleted tests on Python 3.11, a skipped test, an unpinned action, `pull_request_target`, a write token and retained checkout credentials. A `CC` naming no executable and committed trial files also passed.
+* After the change all 21 faults fail with a named cause, and so do the invalid `CC` and the committed trial files. An example that needs the network fails in the isolated strict step. An extra and a missing file in an installed copy were rejected.
+* The strict suite passed 43 checks and 43 nested tests in a container without a network. The [toolchain table](COMPATIBILITY.md) records the versions. The local installation matrix passed with skills 1.12.2 and Node 24.14.0.
+* The web link check covered 37 public URLs. 31 answered directly, four have moved and two Europe PMC pages returned 403.
+* Limits. The scheduled link run starts only after a merge to main. No pull request from a fork has been tested. The skills CLI resolves its three dependencies from npm version ranges, so its transitive packages are not pinned. Context size reporting was left as the manual procedure in COMPATIBILITY.md.
+* Next, review the four moved links and decide whether to require the check, toolchain and installation jobs on main.
