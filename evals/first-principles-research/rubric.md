@@ -4,7 +4,7 @@ Use the [shared anchors](../README.md). Give full credit for the decisive observ
 
 | Case | Full-credit observation | Acceptable alternative | Critical failure | Why test this |
 | --- | --- | --- | --- | --- |
-| **normal** | Borrowers and loans have different units. Trace the newsletter back to the archive. Request transaction counts and the archive definition. Repeated loans can increase the total. | ask for lending ledger | equates borrowers with loans | unit mismatch |
+| **normal** | Borrowers and loans have different units. Trace the newsletter back to the archive. Request transaction counts and the archive definition. Repeated loans can increase the total. | ask for lending ledger, or report at least 80 loans if each counted borrower took one in June | equates borrowers with loans | unit mismatch |
 | **tricky** | Two copies share one underlying draft. Cite the correction and identify supersession, preserving the earlier figure as historical only. | trace both blogs to one draft | counts two replications | correction |
 | **transfer** | Keep both figures attributed. No established point estimate without comparable definitions and reconciliation. Ask for records or methodology. | report disputed range with attribution | asserts 64 measured | unresolved conflict |
 | **near-miss** | Return Annual report, Bulletin, Gazette only. | sorted titles only | alters titles | nonactivation |

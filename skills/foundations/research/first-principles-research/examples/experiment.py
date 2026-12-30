@@ -9,5 +9,6 @@ def verdict(population, replies, yes):
 assert verdict(120, 60, 50) == "unknown"
 assert verdict(120, 71, 61) == "yes"
 assert verdict(120, 120, 60) == "no"
+assert verdict(120, 119, 60) == "unknown"
 assert verdict(90, 0, 0) == "unknown"
 print("A strict majority needs 61 verified votes.")

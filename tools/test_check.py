@@ -129,6 +129,7 @@ class Rejections(unittest.TestCase):
     for people in eligible:
         load[min(people, key=load.get)] += 1
     return max(load.values()) <= 2"""),
+            "research": ("upper < target", "upper <= target"),
         }
         leaves = check.inventory(self.root)
         for name, (old, new) in changes.items():
