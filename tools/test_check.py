@@ -179,6 +179,10 @@ class Rejections(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "status 1") as error:
                 discovery.main()
             self.assertNotIn("Invented diagnostic", str(error.exception))
+            env = run.call_args.kwargs["env"]
+            self.assertEqual(env["DISABLE_TELEMETRY"], "1")
+            self.assertEqual(env["npm_config_ignore_scripts"], "true")
+            self.assertEqual(env["npm_config_audit"], "false")
 
     def test_project_boundary(self):
         import discovery

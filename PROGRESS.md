@@ -63,3 +63,8 @@ for all 13 skills. Keep the local reserve private until the protocol works.
   contents. All 13 separate discovery runs and the local matrix passed with
   skills 1.12.2, along with 40 nested tests and 42 strict checks, no skips.
   Next, check the installation job with the updated Node 24 pin.
+* At 1935999 the installation job used Node 24.14.0. Verified the pinned
+  skills 1.12.2 listing, local OpenCode copy and matrix with Node 24.24.0.
+  Checked the CLI environment and disabled automatic npm audit submissions
+  for installation. The strict suite passed all 42 checks with no skips.
+  Next, verify the committed checkout and both hosted jobs before review.

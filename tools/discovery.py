@@ -49,7 +49,8 @@ def main():
 
     def invoke(cwd, *args):
         result = subprocess.run([*cli, *args], cwd=cwd, text=True, timeout=90,
-                                env=dict(os.environ, DISABLE_TELEMETRY="1", NO_COLOR="1"),
+                                env=dict(os.environ, DISABLE_TELEMETRY="1", NO_COLOR="1",
+                                         npm_config_ignore_scripts="true", npm_config_audit="false"),
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         require(result.returncode == 0, f"skills CLI exited with status {result.returncode}")
         return re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", result.stdout)
