@@ -3,7 +3,8 @@
 Use a private channel for exposed credentials, unexpected file access,
 unsafe commands, untrusted dependencies or an installation that copies
 sensitive files. Never put a suspected secret in an issue, pull request,
-commit, screenshot or workflow log.
+commit, screenshot or workflow log. Do not open a public issue or pull
+request for a sensitive finding.
 
 ## Contact the maintainer
 
@@ -29,5 +30,6 @@ history cleanup privately with the repository owner.
 Review the downloaded files before executing them. The test runner builds
 and runs code in temporary directories with your account's permissions.
 Use an isolated environment without credentials for unfamiliar contributions.
-The current development branch is the starting point for fixes. No stable
-release or response deadline has been announced.
+The current `main` branch is the starting point for fixes; contributors use
+the branch and pull request workflow in [CONTRIBUTING.md](CONTRIBUTING.md).
+No stable release or response deadline has been announced.

@@ -183,9 +183,11 @@ Install the missing compiler and linker, then repeat the strict check.
 
 Found an explanation that fails on a real input? Start with the smallest
 counterexample and the result you expected. The [contribution guide](CONTRIBUTING.md)
-covers reporting a problem, adding a check and proposing a skill. See the
+covers correcting an explanation, proposing a lesson, changing tools and
+review requirements. The [maintenance guide](MAINTAINING.md) covers reviewer
+triage, corrections, retirement and versioning. The
 [delivery checklist](PROGRESS.md), [design decisions](DESIGN.md) and
-[roadmap](ROADMAP.md).
+[roadmap](ROADMAP.md) record the project's state and plans.
 
 Read the [code of conduct](CODE_OF_CONDUCT.md) before contributing.
 Use the [security reporting instructions](SECURITY.md) for sensitive findings.

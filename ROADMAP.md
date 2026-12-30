@@ -19,34 +19,18 @@ and [design notes](DESIGN.md) for the evidence behind the boundaries.
 
 ## What earns a place?
 
-First resolve the open [effectiveness question](STATUS.md). Run matched
-explicit and automatic trials on the existing collection, starting with
-the transfer and competing-skill cases. Investigate incorrect decisions,
+Follow the [lesson proposal procedure](CONTRIBUTING.md) and
+[evidence for acceptance](CONTRIBUTING.md) before drafting a skill. The outcome
+is to extend an existing lesson, add an optional guide, introduce a distinct
+skill, decline or defer. First resolve the open [effectiveness question](STATUS.md).
+Run matched explicit and automatic trials on the existing collection, starting
+with transfer and competing-skill cases. Investigate incorrect decisions,
 misrouting and excessive work before expanding the catalog.
 
-1. **Collect demand.** Record the decision, cost of an error and evidence
-   from independent requests or recurring incidents. Remove private material.
-   A single hypothetical question starts an investigation. Give repeated,
-   consequential problems with reproducible checks priority.
-2. **Try the closest skill.** Write a realistic case and a near miss before
-   drafting instructions. If the same observation settles both the existing
-   case and the new one, extend the current example. Split only if the user
-   needs a different decision procedure and the trigger can distinguish it.
-3. **Choose a home.** Use one domain and family according to the decision
-   the user makes. A query-plan question belongs with databases even if the
-   caller is written in Rust. Use foundations only when another domain
-   independently demonstrates transfer. Link related tasks in the catalog.
-4. **Test one candidate.** Follow the [contribution guide](CONTRIBUTING.md).
-   Require a versioned source or original evidence, worked contrast, offline
-   check that detects a plausible defect, transfer exercise, 12 self-contained
-   cases with scoring keys, context measurement and a clean isolated install.
-   For judgments a program cannot make, define the human review criteria.
-5. **Review the cost.** Compare the nearest existing skill, no skill and the
-   candidate on fresh matched requests. Look for repeated correct decisions
-   or reduced checking effort without new critical errors or false activations.
-   Publish the limits of the evidence. Without comparison data keep any
-   effectiveness claim open. Merge overlapping routes or retire a harmful
-   one after reproducing the issue and preserving its regression cases.
+Effectiveness claims stay open until fresh matched trials and independent
+scoring exist; see the [review guide](evals/README.md) and [design notes](DESIGN.md).
+Merge overlapping routes or retire a harmful one after reproducing the issue
+and preserving its regression cases under the [maintenance guide](MAINTAINING.md).
 
 ## Investigations in suggested order
 

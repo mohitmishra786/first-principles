@@ -3,25 +3,25 @@ description: Show a claim, example or installation step that fails.
 body:
   - type: markdown
     attributes:
-      value: "For security concerns follow [SECURITY.md](https://github.com/mohitmishra786/first-principles/blob/main/SECURITY.md). Remove credentials, private code and personal data."
+      value: "Use invented data. Remove credentials, private code, personal data and raw evaluation answers. For exposed credentials, unsafe behavior or other sensitive findings, stop and follow [SECURITY.md](https://github.com/mohitmishra786/first-principles/blob/main/SECURITY.md) instead of opening an issue."
   - type: input
     id: location
     attributes:
       label: Which file, skill or command is affected?
-      description: Include the revision if known.
+      description: Include the path and revision if known.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: How can someone reproduce this?
-      description: Give the smallest example with invented data. Include relevant versions.
+      description: Give the smallest example with invented data, the command and relevant versions.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: What did you expect and what happened?
-      description: Explain the consequence. Include an observation or source if available.
+      description: Show expected and actual results, the consequence for a decision, and any source or observation that would resolve it.
     validations:
       required: true
