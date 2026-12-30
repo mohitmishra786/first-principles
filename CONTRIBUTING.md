@@ -171,8 +171,9 @@ check. Use the proportional review table above for the required commands.
    a second runnable check or register an equivalent compiler case. Link every
    example from `SKILL.md` using ordinary inline relative paths without
    fragments or spaces. Keep supporting files in the leaf, with external
-   sources for optional verification. No symlinks, category skills, templates
-   or evaluation keys in the installation.
+   sources for optional verification. Copy the root LICENSE unchanged into the
+   leaf for standalone installs. No symlinks, category skills, templates or
+   evaluation keys in the installation.
 3. **Register a fixed check.** Add it to `tools/check.py` and link the leaf by
    name from `README.md`. For a Python demo, add its suffix to `SCENARIOS` and
    put acceptance assertions in `tools/scenarios/<suffix>.py`. The harness
@@ -230,9 +231,9 @@ Preserve attribution and identify any external sources and their terms.
 
 Write cases as independent prompts. Include the code or data needed for a
 specific answer unless withholding evidence is the point of the case. Keep
-reviewer notes outside the leaf. A package resource must be directly linked
-from its instructions. Keep executable checks in trusted source files. Add
-a file type to the validator only after checking its behavior in copied
+reviewer notes outside the leaf. Link each teaching resource directly
+from the skill instructions. Keep hidden files outside the leaf and executable
+checks in trusted source files. Add a file type to the validator only after checking its behavior in copied
 and installed examples. Use `python3 tools/discovery.py --matrix` for
 multi-client copies. The optional `--github` comparison requires authenticated
 read access and a checkout matching remote main.

@@ -45,6 +45,7 @@ effectiveness trial. No API key fallback was used.
 The following counts use js-tiktoken 1.0.21 with o200k_base on UTF-8 text.
 Each file is encoded separately. Description counts exclude the field name
 and are already included in SKILL.md. Examples include code and fixtures.
+The table excludes the standalone LICENSE notice.
 The base column is the entire SKILL.md at 813da5d. Numbers are tokenizer
 measurements, not billed tokens or measurements of a client's prompt.
 

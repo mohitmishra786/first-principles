@@ -52,5 +52,21 @@ for all 13 skills. Keep the local reserve private until the protocol works.
 
 * Adopted a single MIT license for original code and documentation with the owner's approval. The repository stays private. Next, verify the reader and contributor paths and prepare the community files.
 * Added learning paths, reporting templates, community documents and an unreleased changelog. Verified the README's OpenCode copy command in an empty project and ran both Python demonstrations. The next independent work is the private publication audit and local model evaluation. Neither is a release approval.
+* At 0914ffa the strict suite passed after moving temporary work to a clean
+  parent. An invented linked note reached a candidate ZIP. Added package
+  checks before copying, project boundary checks and concise CLI failures.
+  Verified the same fixture is rejected, 42 strict checks pass with no skips
+  and skills 1.12.2 produces 13 individual and 26 bulk copies. Next, verify
+  the notice in standalone copies.
+* At 6916448 a standalone install and treatment ZIP lacked the repository
+  notice. Copied LICENSE unchanged into all 13 leaves and checked exact
+  contents. All 13 separate discovery runs and the local matrix passed with
+  skills 1.12.2, along with 40 nested tests and 42 strict checks, no skips.
+  Next, check the installation job with the updated Node 24 pin.
+* At 1935999 the installation job used Node 24.14.0. Verified the pinned
+  skills 1.12.2 listing, local OpenCode copy and matrix with Node 24.24.0.
+  Checked the CLI environment and disabled automatic npm audit submissions
+  for installation. The strict suite passed all 42 checks with no skips.
+  Next, verify the committed checkout and both hosted jobs before review.
 * Reviewed contribution and maintenance paths at 0914ffa. Initial `python3 tools/check.py --all --strict` passed 42 top-level checks with zero skips (Python 3.15.3, Apple clang 21.0.0, rustc 1.99.1). Fixed the conflicting incorrect-explanation route and added contributor branches and pull requests alongside the owner workflow, roles and authority, lesson proposal decisions with two examples, acceptance evidence, proportional review, triage, correction and retirement, and versioning.
 * Verified both issue forms parse as YAML with required fields and unique IDs, request no labels and ask for no secrets; README links the stable contribution and maintenance documents. Walked four synthetic cases in temporary storage: typo to documentation patch (42 PASS), wrong percentage to focused regression failure then pass, overlapping caching proposal to extension of optimization, invented credential to private SECURITY.md route. Strict suite passed 42 checks with zero skips. Open owner decisions remain proposals in MAINTAINING.md: release version adoption, private vulnerability reporting, additional reviewers or CODEOWNERS, and labels or automation; none were changed. The next step is owner review of this process change; no release or publication is approved.
