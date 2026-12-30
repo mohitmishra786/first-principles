@@ -193,12 +193,25 @@ class Synthetic(unittest.TestCase):
         runner.save(path, dict(m, isolation_evidence=""))
         self.assertEqual(runner.compare(t, check.C, True)[2], "inconclusive")
 
+    def test_linked_hidden_resource_stays_out_of_archives(self):
+        leaf = check.inventory(self.root)[check.C]
+        sample = leaf / "examples/.notes/sample.md"
+        sample.parent.mkdir()
+        sample.write_text("Invented note")
+        with (leaf / "SKILL.md").open("a") as md:
+            md.write("\n[Note](examples/.notes/sample.md)\n")
+        with self.assertRaisesRegex(ValueError, "hidden"):
+            runner.prepare(self.root, check.C, "normal", "routing", self.parent)
+        self.assertFalse(list(self.root.rglob("*.zip")))
+
     def test_archive_separation(self):
         from zipfile import ZipFile
         t = self.fixture(1, 1)
         with ZipFile(t / "baseline.zip") as base, ZipFile(t / "treatment.zip") as target:
             self.assertEqual(base.namelist(), ["task.txt"])
             self.assertEqual(base.read("task.txt"), target.read("task.txt"))
+            self.assertEqual(target.read(f".agents/skills/{check.C}/LICENSE"),
+                             (check.ROOT / "LICENSE").read_bytes())
             for file in target.namelist():
                 self.assertTrue(file == "task.txt" or file.startswith(f".agents/skills/{check.C}/"))
                 self.assertNotIn(Path(file).name, {"AGENTS.md", "cases.json", "rubric.md", "key.json"})

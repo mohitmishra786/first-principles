@@ -109,11 +109,13 @@ running checks on contributions.
 ## Install one skill in a project
 
 From the project where you want to use the skill, run the following
-with Node.js 22.20 or newer and npm. Git needs read access while this
-repository is private. Check for an existing copy before installing.
+with a security-patched Node.js release (22.20 or newer) and npm.
+Git needs read access while this repository is private. Check for an
+existing copy before installing.
 
 ```sh
-npx --yes skills@1.12.2 add https://github.com/mohitmishra786/first-principles.git --skill first-principles-reading-c -a opencode --copy -y
+DISABLE_TELEMETRY=1 npm_config_ignore_scripts=true npm_config_audit=false \
+  npx --yes skills@1.12.2 add https://github.com/mohitmishra786/first-principles.git --skill first-principles-reading-c -a opencode --copy -y
 ```
 
 This installs the C lesson in `.agents/skills/first-principles-reading-c/`
@@ -132,12 +134,14 @@ For a local copy of every lesson and the test tools, use Git.
 ```sh
 git clone --branch main https://github.com/mohitmishra786/first-principles.git
 cd first-principles
-npx --yes skills@1.12.2 add . --list
+DISABLE_TELEMETRY=1 npm_config_ignore_scripts=true npm_config_audit=false \
+  npx --yes skills@1.12.2 add . --list
 ```
 
-The last command is optional. Without npm, copy the entire chosen skill
-directory into your client's project skills directory. Keep its examples
-and references alongside `SKILL.md`.
+The last command is optional. For a manual install, use a clean
+checkout. Inspect the chosen skill directory for local files before
+copying it into your client's project skills directory. Keep its LICENSE,
+examples and references alongside `SKILL.md`.
 
 ## What has been tested?
 
