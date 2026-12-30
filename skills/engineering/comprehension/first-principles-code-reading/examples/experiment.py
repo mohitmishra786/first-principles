@@ -25,5 +25,6 @@ assert events == [("enter", 2), ("enter", 1), ("enter", 0),
                   ("exit", 0), ("exit", 1), ("exit", 2)]
 print(events)
 events.clear()
-visit(0, lambda: None, events)
-assert events == [("enter", 0), ("done", 0), ("exit", 0)]
+visit(1, lambda: None, events)
+assert events == [("enter", 1), ("enter", 0), ("done", 0), ("exit", 0),
+                  ("done", 1), ("exit", 1)]

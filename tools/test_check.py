@@ -142,6 +142,15 @@ class Rejections(unittest.TestCase):
         load[min(people, key=load.get)] += 1
     return max(load.values()) <= 2"""),
             "research": ("upper < target", "upper <= target"),
+            "code-reading": (
+                """        trace.append(("done", depth))
+    finally:
+        trace.append(("exit", depth))""",
+                """        trace.append(("done", depth))
+    finally:
+        # Print every exit together at the end, as a flat trace would.
+        trace.append(("exit", depth))
+        trace.sort(key=lambda event: event[0] == "exit")"""),
         }
         leaves = check.inventory(self.root)
         for name, (old, new) in changes.items():
