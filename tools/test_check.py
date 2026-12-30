@@ -142,6 +142,8 @@ class Rejections(unittest.TestCase):
         load[min(people, key=load.get)] += 1
     return max(load.values()) <= 2"""),
             "research": ("upper < target", "upper <= target"),
+            "codebase-understanding": (
+                'db.execute("insert into outbox values (?)", (event,))', "pass"),
             "code-reading": (
                 """        trace.append(("done", depth))
     finally:
