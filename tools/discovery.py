@@ -38,7 +38,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skill", choices=leaves)
     parser.add_argument("--github", action="store_true",
-                        help="Compare an authenticated private main install to this checkout")
+                        help="Compare an install from GitHub main to this checkout")
     parser.add_argument("--matrix", action="store_true", help="Also install multiple skills and clients")
     args = parser.parse_args()
     selected = args.skill

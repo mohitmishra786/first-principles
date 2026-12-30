@@ -111,8 +111,7 @@ or path of one compiler to select it, for example `CC=clang`. Arguments in
 
 From the project where you want to use the skill, run the following
 with a security-patched Node.js release (22.20 or newer) and npm.
-Git needs read access while this repository is private. Check for an
-existing copy before installing.
+Check for an existing copy before installing.
 
 ```sh
 DISABLE_TELEMETRY=1 npm_config_ignore_scripts=true npm_config_audit=false \
@@ -171,7 +170,7 @@ comparisons still need evidence.
 ## Troubleshooting
 
 **Git reports that it cannot find the repository.** Check the URL and your
-GitHub account's access. Keep tokens out of commands and issue reports.
+connection to GitHub. No account or token is needed to read it.
 
 **The skill is missing in a session.** Check the project root and the installed
 directory for `SKILL.md`. Start a fresh session and check the client's skill

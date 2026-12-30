@@ -29,10 +29,12 @@ repository permissions or branch policy, or reuse the owner's identity.
 Fetch and inspect origin/main before starting. Work directly on main and
 preserve unrelated edits and historical branches. Use small verified commits
 and ordinary fast-forward pushes. Never force a push or bypass protections.
-Verify the exact remote revision and Actions result. Keep the project private.
+Verify the exact remote revision and Actions result. The repository is public,
+so treat every commit, issue and log as readable by anyone. Main requires the
+four hosted checks on pull requests. The owner's direct push is the only exception.
 When acting for the repository owner, use the owner's configured identity
 without attribution trailers; unrelated contributors use their own identity.
-Preserve the MIT license. Do not publish. If the remote advances, inspect the new
+Preserve the MIT license. Do not create a release or change visibility. If the remote advances, inspect the new
 commits and integrate without overwriting work.
 
 Before an edit record a failing check or observable acceptance criterion.

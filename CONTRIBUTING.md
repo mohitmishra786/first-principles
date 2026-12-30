@@ -271,5 +271,5 @@ reviewer notes outside the leaf. Link each teaching resource directly
 from the skill instructions. Keep hidden files outside the leaf and executable
 checks in trusted source files. Add a file type to the validator only after checking its behavior in copied
 and installed examples. Use `python3 tools/discovery.py --matrix` for
-multi-client copies. The optional `--github` comparison requires authenticated
-read access and a checkout matching remote main.
+multi-client copies. The optional `--github` comparison needs network
+access and a checkout matching remote main.
