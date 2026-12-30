@@ -18,7 +18,7 @@ class Synthetic(unittest.TestCase):
         self.root = self.parent / "checkout"
         for name in ("skills", "evals", ".github"):
             shutil.copytree(check.ROOT / name, self.root / name)
-        for page in check.ROOT.glob("*.md"):
+        for page in [*check.ROOT.glob("*.md"), check.ROOT / "LICENSE"]:
             shutil.copy(page, self.root)
         self.folder = self.root / ".runs" / check.C
         self.out = io.StringIO()

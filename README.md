@@ -103,8 +103,9 @@ python3 tools/check.py --all --strict
 
 The first command runs every example in a separate temporary copy and checks
 the packages, evaluation cases and test harness. Missing compilers produce
-explicit skips. Strict mode makes those skips failures. Review source before
-running checks on contributions.
+explicit skips. Strict mode makes those skips failures. Set `CC` to the name
+or path of one compiler to select it, for example `CC=clang`. Arguments in
+`CC` are rejected. Review source before running checks on contributions.
 
 ## Install one skill in a project
 

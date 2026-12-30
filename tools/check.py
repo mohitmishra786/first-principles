@@ -1,6 +1,7 @@
 """Offline checks for trusted project source. Evaluation data cannot specify commands."""
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -14,6 +15,7 @@ RUST = "first-principles-reading-rust"
 RESEARCH = "first-principles-technical-research"
 BUILD = "first-principles-building"
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+REPO = "https://github.com/mohitmishra786/first-principles"
 CORE = {"normal", "tricky", "transfer", "near-miss"}
 CASES = CORE | {"boundary", "ambiguous", "insufficient", "trap", "counterexample",
                 "compete", "abstain", "brief"}
@@ -22,6 +24,72 @@ CASES = CORE | {"boundary", "ambiguous", "insufficient", "trap", "counterexample
 def require(ok, why):
     if not ok:
         raise ValueError(why)
+
+
+def anchors(text):
+    """Heading fragments as GitHub generates them, ignoring fenced code."""
+    text = re.sub(r"^```.*?^```", "", text, flags=re.M | re.S)
+    found = set()
+    for title in re.findall(r"^#{1,6} +(.+?)[ #]*$", text, re.M):
+        title = re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", title)
+        slug = base = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+        repeat = 0
+        while slug in found:
+            repeat += 1
+            slug = f"{base}-{repeat}"
+        found.add(slug)
+    return found
+
+
+def documentation(root):
+    """Resolve relative links and links to this repository's main branch offline."""
+    pages = [*root.glob("*.md"), *(root / "evals").rglob("*.md"),
+             *(root / ".github").rglob("*.md"), *(root / ".github").rglob("*.yml")]
+    for page in pages:
+        text = page.read_text()
+        links = re.findall(r"\]\(([^)]*)\)", text)
+        links += re.findall(r"^ {0,3}\[[^]]+\]:[ \t]*(\S+)", text, re.M)
+        for link in links:
+            path, _, anchor = link.partition("#")
+            if path == REPO:
+                target = root / "README.md"
+            elif path.startswith((REPO + "/blob/main/", REPO + "/tree/main/")):
+                target = root / path.removeprefix(REPO).split("/", 3)[3]
+            elif path.startswith(("https://", "http://")):
+                continue
+            else:
+                require(not Path(path).is_absolute(), f"absolute documentation link: {page.name} → {link}")
+                target = page.parent / path if path else page
+            target = target.resolve()
+            exists = target.is_dir() if path.startswith(REPO + "/tree/") else target.is_file()
+            require(target.is_relative_to(root.resolve()) and exists,
+                    f"broken documentation link: {page.name} → {link}")
+            require(not anchor or target.suffix == ".md" and anchor in anchors(target.read_text()),
+                    f"missing heading: {page.name} → {link}")
+
+
+def workflows(root):
+    """Keep pinned actions, read-only tokens and bounded jobs in every workflow."""
+    pages = [p for p in (root / ".github/workflows").iterdir() if p.suffix in {".yml", ".yaml"}]
+    require(pages, "no workflows")
+    for page in pages:
+        # Comments cannot satisfy a rule. Action version comments are checked separately.
+        source = page.read_text()
+        text = re.sub(r"(^|\s)#.*", "", source)
+        for use in re.findall(r"\buses:[ \t]*(.*)", source):
+            require(re.fullmatch(r"[\w./-]+@[0-9a-f]{40} # v\d+(\.\d+)*", use.strip()),
+                    f"{page.name}: pin the action by commit with a version comment: {use}")
+        for word in ("pull_request_target", "workflow_run", "secrets.", "github.token",
+                     "GITHUB_TOKEN", "continue-on-error"):
+            require(word not in text, f"{page.name}: {word} is not allowed")
+        require(re.search(r"^permissions:\n  contents: read\n(?! )", text, re.M)
+                and text.count("permissions:") == 1, f"{page.name}: allow only contents: read")
+        checkouts = text.count("actions/checkout@")
+        require(checkouts == len(re.findall(r"^ +persist-credentials: false$", text, re.M)),
+                f"{page.name}: checkout must not retain credentials")
+        require(len(re.findall(r"^    runs-on:", text, re.M))
+                == len(re.findall(r"^    timeout-minutes: \d+$", text, re.M)),
+                f"{page.name}: every job needs timeout-minutes")
 
 
 def inventory(root):
@@ -41,12 +109,7 @@ def inventory(root):
     readme = (root / "README.md").read_text()
     catalog = re.findall(r"\[([a-z0-9-]+)\]\((skills/[^)]+/SKILL.md)\)", readme)
     expected = [(n, (p / "SKILL.md").relative_to(root).as_posix()) for n, p in leaves.items()]
-    for page in [*root.glob("*.md"), *(root / "evals").rglob("*.md")]:
-        for link in re.findall(r"\]\(([^)]*)\)", page.read_text()):
-            if not link.startswith(("https://", "http://")):
-                target = (page.parent / link).resolve()
-                require(not Path(link).is_absolute() and target.is_relative_to(root.resolve())
-                        and target.is_file(), f"broken documentation link: {page.name} → {link}")
+    documentation(root)
     require(leaves and sorted(catalog) == sorted(expected), "catalog mismatch")
     require(set(leaves) == set(CHECKS), "missing skill or example check")
     require(set(leaves) == {p.name for p in (root / "evals").iterdir() if p.is_dir()},
@@ -141,10 +204,21 @@ def output(cwd, expected, *cmd):
     require(got == expected, f"expected {expected!r}, got {got!r}")
 
 
-def check_c(d):
+def c_compiler():
+    chosen = os.environ.get("CC")
+    if chosen:
+        # A path or command name only. Arguments are never split or passed to a shell.
+        path = shutil.which(chosen)
+        require(path, f"CC must name one available executable, got {chosen!r}")
+        return os.path.abspath(path)
     compiler = next((c for c in ("cc", "gcc", "clang") if shutil.which(c)), None)
     if not compiler:
         raise Missing("need a C17 compiler")
+    return compiler
+
+
+def check_c(d):
+    compiler = c_compiler()
     flags = (compiler, "-std=c17", "-Wall", "-Wextra", "-Wpedantic", "-Werror")
     run(d, *flags, "buffer.c", "-o", "buffer")
     output(d, "3 42", "./buffer")
@@ -272,6 +346,19 @@ def isolated(leaf):
             run(experiment.parent, sys.executable, "-E", "-s", "-B", experiment.name)
 
 
+def regressions(root, strict):
+    result = run(root, sys.executable, "-m", "unittest", "discover", "-s", "tools",
+                 negative=True, timeout=120)
+    log = result.stderr
+    broken = ", ".join(re.findall(r"^(?:FAIL|ERROR): (.+)$", log, re.M))
+    require(result.returncode == 0, f"{broken or 'unittest failed'}\n{log.strip()[-1500:]}")
+    # Python 3.11 exits 0 even when discovery finds nothing.
+    ran = re.search(r"^Ran (\d+) tests? in", log, re.M)
+    require(ran and int(ran[1]), "no regression tests ran")
+    skipped = re.search(r"skipped=(\d+)", log)
+    require(not (strict and skipped), f"{skipped and skipped[1]} regression tests skipped")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     choice = parser.add_mutually_exclusive_group(required=True)
@@ -280,6 +367,7 @@ def main():
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
     totals = {"PASS": 0, "FAIL": 0, "SKIP": 0}
+    names = [args.skill] if args.skill else list(CHECKS)
 
     def check(label, action, *params):
         try:
@@ -295,14 +383,19 @@ def main():
     leaves = check("layout + catalog", inventory, ROOT)
     if args.all:
         check("independent case catalog", catalog_cases, ROOT)
-    for name in ([args.skill] if args.skill else CHECKS):
+        check("workflow policy", workflows, ROOT)
+    if not leaves:
+        print(f"NOT RUN checks for {len(names)} skills. Fix layout + catalog first.")
+    for name in names:
         if leaves:
             check(name + " package", package, leaves[name])
             check(name + " cases", cases, ROOT / "evals" / name)
             check(name + " isolated example + transfer", isolated, leaves[name])
-    check("harness regressions", lambda: run(
-        ROOT, sys.executable, "-m", "unittest", "discover", "-s", "tools", timeout=120))
+    check("harness regressions", regressions, ROOT, args.strict)
     print(" | ".join(f"{n} {s}" for s, n in totals.items()))
+    if totals["FAIL"]:
+        scope = f"--skill {args.skill}" if args.skill else "--all"
+        print(f"Reproduce with python3 tools/check.py {scope}{' --strict' if args.strict else ''}")
     return int(bool(totals["FAIL"]))
 
 
