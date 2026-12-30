@@ -13,5 +13,7 @@ assert not feasible(["A", "A", "A", "B"])
 assert feasible(["A", "A", both, "B"])
 assert not feasible(["A", "A", "A", both])
 assert feasible(["A", "A", both, both])
+# Sending each job to the less busy person strands the last A here.
+assert feasible([both, both, "A", "A"])
 assert feasible([])
 print("Three specialist jobs exceed two specialist hours.")

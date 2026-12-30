@@ -54,6 +54,18 @@ class Rejections(unittest.TestCase):
         except check.Missing as exc:
             self.skipTest(str(exc))
 
+    def test_unchecked_resize(self):
+        # Without the check the byte count wraps and a tiny allocation succeeds.
+        source = self.c / "examples/buffer.c"
+        old = " || count > SIZE_MAX / sizeof **owner"
+        self.assertIn(old, source.read_text())
+        source.write_text(source.read_text().replace(old, ""))
+        try:
+            with self.assertRaisesRegex(ValueError, "buffer failed"):
+                check.isolated(self.c)
+        except check.Missing as exc:
+            self.skipTest(str(exc))
+
     @unittest.skipUnless(shutil.which("rustc"), "rustc unavailable")
     def test_wrong_diagnostic(self):
         source = self.root / "typo.rs"
@@ -205,6 +217,40 @@ class Rejections(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "AssertionError"):
                     check.isolated(leaf)
 
+    def test_experiments_reject_plausible_alternatives(self):
+        # Each alternative agrees with the lesson on its easiest input.
+        changes = {
+            "thinking": (
+                """    return any(all(plan.count(person) <= 2 for person in set(plan))
+               for plan in product(*eligible))""",
+                """    load = dict.fromkeys("AB", 0)
+    for people in eligible:
+        load[min(people, key=load.get)] += 1
+    return max(load.values()) <= 2"""),
+            "research": ("upper < target", "upper <= target"),
+            "codebase-understanding": (
+                'db.execute("insert into outbox values (?)", (event,))', "pass"),
+            "debugging": ("elif value == reads[client]:", "elif client in reads:"),
+            "code-reading": (
+                """        trace.append(("done", depth))
+    finally:
+        trace.append(("exit", depth))""",
+                """        trace.append(("done", depth))
+    finally:
+        # Print every exit together at the end, as a flat trace would.
+        trace.append(("exit", depth))
+        trace.sort(key=lambda event: event[0] == "exit")"""),
+        }
+        leaves = check.inventory(self.root)
+        for name, (old, new) in changes.items():
+            with self.subTest(name=name):
+                leaf = leaves["first-principles-" + name]
+                source = leaf / "examples/experiment.py"
+                self.assertIn(old, source.read_text())
+                source.write_text(source.read_text().replace(old, new))
+                with self.assertRaisesRegex(ValueError, "AssertionError"):
+                    check.isolated(leaf)
+
     def test_case_independence_and_duplicates(self):
         import json
         folder = self.root / "evals" / check.C
@@ -229,6 +275,58 @@ class Rejections(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check.package(self.c)
             path.unlink()
+
+    def test_standalone_notice(self):
+        notice = self.c / "LICENSE"
+        self.assertEqual(notice.read_bytes(), (check.ROOT / "LICENSE").read_bytes())
+        notice.write_text("Incomplete notice")
+        with self.assertRaisesRegex(ValueError, "notice"):
+            check.package(self.c)
+        notice.unlink()
+        with self.assertRaisesRegex(ValueError, "notice"):
+            check.package(self.c)
+
+    def test_install_preflight(self):
+        import discovery
+        from unittest.mock import patch
+        (self.c / "examples/.scratch.md").write_text("Invented note")
+        with patch.object(discovery, "ROOT", self.root), patch.object(sys, "argv", ["discovery.py"]), \
+                patch.object(discovery.subprocess, "run") as run:
+            with self.assertRaisesRegex(ValueError, "hidden"):
+                discovery.main()
+            run.assert_not_called()
+
+    def test_local_copies_stay_out_of_inventory(self):
+        for folder in (".agents", ".claude", ".cursor"):
+            shutil.copytree(self.c, self.root / folder / "skills" / check.C)
+        self.assertEqual(check.inventory(self.root)[check.C], self.c)
+
+    def test_cli_failure_keeps_output_local(self):
+        import discovery
+        from unittest.mock import patch
+        with patch.object(discovery, "ROOT", self.root), patch.object(sys, "argv", ["discovery.py"]), \
+                patch.object(discovery.subprocess, "run") as run:
+            run.return_value.returncode = 1
+            run.return_value.stdout = "Invented diagnostic"
+            with self.assertRaisesRegex(ValueError, "status 1") as error:
+                discovery.main()
+            self.assertNotIn("Invented diagnostic", str(error.exception))
+            env = run.call_args.kwargs["env"]
+            self.assertEqual(env["DISABLE_TELEMETRY"], "1")
+            self.assertEqual(env["npm_config_ignore_scripts"], "true")
+            self.assertEqual(env["npm_config_audit"], "false")
+
+    def test_project_boundary(self):
+        import discovery
+        project = self.root / "project"
+        project.mkdir()
+        installed = project / ".agents/skills" / check.C
+        shutil.copytree(self.c, installed)
+        (project / "skills-lock.json").write_text("{}")
+        discovery.verify_project(project, {installed})
+        (project / ".agents/extra.md").write_text("Invented note")
+        with self.assertRaisesRegex(ValueError, "outside"):
+            discovery.verify_project(project, {installed})
 
     def test_install_has_no_extras(self):
         import discovery

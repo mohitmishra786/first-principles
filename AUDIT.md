@@ -71,3 +71,54 @@ repository returned HTTP 200 during the link check. Availability can change.
 A reachable URL alone does not establish the proposition cited. In particular,
 the Amdahl citation establishes the publication identity. The speedup check
 uses the stated fixed-work model and exact fractions.
+
+## Knowledge review from 0914ffa
+
+This review challenged each lesson with an alternative that gives the same
+answer on the first example, then looked for an input that separates them.
+At the base revision the strict suite passed all 42 checks, so none of the
+issues below was visible to it. High means the shipped material returned or
+taught a wrong result. Medium means its check could not tell a correct version
+from a wrong one, or the text left out a deciding condition. Low is a wording,
+rubric or scope correction.
+
+| Skill suffix | Severity | Observed issue at the base | Result |
+| --- | --- | --- | --- |
+| research | High | A correction moving 120 entries to 120 members left the entries total standing. The ledger filtered by unit before applying corrections. | Corrections apply first. The entries total is now empty. |
+| system-design | High | `recovery(0, 40, 20)` returned 0 seconds for a pool that falls behind forever. | Returns None. An exactly balanced empty queue still returns 0. |
+| reading-rust | High | “Last required use” predicts that a finished struct holding a borrow permits mutation. With a Drop implementation rustc rejects it with E0502. | The rule names the implicit drop. One example compiles and its Drop variant must fail. |
+| reading-c | Medium | The SIZE_MAX request was refused even with the overflow check deleted, because the wrapped size was still huge. | The new count wraps to one int. Deleting the check fails the example. |
+| debugging | Medium | The “repair” was the old code run on two serialized schedules. | A checked write keeps both updates under all six orders. |
+| codebase-understanding | Medium | The guide warned about a repeated notice but not a lost one. Gating the send on a new row loses it after a crash. | The probe shows the loss and an outbox that keeps the notice. |
+| thinking | Medium | A greedy assignment passed every check although it wrongly rejects a feasible order. | That order is now checked. |
+| code-reading | Medium | Success was checked at depth zero, where nested and flat cleanup look identical. | Checked at depth one. |
+| optimization | Low | The guide did not say that a set raises TypeError for an unhashable query that a scan answers. | Stated and checked. |
+| learning | Low | The rubric omitted a question that gives each group one vote, although the guide allows it. | Accepted as an alternative. The lesson is unchanged. |
+| technical-research | Low | The guide stated the no-store prohibition without the must-understand exception in RFC 9111 §5.2.2.3. The nearest-rank index matched integer arithmetic for 1 to 20,000 samples. A validation cost on hits moves the 60% threshold to 75% at 2 ms and makes the target unreachable above 4 ms. | Exception stated. The model is unchanged. |
+| building | None | Four producers, three consumers and failing jobs completed 6,000 accepted jobs once each and recovered all three slots. | Unchanged. |
+| code-review | None | When write and close both fail, the base reports the close error and the patch reports the write error. The guide already asks which one the caller should see. | Unchanged. |
+
+The debugging and codebase-understanding regressions failed at the base because
+the behavior was absent, not because existing output was wrong. The optimization
+check records behavior that already held. Two smaller corrections were made
+alongside. The research rubric accepts a reasoned minimum of 80 loans, and one
+persistence prompt was reworded because its question was hard to parse.
+
+**Sources.** We read the passages behind the cited claims in RFC 9110, RFC 9111,
+N1570, PostgreSQL 16, Python 3.12, the Rust Book, the Rustonomicon and the AWS
+outbox page. For the Cochrane Handbook, the SRE chapters, the Lean chapter and
+the Google guides we confirmed only that the cited sections exist and cover the
+topic. N1570 references were missing for linkage, plain char and offsetof
+and have been added. The two learning citations were checked against abstracts
+only. Amdahl's paper was not read.
+
+**Missing subject coverage.** These are gaps, not errors. No leaf ships a C
+example with two translation units, a check of two competing callers in a
+review, a cache model that charges validation only to hits, or a system model
+with bursty arrivals. The building experiment uses one thread. The learning
+experiment checks fixed arithmetic and cannot observe a learner.
+
+**Still needs people or a runtime.** These checks show that examples behave as
+described. They do not show that a reader or an agent answers better. Teaching
+transfer, review judgment and activation need the paired trials described in
+[the review guide](evals/README.md).

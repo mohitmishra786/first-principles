@@ -5,6 +5,14 @@ for ids, queries, expected in [
     ([1, 1, 2], [2, 0, 2, 1], [True, False, True, True]),
 ]:
     assert scan(ids, queries) == indexed(ids, queries) == expected
+# The two versions differ on errors, so a set is no drop-in replacement here.
+assert scan([1], [[1]]) == [False]
+try:
+    measure([1], [[1]], 1)
+except TypeError:
+    pass
+else:
+    raise AssertionError("unhashable query compared as equivalent")
 samples = measure(list(range(5)), [0, 10], 3)
 assert set(samples) == {"scan", "indexed"}
 for observations in samples.values():

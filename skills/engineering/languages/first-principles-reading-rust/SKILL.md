@@ -13,7 +13,8 @@ Ask for the minimal excerpt or diagnostic only if it would change the analysis.
    leaves the same referent and can extend the borrow through another name.
 2. For each access mark read, move, shared borrow or exclusive borrow.
    Include method receiver adjustments. Trace all later uses, including
-   aliases and references returned by calls. In straight-line code compare
+   aliases, references returned by calls and a Drop implementation that
+   runs at scope exit. In straight-line code compare
    the last required use with the competing access. Scope alone is insufficient.
 3. Predict acceptance and exact output, or identify both conflicting spans
    and the relevant error. Choose the smallest edit preserving intent.
@@ -26,4 +27,4 @@ Ask for the minimal excerpt or diagnostic only if it would change the analysis.
 See the [trace](examples/trace.md), [accepted program](examples/before.rs)
 and [intentional conflict](examples/after.rs).
 
-When a borrow ends later than expected, look for guards, captures, generic bounds and suspension points. [Decision guide](references/decisions.md) · [Experiment](examples/ledger.rs).
+When a borrow ends later than expected, look for guards, captures, generic bounds and suspension points. [Decision guide](references/decisions.md) · [Experiment](examples/ledger.rs) · [Borrow holder](examples/holder.rs).

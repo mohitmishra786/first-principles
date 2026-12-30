@@ -80,13 +80,14 @@ jobs:
     env:
       DISABLE_TELEMETRY: '1'
       npm_config_ignore_scripts: 'true'
+      npm_config_audit: 'false'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.14.0'
+          node-version: '24.24.0'
           package-manager-cache: false
       - name: Discover and copy into disposable projects
         run: npx --yes --package=skills@1.12.2 -c 'python3 tools/discovery.py --matrix'

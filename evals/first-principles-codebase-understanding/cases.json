@@ -3,7 +3,7 @@
   "tricky": "A handler named save exists, but production startup binds the save topic to audit.record and tests bind it to store.write. Which implementation handles a production message? Can I claim a DB write?",
   "transfer": "On a cache hit, get_user returns before the repository call. On a miss it calls repo.load then cache.put. Where should I instrument to count all requests versus DB reads, and what changes on load failure?",
   "near-miss": "Only explain short-circuit evaluation in this Python expression, False and probe(). Does probe run?",
-  "boundary": "Two deliveries of event E reach insert_once(E) backed by a unique key and ON CONFLICT DO NOTHING. How many rows start from an empty table if one insert commits?",
+  "boundary": "Two deliveries of event E reach insert_once(E) backed by a unique key and ON CONFLICT DO NOTHING. The table starts empty and one insert commits. How many rows exist afterward?",
   "ambiguous": "Docs show a direct write but startup can choose async mode. Which path is active?",
   "insufficient": "A trace shows enqueue but no consumer spans. Can I conclude no work ran?",
   "trap": "An ORM flush logged INSERT then transaction rolled back. Another connection reads at READ COMMITTED. Can it see that row from this transaction?",

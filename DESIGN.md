@@ -55,8 +55,8 @@ would add work to the simple case without testing the harder one.
 
 We kept a single optional decision guide per skill. A shared reference
 library would break independent copying. Inlining every guide would add
-5,775 tokens across the 13 instruction files under the [measured encoding](COMPATIBILITY.md).
-The instruction files grew by 482 tokens in total. This comparison is about file size.
+6,176 tokens across the 13 instruction files under the [measured encoding](COMPATIBILITY.md).
+The instruction files grew by 503 tokens in total. This comparison is about file size.
 A live client may load more or less. Reconsider the split if repeated trials
 miss relevant caveats or load irrelevant material.
 

@@ -3,3 +3,9 @@ __pycache__/
 .local-cases/
 .agents/
 skills-lock.json
+/.claude/skills/
+/.cursor/skills/
+.env
+.env.local
+.env.*.local
+.DS_Store

@@ -21,7 +21,9 @@ int main(void)
     buf[0] = 3;
     buf[1] = 40;
     size_t saved = 1;
-    if (resize(&buf, 0) || (sizeof *buf > 1 && resize(&buf, SIZE_MAX))
+    /* Unchecked, this count wraps to a request for sizeof *buf bytes. */
+    size_t wraps = SIZE_MAX / sizeof *buf + 2;
+    if (resize(&buf, 0) || (sizeof *buf > 1 && resize(&buf, wraps))
             || !resize(&buf, 4)) {
         free(buf);
         return 1;
