@@ -52,6 +52,18 @@ class Rejections(unittest.TestCase):
         except check.Missing as exc:
             self.skipTest(str(exc))
 
+    def test_unchecked_resize(self):
+        # Without the check the byte count wraps and a tiny allocation succeeds.
+        source = self.c / "examples/buffer.c"
+        old = " || count > SIZE_MAX / sizeof **owner"
+        self.assertIn(old, source.read_text())
+        source.write_text(source.read_text().replace(old, ""))
+        try:
+            with self.assertRaisesRegex(ValueError, "buffer failed"):
+                check.isolated(self.c)
+        except check.Missing as exc:
+            self.skipTest(str(exc))
+
     @unittest.skipUnless(shutil.which("rustc"), "rustc unavailable")
     def test_wrong_diagnostic(self):
         source = self.root / "typo.rs"
@@ -114,6 +126,40 @@ class Rejections(unittest.TestCase):
             with self.subTest(name=name):
                 leaf = leaves["first-principles-" + name]
                 source = leaf / "examples" / (module + ".py")
+                self.assertIn(old, source.read_text())
+                source.write_text(source.read_text().replace(old, new))
+                with self.assertRaisesRegex(ValueError, "AssertionError"):
+                    check.isolated(leaf)
+
+    def test_experiments_reject_plausible_alternatives(self):
+        # Each alternative agrees with the lesson on its easiest input.
+        changes = {
+            "thinking": (
+                """    return any(all(plan.count(person) <= 2 for person in set(plan))
+               for plan in product(*eligible))""",
+                """    load = dict.fromkeys("AB", 0)
+    for people in eligible:
+        load[min(people, key=load.get)] += 1
+    return max(load.values()) <= 2"""),
+            "research": ("upper < target", "upper <= target"),
+            "codebase-understanding": (
+                'db.execute("insert into outbox values (?)", (event,))', "pass"),
+            "debugging": ("elif value == reads[client]:", "elif client in reads:"),
+            "code-reading": (
+                """        trace.append(("done", depth))
+    finally:
+        trace.append(("exit", depth))""",
+                """        trace.append(("done", depth))
+    finally:
+        # Print every exit together at the end, as a flat trace would.
+        trace.append(("exit", depth))
+        trace.sort(key=lambda event: event[0] == "exit")"""),
+        }
+        leaves = check.inventory(self.root)
+        for name, (old, new) in changes.items():
+            with self.subTest(name=name):
+                leaf = leaves["first-principles-" + name]
+                source = leaf / "examples/experiment.py"
                 self.assertIn(old, source.read_text())
                 source.write_text(source.read_text().replace(old, new))
                 with self.assertRaisesRegex(ValueError, "AssertionError"):

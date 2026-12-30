@@ -8,15 +8,15 @@ incremental runs. The private repository has no public release. The project uses
 
 `python3 tools/check.py --all --strict` passed 42 top-level checks locally.
 These comprise an inventory, a prompt catalog, three checks per skill and one regression
-suite. The nested suite has 40 test methods. It prepares both modes of all 156 public
+suite. The nested suite has 42 test methods. It prepares both modes of all 156 public
 prompts in temporary directories, compares the candidate contents and checks
 the scoring workflow using synthetic records. It also tests broken examples,
 invalid packages and deliberately altered behavior. These are software tests.
 
 | Skill suffix | Distinguishing observation |
 | --- | --- |
-| reading-c | Same-address swap leaves 7 unchanged. Reassigning the parameter leaves the caller pointer intact. |
-| reading-rust | Last use before mutation prints tea then tea!. Later use fails with E0502. Moving a String produces E0382 on reuse. |
+| reading-c | Same-address swap leaves 7 unchanged. Reassigning the parameter leaves the caller pointer intact. A resize without its overflow check now fails. |
+| reading-rust | Last use before mutation prints tea then tea!. Later use fails with E0502. Moving a String produces E0382 on reuse. Adding a Drop implementation to a borrow holder produces E0502. |
 | technical-research | At 20% hits the predicted service saving is 2%. Extra costs move the required hit rate from 60% to 65%. |
 | building | Rejection preserves A B C. Rolling history keeps B C D. |
 | thinking | Two rooms fit the sessions in four hours and fail in three. |
@@ -25,11 +25,12 @@ invalid packages and deliberately altered behavior. These are software tests.
 | code-reading | A missing reading skips the probe. Zero is logged. An early return leaves 9 unread. |
 | codebase-understanding | Same 202 response, different consumers. The preview handler writes only to the audit list. |
 | system-design | Under the stated model one connection drains in 150 s and two in 30 s. |
-| debugging | Distinct dictionaries shared a tag list. The corrected version retained the defaults independently. |
+| debugging | Distinct dictionaries shared a tag list. The corrected version retained the defaults independently. A checked write keeps both updates in all six modeled schedules. |
 | optimization | Setup cost reversed the result for early hits. See [measured ranges](DESIGN.md). |
 | code-review | The proposed default turns zero into 25. The test reproduces the regression against the base. |
 
-Local toolchains were Python 3.12, GCC 14.2 and rustc 1.101. Missing
+Local toolchains were Python 3.12, GCC 14.2 and rustc 1.101. The knowledge
+review used Python 3.13 with the same compilers in a container without network access. Missing
 compiler simulations produced two skips in default mode and two failures
 in strict mode. GitHub Actions passed the [Wave 1 base](https://github.com/mohitmishra786/first-principles/actions/runs/51988840989),
 [13-skill checkpoint](https://github.com/mohitmishra786/first-principles/actions/runs/51991257297)

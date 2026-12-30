@@ -13,7 +13,7 @@ class Record:
 
 def evidence(records, unit):
     rows = [r for r in records if r.unit == unit]
-    superseded = {r.replaces for r in rows if r.replaces}
+    superseded = {r.replaces for r in records if r.replaces}
     result = {}
     for row in rows:
         if row.origin not in superseded:

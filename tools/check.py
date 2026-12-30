@@ -211,6 +211,13 @@ def check_rust(d):
     run(d, "rustc", "--edition=2021", "ledger.rs", "-o", "ledger")
     output(d, "busy\n6", "./ledger")
     rust_error(d, "after.rs", "E0502")
+    # The same body compiles until the holder of the borrow gains a destructor.
+    run(d, "rustc", "--edition=2021", "holder.rs", "-o", "holder")
+    output(d, "tea\ntea!", "./holder")
+    source = d / "holder_drop.rs"
+    source.write_text((d / "holder.rs").read_text() +
+                      "\nimpl Drop for View<'_> {\n    fn drop(&mut self) {}\n}\n")
+    rust_error(d, source.name, "E0502")
     source = d / "variation.rs"
     source.write_text('fn main(){let mut s=String::from("a");let r=&s;let t=r;'
                       'println!("{r}");s.push_str("b");println!("{t}");}')

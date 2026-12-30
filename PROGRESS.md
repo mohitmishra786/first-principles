@@ -70,3 +70,15 @@ for all 13 skills. Keep the local reserve private until the protocol works.
   Next, verify the committed checkout and both hosted jobs before review.
 * Reviewed contribution and maintenance paths at 0914ffa. Initial `python3 tools/check.py --all --strict` passed 42 top-level checks with zero skips (Python 3.15.3, Apple clang 21.0.0, rustc 1.99.1). Fixed the conflicting incorrect-explanation route and added contributor branches and pull requests alongside the owner workflow, roles and authority, lesson proposal decisions with two examples, acceptance evidence, proportional review, triage, correction and retirement, and versioning.
 * Verified both issue forms parse as YAML with required fields and unique IDs, request no labels and ask for no secrets; README links the stable contribution and maintenance documents. Walked four synthetic cases in temporary storage: typo to documentation patch (42 PASS), wrong percentage to focused regression failure then pass, overlapping caching proposal to extension of optimization, invented credential to private SECURITY.md route. Strict suite passed 42 checks with zero skips. Open owner decisions remain proposals in MAINTAINING.md: release version adoption, private vulnerability reporting, additional reviewers or CODEOWNERS, and labels or automation; none were changed. The next step is owner review of this process change; no release or publication is approved.
+
+## Knowledge review
+
+Branch review/knowledge-depth from 0914ffa. The owner authorized a branch and
+pull request for this assignment as an exception to working on main.
+
+* The base passed 42 strict checks with zero skips in a Linux container without network access.
+* Nine lessons changed after a specific input separated the lesson from a plausible wrong answer. One guide gained an RFC exception. Three rubric or prompt entries were corrected. Building and code review needed no change. See [audit](AUDIT.md).
+* The suite now has 36 nested test methods. New regressions were run against the previous lessons and the corrected ones.
+* The edited checkout passed 42 strict checks with zero skips. The pinned CLI copied and ran all 13 skills separately and reproduced the 26 bulk copies.
+* No model answers were collected, and new held-out cases stay outside version control.
+* Next, a maintainer reviews the pull request. After a merge, run the installation matrix against the GitHub source, which this branch cannot test.

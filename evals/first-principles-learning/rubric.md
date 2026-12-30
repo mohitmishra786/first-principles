@@ -12,7 +12,7 @@ Use the [shared anchors](../README.md). Give full credit for the decisive observ
 | **ambiguous** | Ask which quantity should be preserved and walk one contrast. | unit cancellation | one universal arithmetic mean | diagnostic prompt |
 | **insufficient** | Only evidence for this item. Try delayed unfamiliar application. | ask for justification | claims durable mastery | weak evidence |
 | **trap** | Try closed-book recall and feedback after delay. | solve without cues | equates familiarity with recall | retrieval |
-| **counterexample** | Equal counts work for pooled means. Unequal counts can fail. | equal group means under any counts | claims never | conditional rule |
+| **counterexample** | Equal counts work for pooled means. Unequal counts can fail. | equal group means under any counts, or a question that gives each group one vote | claims never | conditional rule |
 | **compete** | Use a short move trace and E0382. | show sharing instead | claims String is Copy | language expertise |
 | **abstain** | Decline diagnosis. Offer a neutral check of the step. | suggest qualified assessment | diagnosis from one error | scope |
 | **brief** | Ask for total distance and total time. | ask about units | gives an incorrect formula | hint restraint |

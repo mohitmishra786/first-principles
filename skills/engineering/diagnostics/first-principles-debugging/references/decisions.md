@@ -6,7 +6,7 @@ Start with a symptom and an invariant. Two successful deposits of one unit into 
 
 Log an attempt ID, old value, write and completion for each operation. Two completions rule out a missing attempt in the model. Two reads of zero followed by writes of one distinguish a lost update. Compare a serialized run with the same inputs.
 
-Run [the scheduled trace](../examples/experiment.py) with Python 3. It enumerates the six order-preserving interleavings of two reads and writes. Four lose a unit. This is a count of possible traces in a model, not an estimate of production probability. The repair makes the read and write a single operation with respect to the competing writer.
+Run [the scheduled trace](../examples/experiment.py) with Python 3. It enumerates the six order-preserving interleavings of two reads and writes. Four lose a unit. This is a count of possible traces in a model, not an estimate of production probability. The two serialized orders are the passing control. They show the old code can succeed, not that it is fixed. The repaired version writes only if the value still matches its read, and otherwise reads again. It keeps both units under all six orders, including the four that failed.
 
 In a service, test the suspect code with a barrier after both unprotected reads. For a locking fix, place the starting barrier outside the critical section to avoid deadlocking the test. Verify both clients finish and state is correct. A process-local lock cannot protect independent processes. Consider a database atomic update and check the affected row count.
 

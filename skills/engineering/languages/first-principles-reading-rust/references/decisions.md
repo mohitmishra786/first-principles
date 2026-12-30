@@ -12,10 +12,12 @@ A generic T has only the operations its bounds provide. Copy permits implicit du
 
 The [ledger](../examples/ledger.rs) shares ownership on one thread through Rc. RefCell moves the borrowing check to runtime. Keeping a Ref guard alive blocks an exclusive borrow even after the last read of the value. Its destructor releases the borrow. A plain shared reference has no analogous release destructor.
 
+A destructor can also cause a compile-time conflict. In [holder.rs](../examples/holder.rs) a struct stores a shared borrow, and its last visible use comes before push_str, so the program compiles. Add `impl Drop for View<'_>` with an empty body and predict again. The implicit drop at scope exit now counts as a use, and push_str fails with E0502. Calling drop(view) before the push fixes it.
+
 Run `d=$(mktemp -d) && rustc --edition=2021 ledger.rs -o "$d/ledger" && "$d/ledger"` from examples. Predict the error path if the second update moves before drop. A successful compilation cannot prove a dynamic borrow will succeed.
 
 For threads, Send permits transfer and Sync permits shared access across threads. Arc manages shared ownership atomically. For shared mutation consider Arc with Mutex protecting a suitable value, or transfer ownership through a channel. Avoid holding a blocking guard across a suspension. A race-free program can still deadlock.
 
 Read the first relevant diagnostic, its spans and expected types. E0382 suggests use after move. E0502 indicates incompatible borrowing. Preserve ownership intent before accepting a clone suggestion.
 
-[The Rust Book, §15.5](https://doc.rust-lang.org/book/ch15-05-interior-mutability.html) covers runtime borrowing. [§16.4](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html) covers thread traits. The [Rust Reference, Destructors](https://doc.rust-lang.org/reference/destructors.html) specifies drop scopes. These are living references. The experiment uses edition 2021 and makes no claim about temporary lifetimes in other editions.
+[The Rust Book, §15.5](https://doc.rust-lang.org/book/ch15-05-interior-mutability.html) covers runtime borrowing. [§16.4](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html) covers thread traits. The [Rust Reference, Destructors](https://doc.rust-lang.org/reference/destructors.html) specifies drop scopes. [The Rustonomicon, Lifetimes](https://doc.rust-lang.org/nomicon/lifetimes.html) shows a destructor extending a borrow. These are living references. The experiment uses edition 2021 and makes no claim about temporary lifetimes in other editions.

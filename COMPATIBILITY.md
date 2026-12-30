@@ -51,26 +51,27 @@ measurements, not billed tokens or measurements of a client's prompt.
 
 | Skill suffix | Description | SKILL.md | Decision guide | Examples | Base SKILL.md |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| code-reading | 24 | 269 | 344 | 488 | 235 |
-| codebase-understanding | 31 | 315 | 428 | 510 | 276 |
+| code-reading | 24 | 269 | 344 | 507 | 235 |
+| codebase-understanding | 31 | 315 | 552 | 682 | 276 |
 | building | 22 | 316 | 429 | 936 | 277 |
-| system-design | 23 | 307 | 438 | 571 | 268 |
-| debugging | 28 | 304 | 397 | 481 | 269 |
-| optimization | 26 | 296 | 485 | 682 | 259 |
-| reading-c | 24 | 367 | 638 | 794 | 330 |
-| reading-rust | 23 | 347 | 572 | 519 | 308 |
+| system-design | 23 | 307 | 438 | 582 | 268 |
+| debugging | 28 | 304 | 436 | 629 | 269 |
+| optimization | 26 | 296 | 485 | 719 | 259 |
+| reading-c | 24 | 367 | 690 | 826 | 330 |
+| reading-rust | 23 | 368 | 695 | 570 | 308 |
 | code-review | 31 | 319 | 422 | 461 | 281 |
-| technical-research | 26 | 346 | 442 | 895 | 308 |
+| technical-research | 26 | 346 | 470 | 895 | 308 |
 | learning | 25 | 282 | 381 | 504 | 244 |
-| thinking | 24 | 278 | 411 | 465 | 243 |
-| research | 28 | 278 | 388 | 588 | 244 |
-| Total | 335 | 4024 | 5775 | 7894 | 3542 |
+| thinking | 24 | 278 | 446 | 493 | 243 |
+| research | 28 | 278 | 388 | 642 | 244 |
+| Total | 335 | 4045 | 6176 | 8446 | 3542 |
 
 The descriptions together cost 335 tokens before client formatting.
-An activated leaf adds 269–367 tokens if the client reads the entire
-instruction file. All instruction files grew by 482 tokens combined,
-mostly for targeted resource links. The C reference is the longest
-because pointer validity and storage need distinct checks. Building has
+An activated leaf adds 269–368 tokens if the client reads the entire
+instruction file. All instruction files grew by 503 tokens combined,
+mostly for targeted resource links. The Rust and C references are the
+longest because ownership, destruction, pointer validity and storage need
+distinct checks. Building has
 the largest example set because its boundary tests are shipped. For
 simple requests use only the relevant rule. Read the decision guide for
 a boundary or an uncertain premise, and open code only for a concrete
