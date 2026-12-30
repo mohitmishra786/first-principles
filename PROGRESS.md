@@ -47,3 +47,7 @@ for all 13 skills. Keep the local reserve private until the protocol works.
 - [x] Prepared both modes for 13 distinct local reserve prompts in temporary storage. Checked archive separation without collecting responses or committing the prompts.
 - [x] Fresh GitHub clone at fa5c68e passed 42 strict checks with zero skips, 34 nested tests and the local installation matrix. Both [hosted jobs](https://github.com/mohitmishra786/first-principles/actions/runs/52021174359) passed at that revision. Only the verification record and this checklist changed in the follow-up.
 - [x] At 55edb3d both [CI jobs](https://github.com/mohitmishra786/first-principles/actions/runs/52021324554) and the clean clone passed. Two GPT-6 Luna description exercises tested the intended routes and the ambiguous teaching boundary. Recorded all outcomes separately from activation and paired trials in [status](STATUS.md).
+
+## Publication preparation
+
+* Adopted a single MIT license for original code and documentation with the owner's approval. The repository stays private. Next, verify the reader and contributor paths and prepare the community files.

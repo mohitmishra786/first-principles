@@ -79,7 +79,8 @@ domain demonstrates the same transferable mechanism.
 
 Keep the public case IDs stable and avoid dependent follow-up prompts.
 Never treat a second domain label alone as grounds to duplicate a skill.
-Before public reuse, confirm licensing and rights with the owner.
+Contribute only material you have the right to share under the MIT license.
+Preserve attribution and identify any external sources and their terms.
 
 Write cases as independent prompts. Include the code or data needed for a
 specific answer unless withholding evidence is the point of the case. Keep

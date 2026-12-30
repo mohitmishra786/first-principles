@@ -79,4 +79,4 @@ of judgment, record who evaluated the result and where reviewers disagree.
 | Writing and communication | Shorten a handoff while preserving quotations, uncertainty and responsibility. Ask an unfamiliar reader who must act and when. | Research and learning |
 | Education and personal knowledge management | Compare delayed retrieval and application on an unfamiliar problem after indexing notes versus practicing recall. Control prior exposure. | Learning |
 
-No additional skill, release date or public license is implied by this plan.
+No additional skill or release date is implied by this plan.

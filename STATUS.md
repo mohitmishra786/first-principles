@@ -2,7 +2,7 @@
 
 The initial four waves and Wave 5 quality work are on `main`. The [catalog](README.md)
 links 13 skills and examples. The [checklist](PROGRESS.md) records the
-incremental runs. The private repository has no public release or license.
+incremental runs. The private repository has no public release. The project uses the MIT license.
 
 ## Package and behavior checks
 

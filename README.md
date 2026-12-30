@@ -130,5 +130,10 @@ Found an explanation that fails on a real input? Start with the smallest
 counterexample and the result you expected. The [contribution guide](CONTRIBUTING.md)
 covers reporting a problem, adding a check and proposing a skill. See the
 [delivery checklist](PROGRESS.md), [design decisions](DESIGN.md) and
-[roadmap](ROADMAP.md). The repository is private and has no license for
-public reuse.
+[roadmap](ROADMAP.md).
+
+## License
+
+The code, lessons and skill instructions use the [MIT License](https://github.com/mohitmishra786/first-principles/blob/main/LICENSE).
+Keep the copyright and permission notices with copies or substantial portions.
+External references retain their own terms.

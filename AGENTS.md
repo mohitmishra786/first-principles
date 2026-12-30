@@ -26,7 +26,7 @@ preserve unrelated edits and historical branches. Use small verified commits
 and ordinary fast-forward pushes. Never force a push or bypass protections.
 Verify the exact remote revision and Actions result. Keep the project private.
 Use the repository owner's configured identity without attribution trailers.
-Do not select a license or publish. If the remote advances, inspect the new
+Preserve the MIT license. Do not publish. If the remote advances, inspect the new
 commits and integrate without overwriting work.
 
 Before an edit record a failing check or observable acceptance criterion.
