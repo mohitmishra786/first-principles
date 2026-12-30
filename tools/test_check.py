@@ -144,6 +144,16 @@ class Rejections(unittest.TestCase):
                 check.package(self.c)
             path.unlink()
 
+    def test_standalone_notice(self):
+        notice = self.c / "LICENSE"
+        self.assertEqual(notice.read_bytes(), (check.ROOT / "LICENSE").read_bytes())
+        notice.write_text("Incomplete notice")
+        with self.assertRaisesRegex(ValueError, "notice"):
+            check.package(self.c)
+        notice.unlink()
+        with self.assertRaisesRegex(ValueError, "notice"):
+            check.package(self.c)
+
     def test_install_preflight(self):
         import discovery
         from unittest.mock import patch

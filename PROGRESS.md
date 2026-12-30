@@ -58,3 +58,8 @@ for all 13 skills. Keep the local reserve private until the protocol works.
   Verified the same fixture is rejected, 42 strict checks pass with no skips
   and skills 1.12.2 produces 13 individual and 26 bulk copies. Next, verify
   the notice in standalone copies.
+* At 6916448 a standalone install and treatment ZIP lacked the repository
+  notice. Copied LICENSE unchanged into all 13 leaves and checked exact
+  contents. All 13 separate discovery runs and the local matrix passed with
+  skills 1.12.2, along with 40 nested tests and 42 strict checks, no skips.
+  Next, check the installation job with the updated Node 24 pin.

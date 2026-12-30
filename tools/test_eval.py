@@ -210,6 +210,8 @@ class Synthetic(unittest.TestCase):
         with ZipFile(t / "baseline.zip") as base, ZipFile(t / "treatment.zip") as target:
             self.assertEqual(base.namelist(), ["task.txt"])
             self.assertEqual(base.read("task.txt"), target.read("task.txt"))
+            self.assertEqual(target.read(f".agents/skills/{check.C}/LICENSE"),
+                             (check.ROOT / "LICENSE").read_bytes())
             for file in target.namelist():
                 self.assertTrue(file == "task.txt" or file.startswith(f".agents/skills/{check.C}/"))
                 self.assertNotIn(Path(file).name, {"AGENTS.md", "cases.json", "rubric.md", "key.json"})

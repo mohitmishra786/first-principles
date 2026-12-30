@@ -112,6 +112,9 @@ def package(leaf):
             paths.append(path)
         if "__pycache__" in dirs:
             dirs.remove("__pycache__")
+    notice = leaf / "LICENSE"
+    require(notice in paths and notice.read_bytes() == (ROOT / "LICENSE").read_bytes(),
+            "missing or changed license notice")
     body = (leaf / "SKILL.md").read_text()
     header = re.fullmatch(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n(.+)", body, re.S)
     require(header and header[1] == leaf.name and header[3].strip(), "invalid frontmatter or body")
@@ -120,6 +123,8 @@ def package(leaf):
             and desc.strip() == desc, "invalid description")
     examples, resources = set(), set()
     for path in paths:
+        if path == notice:
+            continue
         require(path.stat().st_size > 0, f"empty resource: {path.name}")
         require(path.name not in {"rubric.md", "cases.json", "AGENTS.md", "key.json"}
                 and path.suffix in {".md", ".c", ".h", ".rs", ".py", ".csv"},
