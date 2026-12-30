@@ -8,7 +8,7 @@ Four independent items each need one reviewer for an hour. All are ready now and
 
 Two interchangeable reviewers suffice. Interchangeability is optional. If only A can handle items 1 and 2 and only B can handle 3 and 4, assign A the first pair and B the second. That schedule proves an upper bound of two. If item 3 instead requires A, three required hours exceed A’s two available hours even though total capacity is unchanged.
 
-Break the work into prerequisites, interchangeable tasks and serial bottlenecks. Remove one assumed constraint at a time, then rebuild a feasible schedule. A bound rules out cheaper schedules only under the stated model. The [experiment](../examples/experiment.py) checks all assignments for the small instance.
+Break the work into prerequisites, interchangeable tasks and serial bottlenecks. Remove one assumed constraint at a time, then rebuild a feasible schedule. A bound rules out cheaper schedules only under the stated model. One failed heuristic rules out nothing. With two flexible items listed before two that need A, always picking the less busy reviewer overloads A. Giving B both flexible items works. The [experiment](../examples/experiment.py) checks all assignments for the small instance.
 
 ## When a pattern suggests a cause
 

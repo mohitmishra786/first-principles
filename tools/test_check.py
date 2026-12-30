@@ -119,6 +119,27 @@ class Rejections(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "AssertionError"):
                     check.isolated(leaf)
 
+    def test_experiments_reject_plausible_alternatives(self):
+        # Each alternative agrees with the lesson on its easiest input.
+        changes = {
+            "thinking": (
+                """    return any(all(plan.count(person) <= 2 for person in set(plan))
+               for plan in product(*eligible))""",
+                """    load = dict.fromkeys("AB", 0)
+    for people in eligible:
+        load[min(people, key=load.get)] += 1
+    return max(load.values()) <= 2"""),
+        }
+        leaves = check.inventory(self.root)
+        for name, (old, new) in changes.items():
+            with self.subTest(name=name):
+                leaf = leaves["first-principles-" + name]
+                source = leaf / "examples/experiment.py"
+                self.assertIn(old, source.read_text())
+                source.write_text(source.read_text().replace(old, new))
+                with self.assertRaisesRegex(ValueError, "AssertionError"):
+                    check.isolated(leaf)
+
     def test_case_independence_and_duplicates(self):
         import json
         folder = self.root / "evals" / check.C
