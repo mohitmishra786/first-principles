@@ -52,6 +52,18 @@ class Rejections(unittest.TestCase):
         except check.Missing as exc:
             self.skipTest(str(exc))
 
+    def test_unchecked_resize(self):
+        # Without the check the byte count wraps and a tiny allocation succeeds.
+        source = self.c / "examples/buffer.c"
+        old = " || count > SIZE_MAX / sizeof **owner"
+        self.assertIn(old, source.read_text())
+        source.write_text(source.read_text().replace(old, ""))
+        try:
+            with self.assertRaisesRegex(ValueError, "buffer failed"):
+                check.isolated(self.c)
+        except check.Missing as exc:
+            self.skipTest(str(exc))
+
     @unittest.skipUnless(shutil.which("rustc"), "rustc unavailable")
     def test_wrong_diagnostic(self):
         source = self.root / "typo.rs"

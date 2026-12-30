@@ -14,7 +14,7 @@ An object representation consists of bytes. Inspect it through unsigned char. Pa
 
 The [example](../examples/buffer.c) has one owner. The count is positive and in elements. Check multiplication before allocation. A failed nonzero resize leaves the original allocation available. A successful resize ends the old object's lifetime even when storage is reused. Reacquire interior pointers from saved offsets and initialize new elements before reading. Avoid zero-size realloc for portable ownership logic.
 
-Run `d=$(mktemp -d) && cc -std=c17 -Wall -Wextra -Wpedantic -Werror buffer.c -o "$d/b" && "$d/b"` from examples. The rejected overflow request exercises preservation without depending on exhausting memory. Predict what must change to shrink below the saved index.
+Run `d=$(mktemp -d) && cc -std=c17 -Wall -Wextra -Wpedantic -Werror buffer.c -o "$d/b" && "$d/b"` from examples. The rejected count would wrap to one int if multiplied unchecked, so realloc could succeed with a buffer far too small. A request for SIZE_MAX elements would miss that bug, because its wrapped size is still huge and the allocator refuses it anyway. Predict what must change to shrink below the saved index.
 
 ## Identify the boundary of the evidence
 
@@ -22,4 +22,4 @@ Undefined behavior imposes no requirements. Unspecified behavior permits alterna
 
 Separate preprocessing and translation from linking. Compile with -c to check a translation unit, then link all required definitions. A missing symbol can survive the first command.
 
-[WG14 N1570, C11 draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf), §§3.4, 5.1.1.2, 6.2.4, 6.2.6, 6.3.2.1, 6.5–6.5.6, 6.7.2.1, 6.7.6.3 and 7.22.3 support the rules used here. This is an earlier draft, not an ABI manual. The program targets C17 and avoids version-sensitive zero-size resizing.
+[WG14 N1570, C11 draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf), §§3.4, 5.1.1.2, 6.2.2, 6.2.4–6.2.6, 6.3.2.1, 6.5–6.5.6, 6.7.2.1, 6.7.6.3, 6.9, 7.19 and 7.22.3 support the rules used here. This is an earlier draft, not an ABI manual. The program targets C17 and avoids version-sensitive zero-size resizing.
