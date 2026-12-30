@@ -144,6 +144,7 @@ class Rejections(unittest.TestCase):
             "research": ("upper < target", "upper <= target"),
             "codebase-understanding": (
                 'db.execute("insert into outbox values (?)", (event,))', "pass"),
+            "debugging": ("elif value == reads[client]:", "elif client in reads:"),
             "code-reading": (
                 """        trace.append(("done", depth))
     finally:
