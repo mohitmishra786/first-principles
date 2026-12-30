@@ -144,6 +144,44 @@ class Rejections(unittest.TestCase):
                 check.package(self.c)
             path.unlink()
 
+    def test_install_preflight(self):
+        import discovery
+        from unittest.mock import patch
+        (self.c / "examples/.scratch.md").write_text("Invented note")
+        with patch.object(discovery, "ROOT", self.root), patch.object(sys, "argv", ["discovery.py"]), \
+                patch.object(discovery.subprocess, "run") as run:
+            with self.assertRaisesRegex(ValueError, "hidden"):
+                discovery.main()
+            run.assert_not_called()
+
+    def test_local_copies_stay_out_of_inventory(self):
+        for folder in (".agents", ".claude", ".cursor"):
+            shutil.copytree(self.c, self.root / folder / "skills" / check.C)
+        self.assertEqual(check.inventory(self.root)[check.C], self.c)
+
+    def test_cli_failure_keeps_output_local(self):
+        import discovery
+        from unittest.mock import patch
+        with patch.object(discovery, "ROOT", self.root), patch.object(sys, "argv", ["discovery.py"]), \
+                patch.object(discovery.subprocess, "run") as run:
+            run.return_value.returncode = 1
+            run.return_value.stdout = "Invented diagnostic"
+            with self.assertRaisesRegex(ValueError, "status 1") as error:
+                discovery.main()
+            self.assertNotIn("Invented diagnostic", str(error.exception))
+
+    def test_project_boundary(self):
+        import discovery
+        project = self.root / "project"
+        project.mkdir()
+        installed = project / ".agents/skills" / check.C
+        shutil.copytree(self.c, installed)
+        (project / "skills-lock.json").write_text("{}")
+        discovery.verify_project(project, {installed})
+        (project / ".agents/extra.md").write_text("Invented note")
+        with self.assertRaisesRegex(ValueError, "outside"):
+            discovery.verify_project(project, {installed})
+
     def test_install_has_no_extras(self):
         import discovery
         dest = self.root / "copy" / check.C

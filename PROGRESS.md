@@ -52,3 +52,9 @@ for all 13 skills. Keep the local reserve private until the protocol works.
 
 * Adopted a single MIT license for original code and documentation with the owner's approval. The repository stays private. Next, verify the reader and contributor paths and prepare the community files.
 * Added learning paths, reporting templates, community documents and an unreleased changelog. Verified the README's OpenCode copy command in an empty project and ran both Python demonstrations. The next independent work is the private publication audit and local model evaluation. Neither is a release approval.
+* At 0914ffa the strict suite passed after moving temporary work to a clean
+  parent. An invented linked note reached a candidate ZIP. Added package
+  checks before copying, project boundary checks and concise CLI failures.
+  Verified the same fixture is rejected, 42 strict checks pass with no skips
+  and skills 1.12.2 produces 13 individual and 26 bulk copies. Next, verify
+  the notice in standalone copies.

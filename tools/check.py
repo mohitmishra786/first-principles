@@ -1,6 +1,7 @@
 """Offline checks for trusted project source. Evaluation data cannot specify commands."""
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -26,10 +27,16 @@ def require(ok, why):
 
 def inventory(root):
     leaves = {}
-    for md in root.rglob("SKILL.md"):
-        parts = md.relative_to(root).parts
-        if parts[0] in {".git", ".runs", ".agents", ".local-cases"}:
+    for folder, dirs, files in os.walk(root):
+        here = Path(folder)
+        if here == root:
+            dirs[:] = [d for d in dirs if d not in {".git", ".runs", ".agents", ".local-cases"}]
+        if here in (root / ".claude", root / ".cursor") and "skills" in dirs:
+            dirs.remove("skills")
+        if "SKILL.md" not in files:
             continue
+        md = here / "SKILL.md"
+        parts = md.relative_to(root).parts
         require(len(parts) == 5 and parts[0] == "skills", f"wrong layout: {md}")
         for part in parts[1:-1]:
             require(len(part) <= 64 and re.fullmatch(NAME, part), f"bad name: {part}")
@@ -91,6 +98,20 @@ def catalog_cases(root):
 
 def package(leaf):
     require(len(leaf.name) <= 64 and re.fullmatch(NAME, leaf.name), "bad leaf name")
+    require(not leaf.is_symlink(), "linked leaf")
+    # Check paths before reading Markdown or following resource links.
+    paths = []
+    for folder, dirs, files in os.walk(leaf):
+        for name in dirs + files:
+            path = Path(folder) / name
+            require(not path.is_symlink(), "symlink in leaf")
+            require(not name.startswith("."), "hidden resource in leaf")
+        for name in files:
+            path = Path(folder) / name
+            require(path.is_file(), "non-regular resource")
+            paths.append(path)
+        if "__pycache__" in dirs:
+            dirs.remove("__pycache__")
     body = (leaf / "SKILL.md").read_text()
     header = re.fullmatch(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n(.+)", body, re.S)
     require(header and header[1] == leaf.name and header[3].strip(), "invalid frontmatter or body")
@@ -98,15 +119,12 @@ def package(leaf):
     require(len(desc) <= 1024 and re.fullmatch(r"[A-Z][A-Za-z0-9 .,()/'-]*\.", desc)
             and desc.strip() == desc, "invalid description")
     examples, resources = set(), set()
-    for path in leaf.rglob("*"):
-        require(not path.is_symlink(), "symlink in leaf")
-        if not path.is_file() or "__pycache__" in path.parts:
-            continue
+    for path in paths:
         require(path.stat().st_size > 0, f"empty resource: {path.name}")
         require(path.name not in {"rubric.md", "cases.json", "AGENTS.md", "key.json"}
                 and path.suffix in {".md", ".c", ".h", ".rs", ".py", ".csv"},
                 f"unexpected file: {path.name}")
-        if path.name != "SKILL.md":
+        if path != leaf / "SKILL.md":
             resources.add(path.resolve())
         if path.suffix == ".md":
             for link in re.findall(r"\]\(([^)]*)\)", path.read_text()):
@@ -117,8 +135,7 @@ def package(leaf):
                         and dest.is_file(), f"broken or escaping link: {link}")
                 if path.name == "SKILL.md":
                     examples.add(dest)
-    files = {p.resolve() for p in (leaf / "examples").rglob("*")
-             if p.is_file() and "__pycache__" not in p.parts}
+    files = {p.resolve() for p in paths if p.is_relative_to(leaf / "examples")}
     reference = leaf / "references" / "decisions.md"
     require(reference.is_file() and "https://" in reference.read_text(), "missing decision source")
     experiment = {C: "buffer.c", RUST: "ledger.rs"}.get(leaf.name, "experiment.py")
@@ -263,6 +280,7 @@ def copy_leaf(leaf, destination):
 
 
 def isolated(leaf):
+    package(leaf)
     with tempfile.TemporaryDirectory() as tmp:
         copy = copy_leaf(leaf, Path(tmp) / leaf.name)
         package(copy)
