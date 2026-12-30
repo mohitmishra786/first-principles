@@ -1,8 +1,10 @@
+import os
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import check
 
@@ -14,7 +16,7 @@ class Rejections(unittest.TestCase):
         self.root = Path(temp.name)
         for name in ("skills", "evals", ".github"):
             shutil.copytree(check.ROOT / name, self.root / name)
-        for page in check.ROOT.glob("*.md"):
+        for page in [*check.ROOT.glob("*.md"), check.ROOT / "LICENSE"]:
             shutil.copy(page, self.root)
         self.c = check.inventory(self.root)[check.C]
 
@@ -107,6 +109,90 @@ class Rejections(unittest.TestCase):
             page.write("[missing](NO_SUCH_DOCUMENT.md)")
         with self.assertRaisesRegex(ValueError, "documentation link"):
             check.inventory(self.root)
+
+    def test_reader_links(self):
+        template = ".github/PULL_REQUEST_TEMPLATE.md"
+        issue = ".github/ISSUE_TEMPLATE/incorrect_example.yml"
+        for page, extra, why in [
+                (template, "[guide](../NO_SUCH.md)", "broken documentation link"),
+                (issue, f"# [policy]({check.REPO}/blob/main/NO_SUCH.md)", "broken documentation link"),
+                ("README.md", f"[license]({check.REPO}/blob/main/LICENCE)", "broken documentation link"),
+                ("README.md", f"[tree]({check.REPO}/tree/main/skils)", "broken documentation link"),
+                ("README.md", f"[catalog]({check.REPO}#catalogue)", "missing heading"),
+                ("README.md", "[gates](evals/README.md#no-such-gate)", "missing heading"),
+                ("README.md", "\n[notes]: NO_SUCH.md", "broken documentation link"),
+                ("README.md", "[outside](../NO_SUCH.md)", "broken documentation link")]:
+            with self.subTest(page=page, extra=extra):
+                path = self.root / page
+                original = path.read_text()
+                path.write_text(original + "\n" + extra + "\n")
+                with self.assertRaisesRegex(ValueError, why):
+                    check.documentation(self.root)
+                path.write_text(original)
+        with (self.root / "README.md").open("a") as page:
+            page.write(f"[a](evals/README.md#evidence-gates) [b]({check.REPO}/tree/main/skills)\n")
+        check.documentation(self.root)
+
+    def test_heading_fragments(self):
+        text = "# What's new?\n## A - B\n## [Linked](x.md) `code`\n## A - B\n```sh\n# comment\n```\n"
+        self.assertEqual(check.anchors(text), {"whats-new", "a---b", "linked-code", "a---b-1"})
+
+    def test_workflow_policy(self):
+        check.workflows(self.root)
+        path = self.root / ".github/workflows/check.yml"
+        original = path.read_text()
+        sha = original.split("actions/checkout@")[1][:40]
+        for old, new, why in [
+                (f"@{sha}", "@v7", "pin"),
+                (f"{sha} # v", f"{sha} # ", "pin"),
+                ("  pull_request:", "  pull_request_target:", "pull_request_target"),
+                ("contents: read", "contents: write", "contents: read"),
+                ("contents: read\n", "contents: read\n  actions: write\n", "contents: read"),
+                ("  check:\n", "  check:\n    permissions: write-all\n", "contents: read"),
+                ("persist-credentials: false", "persist-credentials: true", "credentials"),
+                ("persist-credentials: false", "# persist-credentials: false", "credentials"),
+                ("    timeout-minutes: 5\n", "", "timeout"),
+                ("    timeout-minutes: 5\n", "    continue-on-error: true\n", "continue-on-error"),
+                ("DISABLE_TELEMETRY: '1'", "TOKEN: ${{ secrets.X }}", "secrets")]:
+            with self.subTest(new=new):
+                self.assertIn(old, original)
+                path.write_text(original.replace(old, new, 1))
+                with self.assertRaisesRegex(ValueError, why):
+                    check.workflows(self.root)
+
+    def test_compiler_selection(self):
+        real = shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
+        if not real:
+            self.skipTest("C compiler unavailable")
+        marker = self.root / "used"
+        # A space in the path proves the value is not split or parsed by a shell.
+        wrapper = self.root / "my cc"
+        wrapper.write_text(f'#!/bin/sh\n: > "{marker}"\nexec "{real}" "$@"\n')
+        wrapper.chmod(0o755)
+        with mock.patch.dict(os.environ, CC=str(wrapper)):
+            check.isolated(self.c)
+        self.assertTrue(marker.exists())
+        for bad in ("no-such-compiler", f"{real} -O2", f"{real}; true"):
+            with self.subTest(CC=bad), mock.patch.dict(os.environ, CC=bad):
+                with self.assertRaisesRegex(ValueError, "CC must name"):
+                    check.c_compiler()
+
+    def test_regressions_cannot_vanish(self):
+        tools = self.root / "tools"
+        tools.mkdir()
+        with self.assertRaises(ValueError):
+            check.regressions(self.root, strict=False)
+        test = tools / "test_sample.py"
+        body = "import unittest\nclass T(unittest.TestCase):\n    def test_x(self): "
+        test.write_text(body + "self.skipTest('no compiler')\n")
+        check.regressions(self.root, strict=False)
+        with self.assertRaisesRegex(ValueError, "1 regression tests skipped"):
+            check.regressions(self.root, strict=True)
+        test.write_text(body + "self.assertEqual(1, 2)\n")
+        with self.assertRaisesRegex(ValueError, "test_x .*\n(.*\n)*.*1 != 2"):
+            check.regressions(self.root, strict=False)
+        test.write_text(body + "pass\n")
+        check.regressions(self.root, strict=True)
 
     def test_scenarios_reject_plausible_regressions(self):
         # Each variant still runs. A behavioral assertion must detect the error.

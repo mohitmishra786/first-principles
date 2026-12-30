@@ -20,6 +20,8 @@
 * Added checks for isolated examples, compiler diagnostics, installation contents and duplicate prompts.
 * Added regressions that replace five experiments and one C check with plausible wrong versions.
 * Separated the offline suite and CLI installation into independent GitHub Actions jobs.
+* The checker honors `CC`, validates links in templates and to this repository, and rejects skipped or missing regression tests in strict mode.
+* Added CI legs for the documented minimum and current toolchains, a workflow policy and an optional web link check.
 
 ### Project
 

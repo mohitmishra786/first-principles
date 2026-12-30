@@ -40,6 +40,21 @@ both ordinary and isolated settings returned HTTP 401. The CLI reported
 failed token refresh. An authenticated runtime is required for an actual
 effectiveness trial. No API key fallback was used.
 
+## Toolchain versions
+
+The strict suite ran offline in an Ubuntu 24.04 arm64 container on 2026-12-31.
+Tools a row does not name were Python 3.12.3, GCC 13.3.0 and rustc 1.101.0.
+
+| Tools | Result |
+| --- | --- |
+| Python 3.11.18, GCC and rustc 1.58.0 | Pass |
+| Python 3.15.3 and Clang 18.1.3 | Pass |
+| Python 3.10.22 | Fail. The tests use `enterContext`, added in 3.11. |
+| rustc 1.57.0 | Fail. Captured format arguments arrived in 1.58. |
+
+The documented minimums are therefore unchanged. CI repeats the two passing
+combinations, with Python 3.11.0 for the minimum.
+
 ## Measured file sizes
 
 The following counts use js-tiktoken 1.0.21 with o200k_base on UTF-8 text.
