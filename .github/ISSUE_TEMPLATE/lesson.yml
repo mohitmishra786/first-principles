@@ -3,23 +3,46 @@ description: Describe a decision the current lessons leave unresolved.
 body:
   - type: markdown
     attributes:
-      value: Use invented examples. Keep private material and evaluation answers out of issues.
+      value: "Use invented examples. Keep private material, credentials, raw evaluation answers and secrets out of issues. For sensitive findings follow [SECURITY.md](https://github.com/mohitmishra786/first-principles/blob/main/SECURITY.md)."
   - type: textarea
     id: decision
     attributes:
-      label: What are you trying to decide?
-      description: Give a concrete question and the consequence of a wrong answer.
+      label: What concrete task are you trying to decide?
+      description: Give one question and the consequence of a wrong answer.
+    validations:
+      required: true
+  - type: textarea
+    id: demand
+    attributes:
+      label: What evidence shows repeated demand or a high error cost?
+      description: Describe recurring requests or incidents, or the concrete cost of a wrong answer. Say if it is only a hypothetical; defer is a valid outcome.
     validations:
       required: true
   - type: textarea
     id: gap
     attributes:
-      label: Which existing example comes closest?
-      description: Explain where it stops helping or why the topic is new.
+      label: Which existing skill or example comes closest?
+      description: Name it and explain where it stops helping or why the topic is new.
+    validations:
+      required: true
+  - type: textarea
+    id: counterexample
+    attributes:
+      label: What counterexample should the new guidance handle?
+      description: Give an invented input where the closest lesson gives a wrong or incomplete answer, or no current lesson applies.
     validations:
       required: true
   - type: textarea
     id: test
     attributes:
-      label: What could a reader check?
-      description: Suggest a changed input, expected result, experiment or primary source.
+      label: How could a reader verify the answer?
+      description: Suggest a runnable input, expected result, experiment, or versioned primary source and check.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusion
+    attributes:
+      label: When should the lesson stay inactive?
+      description: Give an adjacent request that belongs to another skill or needs no lesson.
+    validations:
+      required: true
