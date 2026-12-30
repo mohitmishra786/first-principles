@@ -5,6 +5,10 @@ on:
   pull_request:
 permissions:
   contents: read
+# A new push replaces a running pull request check. Every main commit finishes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -18,6 +22,54 @@ jobs:
         run: |
           python3 --version
           cc --version
+          rustc --version
+      - name: Refuse committed files that .gitignore excludes
+        run: |
+          files=$(git ls-files --cached --ignored --exclude-standard)
+          if [ -n "$files" ]; then
+            printf 'Private or generated files are tracked. Run git rm --cached on\n%s\n' "$files"
+            exit 1
+          fi
+      - name: Run the strict suite without a network
+        run: >-
+          sudo unshare --net --
+          setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups
+          env "PATH=$PATH" "HOME=$HOME"
+          python3 tools/check.py --all --strict
+
+  toolchains:
+    name: Toolchains (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: documented minimum
+            python: '3.11.0'
+            cc: gcc
+            rust: '1.58.0'
+          - name: current Python and Clang
+            python: '3.15.3'
+            cc: clang
+            rust: stable
+    env:
+      CC: ${{ matrix.cc }}
+      RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the minimum Rust toolchain
+        if: matrix.rust != 'stable'
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+      - name: Show selected tools
+        run: |
+          python3 --version
+          "$CC" --version
           rustc --version
       - run: python3 tools/check.py --all --strict
 
