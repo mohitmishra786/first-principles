@@ -94,3 +94,10 @@ disposable copies before and after the change.
 * The web link check covered 37 public URLs. 31 answered directly, four have moved and two Europe PMC pages returned 403.
 * Limits. The scheduled link run starts only after a merge to main. No pull request from a fork has been tested. The skills CLI resolves its three dependencies from npm version ranges, so its transitive packages are not pinned. Context size reporting was left as the manual procedure in COMPATIBILITY.md.
 * Next, review the four moved links and decide whether to require the check, toolchain and installation jobs on main.
+
+## Public repository
+
+* The owner made the repository public on 2026-12-31. Earlier entries that call it private describe their own dates. The current instructions, tool help and evidence pages no longer assume private access. There is still no versioned release.
+* Pull requests 1 to 4 were merged in order after their hosted checks passed. Main at a67a931 passed its checks, and skills 1.12.2 reproduced 13 separate and 26 bulk copies from the GitHub source.
+* Main now requires the strict suite, both toolchain jobs and the npm installation job on pull requests.
+* Next, decide whether to enable private vulnerability reporting, which [SECURITY.md](SECURITY.md) already refers to.

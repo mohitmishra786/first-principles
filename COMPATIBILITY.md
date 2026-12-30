@@ -9,8 +9,8 @@ the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/creating-s
 walked the three levels below skills/. No category contains a SKILL.md.
 
 We used Node 24 and skills 1.12.2. The CLI requires Node 22.20 or newer.
-Run from the matching checkout. The GitHub command uses the private remote
-and the machine's existing Git authentication. Do not add a token to a URL.
+Run from the matching checkout. The GitHub command reads the public
+repository and needs no account. Do not add a token to a URL.
 
 ```sh
 python3 tools/discovery.py --matrix
@@ -29,7 +29,7 @@ client discovery or answer generation.
 | --- | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | Project .agents/skills and explicit invocation | Individual and multiple, resources and examples checked | CLI 0.172.0-alpha.2 started. Authentication failed before inference. |
 | [Claude Code](https://code.claude.com/docs/en/skills) | Project .claude/skills | Multiple, dedicated .claude/skills copies | Client unavailable |
-| [OpenCode](https://opencode.ai/docs/skills/) | Project compatibility with .agents/skills | Multiple, shared .agents/skills copies | Client unavailable |
+| [OpenCode](https://opencode.ai/docs/skills/) | Project compatibility with .agents/skills | Multiple, shared .agents/skills copies | CLI 2.7.0 on macOS listed the skill after the README install. The first request after startup returned an empty list. No answer was generated. |
 | [Cursor](https://cursor.com/docs/context/skills) | Project .cursor/skills documented | CLI used shared .agents/skills | Client unavailable. Actual shared-path lookup unconfirmed. |
 | Other agents | Common schema only | Unverified | Unverified |
 

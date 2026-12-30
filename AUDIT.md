@@ -66,7 +66,7 @@ with the [test record](STATUS.md) before inferring runtime behavior.
 | Contributor | Can I add a case without depending on an earlier question or shipping the answer? | Keep stable case IDs, enforce prompt uniqueness and check candidate contents. Human review is still needed for meaning and contextual independence. |
 | Maintainer | Can I tell a broken compiler example from a registry outage? Does the default install follow the maintained branch? | Separate offline and npm jobs, point instructions to main and verify authenticated copies independently. Hosted toolchain versions may change. |
 
-All 36 distinct external documentation and source URLs outside the private
+All 36 distinct external documentation and source URLs outside this
 repository returned HTTP 200 during the link check. Availability can change.
 A reachable URL alone does not establish the proposition cited. In particular,
 the Amdahl citation establishes the publication identity. The speedup check

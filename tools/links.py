@@ -28,7 +28,7 @@ def collect(root):
         links += re.findall(r"^ {0,3}\[[^]]+\]:[ \t]*(https?://\S+)", text, re.M)
         for link in links:
             url = link.partition("#")[0]
-            # This repository is private. The offline suite resolves its file links.
+            # The offline suite already resolves links to this repository.
             if url != REPO and not url.startswith((REPO + "/", REPO + ".git")):
                 found.setdefault(url, set()).add(page.relative_to(root).as_posix())
     return found
