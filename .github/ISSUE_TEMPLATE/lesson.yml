@@ -1,0 +1,25 @@
+name: Suggest a lesson or improvement
+description: Describe a decision the current lessons leave unresolved.
+body:
+  - type: markdown
+    attributes:
+      value: Use invented examples. Keep private material and evaluation answers out of issues.
+  - type: textarea
+    id: decision
+    attributes:
+      label: What are you trying to decide?
+      description: Give a concrete question and the consequence of a wrong answer.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Which existing example comes closest?
+      description: Explain where it stops helping or why the topic is new.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: What could a reader check?
+      description: Suggest a changed input, expected result, experiment or primary source.

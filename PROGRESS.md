@@ -51,3 +51,4 @@ for all 13 skills. Keep the local reserve private until the protocol works.
 ## Publication preparation
 
 * Adopted a single MIT license for original code and documentation with the owner's approval. The repository stays private. Next, verify the reader and contributor paths and prepare the community files.
+* Added learning paths, reporting templates, community documents and an unreleased changelog. Verified the README's OpenCode copy command in an empty project and ran both Python demonstrations. The next independent work is the private publication audit and local model evaluation. Neither is a release approval.

@@ -1,0 +1,27 @@
+name: Report an error
+description: Show a claim, example or installation step that fails.
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns follow [SECURITY.md](https://github.com/mohitmishra786/first-principles/blob/main/SECURITY.md). Remove credentials, private code and personal data."
+  - type: input
+    id: location
+    attributes:
+      label: Which file, skill or command is affected?
+      description: Include the revision if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can someone reproduce this?
+      description: Give the smallest example with invented data. Include relevant versions.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What did you expect and what happened?
+      description: Explain the consequence. Include an observation or source if available.
+    validations:
+      required: true
