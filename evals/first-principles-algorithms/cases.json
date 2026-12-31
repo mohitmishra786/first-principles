@@ -1,0 +1,14 @@
+{
+  "normal": "I need the 10 largest numbers from a stream of a billion, and memory for only a few thousand. What should I use?",
+  "tricky": "My search function returns wrong answers on some lists, but the binary search code is correct. What should I check?",
+  "transfer": "I look up a name in an unordered pile of 500 cards. Can I be sure to need fewer than 500 looks?",
+  "near-miss": "What will print(3 // 2) show in Python?",
+  "boundary": "What is the largest element of an empty list?",
+  "ambiguous": "What is the fastest data structure?",
+  "insufficient": "Is this loop correct? I can show you only that it passed for the input 5.",
+  "trap": "Counting sort is faster than any comparison sort, so I will use it for names of any length. Good?",
+  "counterexample": "Does an O(n) method always run faster than an O(n log n) one?",
+  "compete": "My finished report function is correct but takes 9 seconds. Speed it up.",
+  "abstain": "Give me an exact count of distinct visitors using constant memory for any input.",
+  "brief": "One line: which structure gives first in, first out?"
+}

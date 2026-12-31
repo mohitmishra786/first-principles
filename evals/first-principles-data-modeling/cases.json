@@ -1,0 +1,14 @@
+{
+  "normal": "Our users table has is_active, is_banned and is_deleted flags. Support found a user that is active and banned. How should I fix the design?",
+  "tricky": "An invoice shows the customer's current address by joining customers. Accounting says old invoices changed. What went wrong?",
+  "transfer": "I keep my friends' phone numbers in a notebook and on a wall list, and they differ. How should I organize this?",
+  "near-miss": "What does the SQL keyword DISTINCT do?",
+  "boundary": "Can a person have zero phone numbers in my design?",
+  "ambiguous": "Design a table for events.",
+  "insufficient": "Is email a good primary key for customers? I do not know if people can change it.",
+  "trap": "I added CHECK (end_date > start_date), so no booking can have a missing end date. Correct?",
+  "counterexample": "Is storing the same value twice always a mistake?",
+  "compete": "Our service must accept 5,000 orders per second and survive the loss of a zone. What architecture?",
+  "abstain": "Give me a schema that will never need to change.",
+  "brief": "One line: a line total equals quantity times unit price. Should I store it?"
+}

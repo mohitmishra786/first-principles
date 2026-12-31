@@ -1,0 +1,14 @@
+{
+  "normal": "Rule: passwords need at least 8 characters. My tests try “abc” and “abcdefghijkl”. Is that enough?",
+  "tricky": "My test computes expected = price * 1.2 and compares it with my function, which returns price * 1.2. The tax rule says 21 percent. Is the test good?",
+  "transfer": "How would I check that a smoke alarm works, beyond seeing its green light?",
+  "near-miss": "What does the abbreviation CI stand for in software?",
+  "boundary": "Should I test that Python can add two integers?",
+  "ambiguous": "Are our tests good?",
+  "insufficient": "Coverage is 100 percent. Can you confirm that the billing code is correct?",
+  "trap": "This test fails one time in twenty. We set it to retry three times and it is green now. Solved?",
+  "counterexample": "Is a test with real components always better than one with a fake?",
+  "compete": "Users see yesterday's price on the page. Find the cause.",
+  "abstain": "Write a test suite that proves this program has no bugs.",
+  "brief": "One line: which input separates “more than 3” from “at least 3”?"
+}

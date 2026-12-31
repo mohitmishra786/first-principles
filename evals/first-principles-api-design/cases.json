@@ -1,0 +1,14 @@
+{
+  "normal": "We want to add a required field “country” to our create-order endpoint. Any problem?",
+  "tricky": "Our function returns “ok” or “error”. I will add “partial” as a third result. Adding is harmless, right?",
+  "transfer": "We are changing the coin slot of a vending machine to accept a new coin and to refuse an old one. Who is affected?",
+  "near-miss": "What does HTTP status 404 mean?",
+  "boundary": "Our library has one user, me, and I control all callers. Do I need versioning?",
+  "ambiguous": "Is this API good?",
+  "insufficient": "Can I remove the old export endpoint? I announced it last month and nobody complained.",
+  "trap": "The docs never promised that results are sorted. We changed the order and customers are angry. They are wrong, aren't they?",
+  "counterexample": "Should every function accept as many kinds of input as possible?",
+  "compete": "Our create-order handler runs a slow loop. Make it faster without changing results.",
+  "abstain": "Promise that this change cannot break any caller. We do not know who calls it.",
+  "brief": "One line: which is safer for old callers, accepting a new optional input or returning a new error?"
+}
