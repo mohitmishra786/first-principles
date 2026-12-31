@@ -310,6 +310,18 @@ class Rejections(unittest.TestCase):
             path.write_text(json.dumps(dict(original, skills=bad)))
             with self.assertRaisesRegex(ValueError, "every skill"):
                 check.plugin(self.root)
+        unversioned = {k: v for k, v in original.items() if k != "version"}
+        for bad in (dict(original, version="0.9.0"), unversioned):
+            path.write_text(json.dumps(bad))
+            with self.assertRaisesRegex(ValueError, "does not match the latest"):
+                check.plugin(self.root)
+        path.write_text(json.dumps(original))
+        log = self.root / "CHANGELOG.md"
+        text = log.read_text()
+        log.write_text(text.replace("## Unreleased\n", "## Unreleased\n\n## 9.0.0, 2027-01-01\n", 1))
+        with self.assertRaisesRegex(ValueError, "9.0.0, 2027"):
+            check.plugin(self.root)
+        log.write_text(text)
         path.write_text(json.dumps(dict(original, name="other")))
         with self.assertRaisesRegex(ValueError, "marketplace"):
             check.plugin(self.root)

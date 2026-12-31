@@ -2,7 +2,7 @@
 
 The first four waves and the Wave 5 quality work covered 13 skills. Wave 6 added
 18 more and a plugin package. The [catalog](README.md) links all 31 skills and examples. The [checklist](PROGRESS.md) records the
-incremental runs. The repository is public and has no versioned release. The project uses the MIT license.
+incremental runs. The first release is 1.0.0. The project uses the MIT license.
 
 ## Package and behavior checks
 
@@ -125,6 +125,14 @@ activation, and so were algorithms, data modeling, documenting, memory and
 systems programming.
 These runs are not human-scored pairs, so they are kept apart from the counts
 below. The answers are not published here.
+
+**Does it work in another agent?** We installed all 31 skills from GitHub into
+empty projects and asked OpenCode 2.7.0 with deepseek-v4.1-flash-free six public
+prompts, each once with the skill named and once without. It opened the named
+skill six times out of six. Without a name it opened the fitting skill for three
+of the six. In the C task it also compiled and ran the bundled example. We read the six
+named answers and found no material error. They were not scored or compared with answers
+that had no skill installed.
 
 ### Earlier attempts
 
