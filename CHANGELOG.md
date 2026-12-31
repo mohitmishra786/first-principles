@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.1.0 (2027-01-01)
+
+* Added one closing rule to all 31 skills. The agent replies with what was asked, keeps a doubt that could change the decision, and leaves out the steps, side notes and unchecked claims. In a blind test this made answers shorter and more useful than version 1.0.0 did.
+* Documented an optional line for `CLAUDE.md` or `AGENTS.md` that makes agents look for a fitting skill.
+* Recorded a [second grading by another model](STATUS.md#second-grading-by-another-model). It found that version 1.0.0 did not help a small model, and that one of our earlier criteria was wrong.
+* The checker requires the closing rule in every skill.
+
 ## 1.0.0 (2026-12-31)
 
 The first release, with 31 skills. Skill names, install paths and evaluation

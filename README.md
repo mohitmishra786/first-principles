@@ -223,9 +223,10 @@ versions to confirm that the checks notice. These are tests of the material.
 They do not show that an agent gives better answers.
 
 We also ran small trials in real agent sessions, graded blind by a different
-company's model. With version 1.0.0, answers from Claude Sonnet were somewhat more
-useful with a skill than without. Answers from the smaller Claude Haiku were not,
-and they were often too long. Agents rarely open a skill unless you name it or add
+company's model. On harder problems, Claude Sonnet gave somewhat more useful
+answers with a skill than without. On short questions there was no clear gain. The
+smaller Claude Haiku did not benefit, and version 1.0.0 made its answers too long,
+which version 1.1.0 largely repairs. Agents rarely open a skill unless you name it or add
 the line above. The [verification record](STATUS.md) has every result, including
 the ones that went against us. The [manual comparison guide](evals/README.md)
 explains how to run your own.

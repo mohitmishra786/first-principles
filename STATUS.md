@@ -2,13 +2,13 @@
 
 The first four waves and the Wave 5 quality work covered 13 skills. Wave 6 added
 18 more and a plugin package. The [catalog](README.md) links all 31 skills and examples. The [checklist](PROGRESS.md) records the
-incremental runs. The first release is 1.0.0. The project uses the MIT license.
+incremental runs. The current release is 1.1.0. The project uses the MIT license.
 
 ## Package and behavior checks
 
 `python3 tools/check.py --all --strict` passed 98 top-level checks locally.
 These comprise an inventory, a prompt catalog, a workflow policy, a plugin manifest,
-three checks per skill and one regression suite. The nested suite has 54 test methods. It prepares both modes of all 372 public
+three checks per skill and one regression suite. The nested suite has 55 test methods. It prepares both modes of all 372 public
 prompts in temporary directories, compares the candidate contents and checks
 the scoring workflow using synthetic records. It also tests broken examples,
 invalid packages and deliberately altered behavior. These are software tests.
@@ -160,10 +160,35 @@ chose the same best answer seven times.
 * On Haiku the skill did not help. Most objections concerned additions that nobody asked for, such as side notes and extra conditions.
 * Astra found serious errors in answers that had met every criterion in the first grading. One of our analyzing criteria accepted the claim that moving requests between channels lowers the average of all requests, which is false. Trust this grading over the first one.
 
+### One closing rule, tested on all 31 skills
+
+Because the objections were mostly about additions, we wrote one closing rule and
+added it to every skill. We tested it on the public transfer prompt of each skill, once on Haiku
+and once on Sonnet, with the same grader and brief. The mark was fixed first. Against
+1.0.0 the rule had to give at least equal usefulness, fewer answers judged too
+long and no more answers with a serious error.
+
+| 62 sets | Condition | Usefulness of 5 | Answers with a serious error | Too long | Median words |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Haiku, 31 | No skill | 3.94 | 6 | 10 | 256 |
+| | 1.0.0 | 3.39 | 9 | 26 | 373 |
+| | With the rule | 3.90 | 5 | 16 | 292 |
+| Sonnet, 31 | No skill | 4.52 | 1 | 3 | 177 |
+| | 1.0.0 | 4.55 | 2 | 12 | 305 |
+| | With the rule | 4.71 | 1 | 0 | 199 |
+
+* The rule met the mark. Across both models it gained 0.34 points over 1.0.0 (95% interval 0.15 to 0.53).
+* Version 1.0.0 scored below no skill on Haiku by 0.55 points (0.16 to 0.94). With the rule the difference is 0.03 and could be chance.
+* With the rule the skills scored 0.08 points above no skill across both models. The interval runs from −0.13 to 0.31, so this test shows no general gain over a plain question.
+* These prompts are short, and Sonnet already answers most of them well. The 32 sets above are harder and showed a gain on Sonnet. We have not repeated those with the rule.
+
+The grader's usage limit stopped this run after 25 sets. The other 37 were graded
+after it reset, with the same instructions and order.
+
 ### Why agents skip a fitting skill
 
 We ran more Claude Code sessions in which no prompt named a skill. The normal
-prompts had been used before. The transfer prompts had not.
+prompts had been used in the first trial. The transfer prompts had not been used in these trials.
 
 | Setup | Prompts | Intended skill | Any skill |
 | --- | --- | ---: | ---: |

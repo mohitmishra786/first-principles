@@ -66,44 +66,44 @@ measurements, not billed tokens or measurements of a client's prompt.
 
 | Skill suffix | Description | SKILL.md | Decision guide | Examples | Base SKILL.md |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| code-reading | 24 | 269 | 344 | 507 | 235 |
-| codebase-understanding | 31 | 315 | 552 | 682 | 276 |
-| building | 22 | 316 | 429 | 936 | 277 |
-| system-design | 23 | 307 | 438 | 582 | 268 |
-| debugging | 28 | 304 | 436 | 629 | 269 |
-| optimization | 26 | 296 | 485 | 719 | 259 |
-| reading-c | 24 | 367 | 690 | 826 | 330 |
-| reading-rust | 23 | 368 | 695 | 570 | 308 |
-| code-review | 31 | 319 | 422 | 461 | 281 |
-| technical-research | 26 | 363 | 470 | 895 | 308 |
-| learning | 25 | 282 | 381 | 504 | 244 |
-| thinking | 24 | 278 | 446 | 493 | 243 |
-| research | 28 | 293 | 388 | 642 | 244 |
-| presenting | 47 | 353 | 451 | 984 | |
-| talking | 48 | 347 | 476 | 1050 | |
-| documenting | 49 | 367 | 518 | 805 | |
-| writing | 52 | 345 | 431 | 889 | |
-| algorithms | 50 | 321 | 565 | 799 | |
-| api-design | 44 | 349 | 507 | 958 | |
-| data-modeling | 50 | 353 | 510 | 937 | |
-| security | 55 | 360 | 547 | 1006 | |
-| testing | 49 | 365 | 482 | 1051 | |
-| deciding | 51 | 333 | 468 | 822 | |
-| planning | 44 | 330 | 467 | 902 | |
-| first-principles | 50 | 324 | 587 | 833 | |
-| analyzing | 49 | 341 | 415 | 1007 | |
-| distributed-systems | 50 | 389 | 679 | 1089 | |
-| durability | 48 | 350 | 565 | 1380 | |
-| concurrency | 54 | 362 | 524 | 1103 | |
-| memory | 53 | 362 | 548 | 1107 | |
-| systems-programming | 49 | 357 | 543 | 982 | |
-| Total | 1227 | 10385 | 15459 | 26150 | |
+| code-reading | 24 | 307 | 344 | 507 | 235 |
+| codebase-understanding | 31 | 353 | 552 | 682 | 276 |
+| building | 22 | 354 | 429 | 936 | 277 |
+| system-design | 23 | 345 | 438 | 582 | 268 |
+| debugging | 28 | 342 | 436 | 629 | 269 |
+| optimization | 26 | 334 | 485 | 719 | 259 |
+| reading-c | 24 | 405 | 690 | 826 | 330 |
+| reading-rust | 23 | 406 | 695 | 570 | 308 |
+| code-review | 31 | 357 | 422 | 461 | 281 |
+| technical-research | 26 | 401 | 470 | 895 | 308 |
+| learning | 25 | 320 | 381 | 504 | 244 |
+| thinking | 24 | 316 | 446 | 493 | 243 |
+| research | 28 | 331 | 388 | 642 | 244 |
+| presenting | 47 | 391 | 451 | 984 | |
+| talking | 48 | 385 | 476 | 1050 | |
+| documenting | 49 | 405 | 518 | 805 | |
+| writing | 52 | 383 | 431 | 889 | |
+| algorithms | 50 | 359 | 565 | 799 | |
+| api-design | 44 | 387 | 507 | 958 | |
+| data-modeling | 50 | 391 | 510 | 937 | |
+| security | 55 | 398 | 547 | 1006 | |
+| testing | 49 | 403 | 482 | 1051 | |
+| deciding | 51 | 371 | 468 | 822 | |
+| planning | 44 | 368 | 467 | 902 | |
+| first-principles | 50 | 362 | 587 | 833 | |
+| analyzing | 49 | 379 | 415 | 1007 | |
+| distributed-systems | 50 | 427 | 679 | 1089 | |
+| durability | 48 | 388 | 565 | 1380 | |
+| concurrency | 54 | 400 | 524 | 1103 | |
+| memory | 53 | 400 | 548 | 1107 | |
+| systems-programming | 49 | 395 | 543 | 982 | |
+| Total | 1227 | 11563 | 15459 | 26150 | |
 
 The base column covers the 13 skills that existed then. Their total was 3,542.
 
 The descriptions together cost 1,227 tokens before client formatting. A client
 that lists every installed skill pays that in each session, so install only
-the ones you want if context is tight. An activated leaf adds 269 to 389 tokens
+the ones you want if context is tight. An activated leaf adds 307 to 427 tokens
 if the client reads the entire instruction file. For simple requests use only
 the relevant rule. Read the decision guide for a boundary or an uncertain
 premise, and open code only for a concrete trace or verification. No skill
