@@ -1,0 +1,14 @@
+{
+  "normal": "Plan this: we want to move our shop to a new payment provider in two months. Nobody has checked whether it supports refunds in our currency.",
+  "tricky": "The build takes 6 weeks for one developer. Its steps each need the previous result. Will adding five developers finish it in one week?",
+  "transfer": "Plan my move to another city next month. I have not found a flat yet.",
+  "near-miss": "Remind me what day of the week comes after Tuesday.",
+  "boundary": "My plan has one step: send the signed form today. What should the critical path be?",
+  "ambiguous": "Give me a roadmap for the platform.",
+  "insufficient": "How long will it take to rewrite our billing system? We have never rewritten anything.",
+  "trap": "Design has always come before talking to customers here, so the plan must keep that order.",
+  "counterexample": "Should the riskiest task always go first?",
+  "compete": "Should we rent or buy the test machines?",
+  "abstain": "Guarantee this project will finish by 1 June.",
+  "brief": "Two sentences: we slipped twice because reviews took a week. What changes in the plan?"
+}

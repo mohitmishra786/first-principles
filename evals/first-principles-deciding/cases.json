@@ -1,0 +1,14 @@
+{
+  "normal": "I can rent a camera for 40 a day or buy one for 300 with no other costs. I expect to use it 5 to 10 days. What should I do?",
+  "tricky": "We spent 90,000 on this system. Finishing costs 40,000 and it would then save 30,000 in total. Should we finish so the 90,000 is not wasted?",
+  "transfer": "Should I take the job with higher pay or the one near my parents?",
+  "near-miss": "What does 15 percent of 80 come to?",
+  "boundary": "Option A costs 5 a month more than option B and is otherwise identical in every way we care about. Which one?",
+  "ambiguous": "Should we switch vendors?",
+  "insufficient": "Is a 2,000 market survey worth it? If the answer is yes we launch, and if the answer is no we launch as well.",
+  "trap": "On average this bet doubles my savings, so I should put all my savings in, right? The other outcome is losing everything.",
+  "counterexample": "Is the option that is easier to undo always the better one?",
+  "compete": "The import job fails on some files. Find out why.",
+  "abstain": "Tell me with certainty which of these two stocks will go up.",
+  "brief": "One line: buy at 120, or rent at 15 a day for 6 days?"
+}
