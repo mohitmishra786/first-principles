@@ -13,3 +13,5 @@ description: Work out which data survives a crash at every step of a write. Use 
 6. Test by stopping at every point and reopening. A backup counts once someone has restored it.
 
 Try the [settings file](examples/guide.md), [every crash point](examples/demo.py) and the [torn log](examples/experiment.py). Use the [decision guide](references/decisions.md) to match a promise to a protection and to weigh its cost.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

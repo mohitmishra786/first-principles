@@ -15,3 +15,5 @@ Write the claim as “every feasible choice must have X.” Identify the desired
 Try the [room schedule](examples/guide.md) and [small enumerator](examples/demo.py).
 
 When an analogy or a correlation is doing the work, test the implication first. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

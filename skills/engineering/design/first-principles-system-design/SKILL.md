@@ -15,3 +15,5 @@ Start with the externally visible contract. Define the unit of work, arrival pat
 See the [recovery design](examples/guide.md) and [capacity model](examples/demo.py).
 
 For skewed load or failure-domain requirements, check per-partition budgets and what each acknowledgement survives. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

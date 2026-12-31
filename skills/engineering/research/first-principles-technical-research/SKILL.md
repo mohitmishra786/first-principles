@@ -30,3 +30,5 @@ decision](examples/decision.md), [synthetic inputs](examples/reads.csv) and
 [offline calculation](examples/cache_model.py).
 
 When evaluating a spec, paper or implementation claim, first verify that both alternatives deliver equivalent semantics. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

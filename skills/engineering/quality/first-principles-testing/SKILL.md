@@ -15,3 +15,5 @@ description: Decide whether a test would fail if the behavior broke, and design 
 Coverage shows which lines ran. It cannot show that anyone checked the result.
 
 Try the [free delivery limit](examples/guide.md), the [surviving mistakes](examples/demo.py) and the [independent answer](examples/experiment.py). Use the [decision guide](references/decisions.md) for fakes, flaky tests and how much to test.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

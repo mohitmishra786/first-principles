@@ -13,3 +13,5 @@ description: Design records, tables, types or schemas so each fact has one home 
 6. To change stored data in use, add the new form, write both, fill in the old rows, compare, move the readers, then remove the old form. Each step must work with the program version before it and after it.
 
 Try the [order flags](examples/guide.md), the [stored rule](examples/demo.py) and the [price that changed the past](examples/experiment.py). Use the [decision guide](references/decisions.md) for copies made on purpose, identity and deletion.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

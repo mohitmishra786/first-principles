@@ -14,3 +14,5 @@ If the task is routine, cheap and easy to undo, use the standard answer, say so 
 5. Lead with the answer. Name the belief most likely to reverse it and the cheapest observation that would test it.
 
 Try the [slow deploy](examples/guide.md), its [model](examples/demo.py) and the [indivisible step](examples/experiment.py). The [decision guide](references/decisions.md) sorts beliefs and lists narrower lessons to continue with.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

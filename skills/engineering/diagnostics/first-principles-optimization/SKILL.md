@@ -15,3 +15,5 @@ Define a user-visible metric and acceptance threshold, representative workload a
 Try the [lookup experiment](examples/guide.md) and [benchmark](examples/demo.py).
 
 For a proposed speedup, check its break-even workload, critical path and resource cost. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

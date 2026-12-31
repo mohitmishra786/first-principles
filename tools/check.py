@@ -15,6 +15,8 @@ RUST = "first-principles-reading-rust"
 RESEARCH = "first-principles-technical-research"
 BUILD = "first-principles-building"
 MEMORY = "first-principles-memory"
+CLOSING = ("Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's "
+           "decision. Leave out these steps, side notes and any claim you have not checked.")
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 REPO = "https://github.com/mohitmishra786/first-principles"
 CORE = {"normal", "tricky", "transfer", "near-miss"}
@@ -205,6 +207,7 @@ def package(leaf):
     figure = re.search(r"\d[\d.,]* ?(?:%|(?:[mnµu]s|[KMGT]i?B|percent|seconds?|minutes?|bytes)\b)|[$€£]\d",
                        header[3])
     require(not figure, f"measured figure in the instructions: {figure and figure[0]}")
+    require(CLOSING in body, "SKILL.md must contain the closing rule")
     require(len(desc) <= 1024 and re.fullmatch(r"[A-Z][A-Za-z0-9 .,()/'-]*\.", desc)
             and desc.strip() == desc, "invalid description")
     examples, resources = set(), set()

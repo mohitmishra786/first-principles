@@ -13,3 +13,5 @@ description: Choose or check an algorithm and data structure from the operations
 6. Stop at the simplest method that fits the limits. Growth rates ignore constants, so for small inputs measure before adding complexity.
 
 Try the [sliding maximum](examples/guide.md), its [window](examples/demo.py) and the [vote that needs a second pass](examples/experiment.py). Use the [decision guide](references/decisions.md) to match operations to structures and to check a proof.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

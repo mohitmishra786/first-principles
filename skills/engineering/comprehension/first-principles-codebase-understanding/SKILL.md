@@ -15,3 +15,5 @@ Anchor the question in a revision, deployment mode, concrete input and observabl
 Read the [walkthrough](examples/guide.md), [wiring](examples/demo.py), [publisher](examples/api.py) and [consumer](examples/worker.py).
 
 For async work, verify the point of durable effect and look for implicit coupling through keys or schemas. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

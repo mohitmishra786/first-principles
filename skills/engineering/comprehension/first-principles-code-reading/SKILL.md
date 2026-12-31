@@ -15,3 +15,5 @@ Start with the input, language semantics and the observable the reader cares abo
 See [short-circuit tracing](examples/guide.md) and [source](examples/demo.py).
 
 For suspended work or nested calls, record the next continuation and cleanup owner. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

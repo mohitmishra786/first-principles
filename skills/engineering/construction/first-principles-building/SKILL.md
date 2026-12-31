@@ -26,3 +26,5 @@ See the [queue contract](examples/contract.md), [implementation](examples/jobs.p
 and [boundary tests](examples/test_jobs.py).
 
 If a limit includes active work or concurrent producers, decide when capacity is released before choosing the container. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

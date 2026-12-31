@@ -13,3 +13,5 @@ description: Choose between options by finding what would reverse the choice. Us
 6. Recommend one option. Give the flip point, the main doubt and the event that should reopen the decision. Where people weigh values differently, show the trade and leave it to the owner.
 
 Try [rent or buy](examples/guide.md), the [flip point](examples/demo.py) and [when a test is worth paying for](examples/experiment.py). Use the [decision guide](references/decisions.md) for one-way choices and values that resist a price.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

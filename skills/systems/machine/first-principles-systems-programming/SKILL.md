@@ -13,3 +13,5 @@ description: Reason about the boundary between a program and the operating syste
 6. Trace the calls, compare them with your prediction, and test an interruption, a closed peer and a full buffer. Read limits from the system and never assume their size.
 
 Try the [short read](examples/guide.md), a [complete read](examples/demo.py) and the [end that never comes](examples/experiment.py). Use the [decision guide](references/decisions.md) for signals, buffering, child processes and limits.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

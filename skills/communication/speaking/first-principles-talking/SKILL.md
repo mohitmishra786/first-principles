@@ -17,3 +17,5 @@ If anyone may be unsafe, or the matter is legal or medical, deal with safety and
 Give words the person could actually say, in their voice, and keep them short. Label what the other person might think as a guess.
 
 Try the [flatmates](examples/guide.md), the [trade](examples/demo.py) and the [question worth asking](examples/experiment.py). Use the [decision guide](references/decisions.md) for feedback, refusal, power differences and anger.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

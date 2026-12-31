@@ -13,3 +13,5 @@ description: Explain how data layout, alignment, locality and lifetime decide wh
 6. Predict a size, a miss count or an object count before changing code. Then measure it on the target. Keep the rule, and treat the number as belonging to that machine.
 
 Try the [two traversals](examples/guide.md), the [block counter](examples/demo.py), the [layout reversal](examples/experiment.py) and the [C struct](examples/layout.c). Use the [decision guide](references/decisions.md) for growth, lifetimes and measuring.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

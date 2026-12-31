@@ -13,3 +13,5 @@ description: Reason about threads, async tasks or transactions that share state 
 6. Test by forcing the bad order with a barrier or a controlled schedule. Many clean runs do not show that the order is impossible.
 
 Try the [two withdrawals](examples/guide.md), [every order](examples/demo.py) and [two rules that fail differently](examples/experiment.py). Use the [decision guide](references/decisions.md) for transactions, atomics and async code.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

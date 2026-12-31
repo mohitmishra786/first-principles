@@ -15,3 +15,5 @@ A reader can reread but cannot ask. The page has to answer for you.
 6. Return the text first. Note separately anything you dropped, assumed or could not confirm.
 
 Try the [shortened handoff](examples/guide.md), the [fact check](examples/demo.py) and the [order of ideas](examples/experiment.py). Use the [decision guide](references/decisions.md) for bad news, several readers or a disputed cut.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

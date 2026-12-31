@@ -15,3 +15,5 @@ The reader arrives later, on another machine, after something has changed.
 6. Name the change that would make this page wrong. Put a check where that change happens. Without one, assign an owner and a review event. Delete pages that nobody can keep true.
 
 Try the [default that moved](examples/guide.md), the [checked page](examples/demo.py) and the [clean start](examples/experiment.py). The [decision guide](references/decisions.md) covers what to leave out and which kind of page to write.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.
