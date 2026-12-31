@@ -16,3 +16,5 @@ The audience cannot go back a page, and you control the pace.
 7. Prepare the three hardest questions, including one you must answer with “we don't know yet”.
 
 Try the [release request](examples/guide.md), the [cut to time](examples/demo.py) and the [order of claims](examples/experiment.py). Use the [decision guide](references/decisions.md) for demos, data slides and hostile rooms.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

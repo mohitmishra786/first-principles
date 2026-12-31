@@ -217,6 +217,7 @@ Each row was tested by adding one fault to a disposable copy.
 | --- | --- | --- |
 | Deleted example or broken relative link, including `.github` templates | `check`, layout + catalog | broken documentation link |
 | Link to a missing file or heading on this repository's main branch | `check`, layout + catalog | broken documentation link, missing heading |
+| Closing rule missing from a skill | `check`, package | must contain the closing rule |
 | Skill missing from the plugin manifest | `check`, plugin manifest | does not list every skill |
 | Time, size, percentage or price in `SKILL.md` | `check`, package | measured figure in the instructions |
 | Prompt repeated in another skill | `check`, independent case catalog | duplicate prompt |
@@ -265,6 +266,17 @@ internal hyphens allowed. Match the directory. For descriptions use a single
 sentence or short sentences up to 1,024 characters. Start with an uppercase
 ASCII letter, end with a period and use letters, digits, spaces, commas,
 periods, parentheses, apostrophes, slashes or hyphens. No extra fields.
+
+## Closing rule
+
+Every `SKILL.md` ends with the same three sentences.
+
+```text
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.
+```
+
+Without them, agents tended to add material nobody asked for, and many of the
+errors were in those additions. See the [test](STATUS.md#one-closing-rule-tested-on-all-31-skills).
 
 ## Beyond engineering
 

@@ -68,6 +68,18 @@ name the skill you want, because agents often answer without opening one.
 Use the first-principles skill. Our deploys are slow. Do we need microservices?
 ```
 
+If you would rather not name one each time, add this line to the `CLAUDE.md` or
+`AGENTS.md` file in your project. It is optional, because it changes how the
+agent treats every request there.
+
+```text
+Before answering, check whether an installed first-principles skill fits the request. If one fits, open it first, even when the question looks short.
+```
+
+In our tests this took Claude Sonnet from opening the intended skill for 4 of 62
+requests to 25 of 31. It opened nothing for 20 everyday requests such as a
+translation or a unit conversion.
+
 ## Install one skill in a project
 
 From the project where you want to use the skill, run the following
@@ -210,11 +222,16 @@ lesson does not show and replaces parts of the examples with plausible wrong
 versions to confirm that the checks notice. These are tests of the material.
 They do not show that an agent gives better answers.
 
-We also ran a small trial in real agent sessions. Using a skill by name covered
-slightly more of what a good answer needed than a plain question did, and serious
-errors were about as common. The agent opened the fitting skill by itself for
-only 10 of 31 prompts, so name the skill when you want it. The [verification record](STATUS.md)
-has every result, including the failed rerun. The [manual comparison guide](evals/README.md) explains how to run your own.
+We also ran small trials in real agent sessions, graded blind by a different
+company's model. On harder problems, tested only with
+version 1.0.0, Claude Sonnet gave somewhat more useful answers with a skill than
+without. On short questions there was no clear gain, even with version 1.1.0. The
+smaller Claude Haiku did not benefit. Version 1.0.0 made most of its answers too
+long. Version 1.1.0 reduced that from 26 of 31 to 16, against 10 without a skill.
+Agents rarely open a skill unless you name it or add
+the line above. The [verification record](STATUS.md) has every result, including
+the ones that went against us. The [manual comparison guide](evals/README.md)
+explains how to run your own.
 
 The [compatibility and context report](COMPATIBILITY.md) distinguishes tested
 installation paths from runtime support. The [audit](AUDIT.md) explains

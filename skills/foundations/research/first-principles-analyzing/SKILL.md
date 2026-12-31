@@ -13,3 +13,5 @@ description: Check what a number, metric, chart or dataset can support before ex
 6. Say what the data supports, the strongest reason to doubt it and the next observation. “Cannot tell from this” is a complete answer when true.
 
 Try the [two support teams](examples/guide.md), the [split rates](examples/demo.py) and [every group improves while the total falls](examples/experiment.py). Use the [decision guide](references/decisions.md) before adjusting for a trait or claiming a cause.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

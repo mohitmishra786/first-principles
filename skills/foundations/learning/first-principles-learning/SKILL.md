@@ -15,3 +15,5 @@ Find the decision the learner wants to make. Use their attempt to identify a pla
 Try the [rates lesson](examples/guide.md) and [exact calculation](examples/demo.py).
 
 When a learner gets the right number for the wrong reason, vary the representation before adding detail. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

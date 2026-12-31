@@ -15,3 +15,5 @@ Establish expected behavior from the contract, then record actual behavior, revi
 Try the [leak investigation](examples/guide.md) and [before and after](examples/demo.py).
 
 For intermittent failures, force a competing schedule and check whether instrumentation perturbs it. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

@@ -28,3 +28,5 @@ See the [trace](examples/trace.md), [accepted program](examples/before.rs)
 and [intentional conflict](examples/after.rs).
 
 When a borrow ends later than expected, look for guards, captures, generic bounds and suspension points. [Decision guide](references/decisions.md) · [Experiment](examples/ledger.rs) · [Borrow holder](examples/holder.rs).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

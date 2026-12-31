@@ -15,3 +15,5 @@ Identify base and proposed revisions, affected callers, invariants and intention
 Read the [review](examples/guide.md), [base](examples/base.py), [patch result](examples/proposed.py) and [comparison](examples/demo.py).
 
 When a patch looks equivalent on successful input, check exceptional exits, old callers and concurrent use. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

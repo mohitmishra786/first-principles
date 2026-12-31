@@ -14,3 +14,5 @@ description: Reason about machines that talk over a network where messages and m
 7. If one machine and a good backup meet the need, use that. Otherwise, inject these failures in a test before relying on the design.
 
 Try the [payment with no answer](examples/guide.md), the [lost messages](examples/demo.py) and [votes, old leaders and retries](examples/experiment.py). Use the [decision guide](references/decisions.md) to choose a guarantee and to handle a partition.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

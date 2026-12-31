@@ -301,6 +301,12 @@ class Rejections(unittest.TestCase):
         page.write_text(original + "Try 3 inputs, then 10 more.\n")
         check.package(self.c)
 
+    def test_closing_rule_is_required(self):
+        page = self.c / "SKILL.md"
+        page.write_text(page.read_text().replace("Reply with what was asked", "Explain every step"))
+        with self.assertRaisesRegex(ValueError, "closing rule"):
+            check.package(self.c)
+
     def test_plugin_manifest(self):
         import json
         path = self.root / ".claude-plugin/plugin.json"

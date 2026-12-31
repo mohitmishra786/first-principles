@@ -29,3 +29,5 @@ and, if useful, vary one target. Stop once the requested outcome and its
 limits are clear.
 
 For arrays, structs, allocation or build failures, separate portable rules from target-specific evidence. [Decision guide](references/decisions.md) · [Experiment](examples/buffer.c).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

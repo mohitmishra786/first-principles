@@ -13,3 +13,5 @@ description: Order a project so the belief most likely to sink it is tested befo
 6. End with the next action, its owner, what will exist afterwards and the signal that means replan.
 
 Try the [data move](examples/guide.md), the [longest chain](examples/demo.py) and the [order of tests](examples/experiment.py). Use the [decision guide](references/decisions.md) when an estimate is disputed or work keeps slipping.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

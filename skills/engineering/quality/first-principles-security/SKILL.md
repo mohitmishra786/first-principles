@@ -15,3 +15,5 @@ Work on systems the user owns or may test. Keep checks harmless.
 6. Prove it with a request that must be refused, such as another user's record. State what remains exposed. Never call the whole system secure.
 
 Try the [other customer's invoice](examples/guide.md), the [two missing checks](examples/demo.py) and the [folder that only looks inside](examples/experiment.py). Use the [decision guide](references/decisions.md) for secrets, dependencies, AI agents and findings.
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

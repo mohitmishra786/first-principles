@@ -15,3 +15,5 @@ Define the question at the level the reader will cite. Capture subject, measure,
 See the [archive notes](examples/guide.md) and [evidence ledger](examples/demo.py).
 
 For a disputed estimate, inspect provenance and the missing population before combining evidence. [Decision guide](references/decisions.md) · [Experiment](examples/experiment.py).
+
+Reply with what was asked, at the length it needs. Keep a doubt that could change the reader's decision. Leave out these steps, side notes and any claim you have not checked.

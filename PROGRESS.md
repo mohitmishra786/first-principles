@@ -115,3 +115,12 @@ request with several commits, and will decide separately on a merge and a releas
 * Pull request 6 was merged at be2a02a. The skills CLI, the Claude Code plugin command and the Codex plugin commands then installed all 31 skills from GitHub.
 * The owner approved version 1.0.0. The manifest and the changelog carry it, and the checker compares them.
 * Next, find out why agents skip a fitting skill, and have a person grade a sample of answers.
+
+## Shorter answers
+
+Branch feature/shorter-answers from e28065d. The owner asked for the second grading,
+the activation study and the fixes that follow from them.
+
+* Another model graded the answers without our criteria. See the [record](STATUS.md#second-grading-by-another-model).
+* A closing rule in every skill met its mark. New description wording did not and was dropped. A project line makes agents look for a skill and is offered as an option.
+* Next, repeat the harder problems with the rule, and have a person grade a sample. No person has graded any answer yet.
