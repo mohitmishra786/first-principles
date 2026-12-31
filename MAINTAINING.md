@@ -54,7 +54,8 @@ changes under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). The mapping below
 applies from 1.0.0. The owner approves releases and license changes. Do not create a
 tag or publish without that approval.
 
-To release, move the Unreleased entries under the new version and date, and set
+To release, move the Unreleased entries under a heading such as
+`## 1.1.0 (2027-01-31)`, and set
 the same `version` in `.claude-plugin/plugin.json`. The checker compares the two.
 Merge that change, wait for the checks on main, then tag that commit `vX.Y.Z`.
 Plugin clients offer an update when the version changes, so a merge alone may

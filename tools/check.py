@@ -135,8 +135,11 @@ def plugin(root):
     entries = market.get("plugins", [])
     require([e.get("name") for e in entries] == [manifest.get("name")]
             and entries[0].get("source") == "./", "marketplace does not offer this plugin")
-    released = re.search(r"^## (\d+\.\d+\.\d+) \(", (root / "CHANGELOG.md").read_text(), re.M)
-    require(released and manifest.get("version") == released[1],
+    headings = re.findall(r"^## (.+)$", (root / "CHANGELOG.md").read_text(), re.M)
+    latest = next((h for h in headings if h != "Unreleased"), "")
+    released = re.fullmatch(r"(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)", latest)
+    require(released, f"write the latest release in CHANGELOG.md as X.Y.Z (YYYY-MM-DD): {latest}")
+    require(manifest.get("version") == released[1],
             "plugin version does not match the latest release in CHANGELOG.md")
 
 
