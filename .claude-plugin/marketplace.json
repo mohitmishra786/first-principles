@@ -1,0 +1,16 @@
+{
+  "name": "first-principles",
+  "owner": {
+    "name": "Mohit Mishra",
+    "url": "https://github.com/mohitmishra786"
+  },
+  "description": "First-principles skills for thinking, communication, software and systems.",
+  "plugins": [
+    {
+      "name": "first-principles",
+      "source": "./",
+      "description": "Think, decide, build, debug and explain from first principles. Short skills with runnable examples for reasoning, communication, software and low-level systems.",
+      "category": "productivity"
+    }
+  ]
+}

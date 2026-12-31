@@ -1,0 +1,52 @@
+{
+  "name": "first-principles",
+  "description": "Think, decide, build, debug and explain from first principles. Short skills with runnable examples for reasoning, communication, software and low-level systems.",
+  "author": {
+    "name": "Mohit Mishra",
+    "url": "https://github.com/mohitmishra786"
+  },
+  "homepage": "https://github.com/mohitmishra786/first-principles",
+  "repository": "https://github.com/mohitmishra786/first-principles",
+  "license": "MIT",
+  "keywords": [
+    "first-principles",
+    "reasoning",
+    "decision-making",
+    "communication",
+    "software-engineering",
+    "systems-programming"
+  ],
+  "skills": [
+    "./skills/communication/speaking/first-principles-presenting",
+    "./skills/communication/speaking/first-principles-talking",
+    "./skills/communication/writing/first-principles-documenting",
+    "./skills/communication/writing/first-principles-writing",
+    "./skills/engineering/comprehension/first-principles-code-reading",
+    "./skills/engineering/comprehension/first-principles-codebase-understanding",
+    "./skills/engineering/construction/first-principles-building",
+    "./skills/engineering/design/first-principles-algorithms",
+    "./skills/engineering/design/first-principles-api-design",
+    "./skills/engineering/design/first-principles-data-modeling",
+    "./skills/engineering/design/first-principles-system-design",
+    "./skills/engineering/diagnostics/first-principles-debugging",
+    "./skills/engineering/diagnostics/first-principles-optimization",
+    "./skills/engineering/languages/first-principles-reading-c",
+    "./skills/engineering/languages/first-principles-reading-rust",
+    "./skills/engineering/quality/first-principles-code-review",
+    "./skills/engineering/quality/first-principles-security",
+    "./skills/engineering/quality/first-principles-testing",
+    "./skills/engineering/research/first-principles-technical-research",
+    "./skills/foundations/decisions/first-principles-deciding",
+    "./skills/foundations/decisions/first-principles-planning",
+    "./skills/foundations/learning/first-principles-learning",
+    "./skills/foundations/reasoning/first-principles",
+    "./skills/foundations/reasoning/first-principles-thinking",
+    "./skills/foundations/research/first-principles-analyzing",
+    "./skills/foundations/research/first-principles-research",
+    "./skills/systems/failure/first-principles-distributed-systems",
+    "./skills/systems/failure/first-principles-durability",
+    "./skills/systems/machine/first-principles-concurrency",
+    "./skills/systems/machine/first-principles-memory",
+    "./skills/systems/machine/first-principles-systems-programming"
+  ]
+}
