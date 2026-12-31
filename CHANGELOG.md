@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.0.0 (2026-12-31)
+
+The first release, with 31 skills. Skill names, install paths and evaluation
+case IDs are now covered by the [versioning rules](MAINTAINING.md#versioning).
+
 ### Lessons
 
 * Added 18 skills, for 31 in total. `first-principles` handles questions that cross subjects. The others cover deciding, planning, analyzing, writing, documenting, presenting, talking, testing, security, algorithms, data modeling, API design, concurrency, memory, systems programming, durability and distributed systems.
@@ -31,6 +36,7 @@
 
 ### Project
 
+* Adopted semantic versioning. The checker requires the plugin version to match the latest release in this file.
 * Added a plugin manifest and marketplace file, so Claude Code and Codex can install the whole collection at once.
 * Rewrote the README around the problems a reader brings.
 * Recorded a rule that lessons teach lasting relations. Prices, versions and measured timings belong only in dated records.

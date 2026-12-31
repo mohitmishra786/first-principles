@@ -27,9 +27,9 @@ client discovery or answer generation.
 
 | Target | Documentation reviewed | Observed project installation | Runtime evidence |
 | --- | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | Project .agents/skills and explicit invocation | Individual and multiple, resources and examples checked | CLI 0.172.0-alpha.2 started. Authentication failed before inference. CLI 0.180.0 later added the plugin from a local marketplace and listed all 31 skills. No answer was generated. |
-| [Claude Code](https://code.claude.com/docs/en/skills) | Project .claude/skills | Multiple, dedicated .claude/skills copies | CLI 2.1.355 on macOS loaded all 31 skills from the plugin and answered with them. See the [trial](STATUS.md#three-way-trial-in-claude-code). Project copies were not run. |
-| [OpenCode](https://opencode.ai/docs/skills/) | Project compatibility with .agents/skills | Multiple, shared .agents/skills copies | CLI 2.7.0 on macOS listed the skill after the README install. The first request after startup returned an empty list. No answer was generated. |
+| [Codex](https://developers.openai.com/codex/skills/) | Project .agents/skills and explicit invocation | Individual and multiple, resources and examples checked | CLI 0.172.0-alpha.2 started. Authentication failed before inference. CLI 0.180.0 later installed the plugin from GitHub, including all 31 skills. No answer was generated. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Project .claude/skills | Multiple, dedicated .claude/skills copies | CLI 2.1.355 on macOS loaded all 31 skills from the plugin installed from GitHub and answered with two of them. See the [trial](STATUS.md#three-way-trial-in-claude-code). Project copies were not run. |
+| [OpenCode](https://opencode.ai/docs/skills/) | Project compatibility with .agents/skills | Multiple, shared .agents/skills copies | CLI 2.7.0 on macOS listed the skill after the README install. The first request after startup returned an empty list. Later sessions with a DeepSeek model opened all six skills that were named. See the [record](STATUS.md#three-way-trial-in-claude-code). |
 | [Cursor](https://cursor.com/docs/context/skills) | Project .cursor/skills documented | CLI used shared .agents/skills | Client unavailable. Actual shared-path lookup unconfirmed. |
 | Other agents | Common schema only | Unverified | Unverified |
 
@@ -37,8 +37,8 @@ The [Codex authentication guide](https://developers.openai.com/codex/auth/)
 describes automatic token refresh for ChatGPT sessions. On this machine
 login status reported ChatGPT, but ephemeral read-only execution with
 both ordinary and isolated settings returned HTTP 401. The CLI reported
-failed token refresh. No API key fallback was used. The only answers
-collected so far come from Claude Code.
+failed token refresh. No API key fallback was used. Answers so
+far come from Claude Code and OpenCode.
 
 ## Toolchain versions
 

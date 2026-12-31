@@ -1,5 +1,6 @@
 {
   "name": "first-principles",
+  "version": "1.0.0",
   "description": "Think, decide, build, debug and explain from first principles. Short skills with runnable examples for reasoning, communication, software and low-level systems.",
   "author": {
     "name": "Mohit Mishra",

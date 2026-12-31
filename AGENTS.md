@@ -37,7 +37,7 @@ so treat every commit, issue and log as readable by anyone. Main requires the
 four hosted checks on pull requests. The owner's direct push is the only exception.
 When acting for the repository owner, use the owner's configured identity
 without attribution trailers; unrelated contributors use their own identity.
-Preserve the MIT license. Do not create a release or change visibility. If the remote advances, inspect the new
+Preserve the MIT license. Do not create a release or change visibility without the owner's approval. If the remote advances, inspect the new
 commits and integrate without overwriting work.
 
 Before an edit record a failing check or observable acceptance criterion.

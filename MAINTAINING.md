@@ -51,11 +51,16 @@ cases linked to the new location so prior comparisons remain traceable.
 
 The collection contains code, skill instructions and evaluation rubrics. Keep
 changes under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). The mapping below
-is a proposed scheme for the first release, not an adopted version or a
-release date. The owner approves releases and license changes. Do not create a
-tag, choose a launch date or publish without that approval.
+applies from 1.0.0. The owner approves releases and license changes. Do not create a
+tag or publish without that approval.
 
-| Class | Examples | Effect when releases begin | Required record |
+To release, move the Unreleased entries under the new version and date, and set
+the same `version` in `.claude-plugin/plugin.json`. The checker compares the two.
+Merge that change, wait for the checks on main, then tag that commit `vX.Y.Z`.
+Plugin clients offer an update when the version changes, so a merge alone may
+not reach people who installed the plugin.
+
+| Class | Examples | Effect on the version | Required record |
 | --- | --- | --- | --- |
 | Editorial fix | Typo, broken link or wording that does not change a rule, decision or output. | Patch | A line under Unreleased when reader-visible. |
 | New compatible behavior | New skill or optional guide, added example or check, compatible evaluation case, or tool improvement preserving existing invocations and data. | Minor | Evidence and checks in the pull request; Unreleased entries under the matching section. |
@@ -66,8 +71,6 @@ tag, choose a launch date or publish without that approval.
 
 These are proposals, not changes made in the process review:
 
-* Whether to adopt the version mapping above for a first release and when to
-  release; no version, date or tag is set.
 * Whether to enable GitHub private vulnerability reporting; [SECURITY.md](SECURITY.md)
   already uses that form if the repository offers it.
 * Whether to name additional reviewers or maintainers, or add CODEOWNERS and

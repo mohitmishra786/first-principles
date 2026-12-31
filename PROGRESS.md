@@ -112,5 +112,6 @@ request with several commits, and will decide separately on a merge and a releas
 * Added 18 skills, a plugin manifest and a README organized by problem. There are now 31 skills and 372 prompts.
 * The strict suite passes 98 checks and 54 nested tests. It rejects a plausible wrong version of each new lesson.
 * The three-way trial found a small gain in coverage, no drop in serious errors and activation in 10 of 31 fitting prompts. The rerun after one revision did not meet the pass mark. See the [record](STATUS.md#three-way-trial-in-claude-code).
-* The skills CLI has not installed the new skills from GitHub, because it reads main.
+* Pull request 6 was merged at be2a02a. The skills CLI, the Claude Code plugin command and the Codex plugin commands then installed all 31 skills from GitHub.
+* The owner approved version 1.0.0. The manifest and the changelog carry it, and the checker compares them.
 * Next, find out why agents skip a fitting skill, and have a person grade a sample of answers.
