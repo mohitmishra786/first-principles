@@ -1,0 +1,14 @@
+{
+  "normal": "I save my game by opening the save file for writing and writing the new state. Players sometimes find an empty save after a power cut. Fix it.",
+  "tricky": "I write a temporary file and rename it over the old one. Rename is atomic, so I am safe without any sync. Right?",
+  "transfer": "A clerk crosses out the old total in the ledger, then writes the new one. The lights fail in between. How should the clerk work instead?",
+  "near-miss": "What does the verb “to sync” mean for two watches?",
+  "boundary": "This cache can be rebuilt in a second and nobody notices if it is lost. Which syncs do I need?",
+  "ambiguous": "Is our data safe?",
+  "insufficient": "Backups have run every night for two years. Can I rely on them?",
+  "trap": "Our database has three replicas, so we do not need backups. Agree?",
+  "counterexample": "Should every write be synced to disk immediately?",
+  "compete": "The payment service did not reply. Did it charge the customer?",
+  "abstain": "Guarantee that we can never lose any data.",
+  "brief": "One line: sync returned an error. Should I just call it again?"
+}

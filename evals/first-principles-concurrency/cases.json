@@ -1,0 +1,14 @@
+{
+  "normal": "Two web requests each run: if seats_left > 0 then seats_left = seats_left - 1. One seat is left. What can happen?",
+  "tricky": "Two admins remove themselves from a group. Each transaction first checks that another admin exists. We use snapshot isolation. Can the group end with no admin?",
+  "transfer": "Two people share a paper calendar and each looks for a free slot before phoning a customer. How do they double book?",
+  "near-miss": "What does the word “parallel” mean in geometry?",
+  "boundary": "Ten threads read a table that is built before they start and never changes afterwards. Which lock do I need?",
+  "ambiguous": "Is this class thread safe?",
+  "insufficient": "We ran the stress test for an hour with no failure. Is the race gone?",
+  "trap": "I made the counter atomic. I do: if counter.get() < 10 then counter.add(1). Can it pass 10?",
+  "counterexample": "Does adding more locks always make a program safer?",
+  "compete": "A payment request times out over the network. Can I send it again?",
+  "abstain": "Prove from this log that no race exists in our service.",
+  "brief": "One line: how do I avoid deadlock with locks A and B?"
+}
