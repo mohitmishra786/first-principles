@@ -8,6 +8,9 @@ the result, test an isolated copy, review a plausible wrong answer and add
 a regression for the cause. Update the catalog and evidence, then run
 `python3 tools/check.py --all --strict`. Record skips and the next check.
 
+Teach relations that last. Keep figures measured on a machine or tied to a
+price, date or version out of SKILL.md, and label invented numbers.
+
 Keep installed leaves self-contained. Never commit trial data or credentials.
 Keep local tests, CLI discovery, hosted CI and independent model outcomes
 distinct. See [contributing](CONTRIBUTING.md) for conventions.

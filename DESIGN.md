@@ -31,7 +31,7 @@ real discovery. Runtime selection still needs independent observations.
 
 The offline entry point finds leaves recursively, checks catalog equality
 and copies one package at a time. Compiler cases require diagnostic or
-output checks. Nine Python demos share a two-step runner.
+output checks. Most Python demos share a two-step runner.
 It runs the demo alone, then adds an external acceptance script in the
 temporary example directory. This avoids shipping test answers and keeps
 the check independent of any commands in evaluation data. Trusted code
@@ -55,8 +55,7 @@ would add work to the simple case without testing the harder one.
 
 We kept a single optional decision guide per skill. A shared reference
 library would break independent copying. Inlining every guide would add
-6,176 tokens across the 13 instruction files under the [measured encoding](COMPATIBILITY.md).
-The instruction files grew by 503 tokens in total. This comparison is about file size.
+15,334 tokens across the 31 instruction files under the [measured encoding](COMPATIBILITY.md). This comparison is about file size.
 A live client may load more or less. Reconsider the split if repeated trials
 miss relevant caveats or load irrelevant material.
 
@@ -198,4 +197,29 @@ The metadata exercise surfaced two ambiguous boundaries. Review now calls
 out assessing whether a diff supports a claimed regression. Codebase
 understanding covers choosing probes across service and storage boundaries.
 Local code reading covers the evaluation order inside a single routine.
-These distinctions support keeping all 13 tasks separate.
+These distinctions supported keeping the first 13 tasks separate.
+
+## Why the collection grew
+
+The first 13 skills covered finding evidence and working on code. Useful work
+also has a beginning, where someone chooses a goal and an option, and an end,
+where another person has to understand and act. Wave 6 fills both.
+
+Communication splits by what the other person can do. A reader can go back and
+cannot ask. A later reader meets changed facts. An audience cannot go back. In
+a conversation both sides hold something the other cannot see. These four
+limits lead to different steps, so writing, documenting, presenting and talking
+are separate. Email, articles and slide styles are not, since the steps stay
+the same.
+
+The [roadmap](ROADMAP.md) derives the software and systems skills the same way.
+Each lesson gives a relation and a way to look up or measure the current value.
+A figure that is true for one machine would be wrong for most readers.
+
+Examples prefer complete enumeration over a lucky run. The concurrency lesson
+tries every order, the durability lesson every crash point and the algorithm
+lesson every short input. The pipe and file examples call the real operating
+system. Models say what they leave out.
+
+The entry skill lists other skills by name. A skill installed alone still works
+because no step depends on another package.

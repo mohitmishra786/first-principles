@@ -122,3 +122,33 @@ experiment checks fixed arithmetic and cannot observe a learner.
 described. They do not show that a reader or an agent answers better. Teaching
 transfer, review judgment and activation need the paired trials described in
 [the review guide](evals/README.md).
+
+## Wave 6 risks
+
+Each row names the mistake a new lesson is meant to catch and the check that
+separates it. The regression suite in `tools/test_check.py` replaces one part of every lesson with a
+plausible wrong version and requires the lesson's own checks to fail.
+
+| Leaf suffix | Mistake | Distinguishing check | Limit |
+| --- | --- | --- | --- |
+| first-principles | A stated limit dropped as a habit, or analysis without an answer | Keep the total and make one step indivisible | Skip settled routine tasks |
+| deciding | Average hides a loss the owner cannot survive | Add a cost to one option, then to both | No value judgments for the person |
+| planning | Finish date looks equal while risk is found late | Move the test after the work it could end | No date without comparable work |
+| analyzing | Total credited to the approach | Give both groups the same mix | No cause from association |
+| writing | Doubt or responsibility lost in a cut | Compare with facts listed first | Word matching cannot judge meaning |
+| documenting | Works on the author's machine | Start clean, then repeat a step | Untested steps are marked |
+| presenting | Evidence cut because it looks minor | Trace what the request rests on | No invented figures |
+| talking | Motive stated as fact, or the middle taken as fair | Ask about priorities, then trade | Safety comes before technique |
+| testing | Expected value copied from the code | Insert a plausible mistake | Passing proves only what is checked |
+| algorithms | Hidden assumption beats the floor | Enumerate small inputs with ties | Growth is not speed |
+| data-modeling | Check passes on a missing value | Store a shipped order without dates | Business rules change |
+| api-design | New result treated as harmless | Compare accepts and returns separately | Names cannot show changed meaning |
+| security | Signed in taken as allowed | Request another user's record | Never declare a system secure |
+| concurrency | Atomic parts assumed to make an atomic whole | Try every order, including two rows | Model omits weak memory ordering |
+| memory | One layout called faster | Change which fields are read | Sizes come from the target |
+| systems-programming | One read taken as one message | Hold a second copy of the write end | Limits come from the system |
+| durability | Atomic taken as ordered | Drop either sync | Model, not a file system guarantee |
+| distributed-systems | Silence taken as failure | Lose the reply and not the request | Overlap alone does not order writes |
+
+The author of the lessons also wrote these checks and cases. An independent
+reviewer may find mistakes that neither covers.
