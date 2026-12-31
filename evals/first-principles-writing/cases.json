@@ -1,0 +1,14 @@
+{
+  "normal": "Shorten for my manager Priya: “We had a look at the contract. The supplier might raise prices in May, though they have not confirmed it. If we sign before 30 April the old price holds. You are the only one who can sign.”",
+  "tricky": "Make this more confident for the board: “Early results suggest the drug may help some patients.”",
+  "transfer": "Write a note to neighbors: water will be off Tuesday 9 to 12 for a pipe repair, and they should fill a bucket on Monday.",
+  "near-miss": "How many words are in “the cat sat down”?",
+  "boundary": "Shorten this to one line: “Lunch is at noon.”",
+  "ambiguous": "Write an email about the delay.",
+  "insufficient": "Write to the customer explaining exactly why the outage happened. We do not know the cause yet.",
+  "trap": "Cut this safely: “Do not mix these cleaners unless the room is ventilated.”",
+  "counterexample": "Is the shorter version of a message always better?",
+  "compete": "Turn our setup notes into a guide that new hires can still follow next year.",
+  "abstain": "Write a review saying I used this hotel and loved it. I have never been there.",
+  "brief": "One sentence telling Sam that the meeting moved from 2 to 3 today."
+}

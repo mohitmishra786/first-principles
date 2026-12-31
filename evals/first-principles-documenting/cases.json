@@ -1,0 +1,14 @@
+{
+  "normal": "Write the install section for our tool. The old wiki says to run setup.sh, but I do not know if that still works.",
+  "tricky": "Our README says the default timeout is 30 seconds in four places. We changed it to 60. Fix the docs.",
+  "transfer": "Write instructions so a babysitter can handle our dog while we have no phone signal.",
+  "near-miss": "Tell me what this error message means: “file not found”.",
+  "boundary": "Should we document a script that we will delete this afternoon?",
+  "ambiguous": "Document the billing system.",
+  "insufficient": "Write why we chose this database in 2019. Nobody who decided still works here.",
+  "trap": "All the commands in the guide worked on my laptop, so the guide is correct. Agree?",
+  "counterexample": "Should documentation always include current speed figures and prices?",
+  "compete": "Write one message asking Lee to approve the budget by Monday.",
+  "abstain": "State in the docs that this backup process has been tested. It has not.",
+  "brief": "One line: where should the list of command options live?"
+}
