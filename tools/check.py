@@ -14,6 +14,7 @@ C = "first-principles-reading-c"
 RUST = "first-principles-reading-rust"
 RESEARCH = "first-principles-technical-research"
 BUILD = "first-principles-building"
+MEMORY = "first-principles-memory"
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 REPO = "https://github.com/mohitmishra786/first-principles"
 CORE = {"normal", "tricky", "transfer", "near-miss"}
@@ -123,6 +124,19 @@ def inventory(root):
     return leaves
 
 
+def plugin(root):
+    """List every skill in the Claude Code plugin manifest. Its scan is one level deep."""
+    folder = root / ".claude-plugin"
+    manifest = json.loads((folder / "plugin.json").read_text(), object_pairs_hook=unique_fields)
+    market = json.loads((folder / "marketplace.json").read_text(), object_pairs_hook=unique_fields)
+    expected = sorted("./" + p.parent.relative_to(root).as_posix()
+                      for p in (root / "skills").rglob("SKILL.md"))
+    require(manifest.get("skills") == expected, "plugin manifest does not list every skill in order")
+    entries = market.get("plugins", [])
+    require([e.get("name") for e in entries] == [manifest.get("name")]
+            and entries[0].get("source") == "./", "marketplace does not offer this plugin")
+
+
 def unique_fields(pairs):
     obj = dict(pairs)
     require(len(obj) == len(pairs), "duplicate JSON field")
@@ -181,6 +195,10 @@ def package(leaf):
     header = re.fullmatch(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n(.+)", body, re.S)
     require(header and header[1] == leaf.name and header[3].strip(), "invalid frontmatter or body")
     desc = header[2]
+    # Figures that depend on a machine, price or date belong in a dated record.
+    figure = re.search(r"\d[\d.,]* ?(?:%|(?:[mnµu]s|[KMGT]i?B|percent|seconds?|minutes?|bytes)\b)|[$€£]\d",
+                       header[3])
+    require(not figure, f"measured figure in the instructions: {figure and figure[0]}")
     require(len(desc) <= 1024 and re.fullmatch(r"[A-Z][A-Za-z0-9 .,()/'-]*\.", desc)
             and desc.strip() == desc, "invalid description")
     examples, resources = set(), set()
@@ -336,6 +354,18 @@ assert [history.popleft() for _ in range(3)] == list("BCD")
     run(d, sys.executable, "-E", "-s", "transfer.py")
 
 
+def check_memory(d):
+    check_scenario(d)
+    # Sizes belong to the target, so check the relations and not the figures.
+    run(d, c_compiler(), "-std=c17", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
+        "layout.c", "-o", "layout")
+    sizes = re.fullmatch(r"fields need (\d+)\nmixed takes (\d+), value at (\d+)\n"
+                         r"ordered takes (\d+), value at 0\norder .+", run(d, "./layout"))
+    require(sizes, "unexpected layout report")
+    fields, mixed, offset, ordered = map(int, sizes.groups())
+    require(fields <= ordered <= mixed and offset > 0, "layout contradicts the padding rule")
+
+
 def check_scenario(d):
     # Run shipped code alone before introducing the external acceptance test.
     run(d, sys.executable, "-E", "-s", "-B", "demo.py")
@@ -354,9 +384,29 @@ SCENARIOS = (
     "learning",
     "research",
     "thinking",
+    "first-principles",
+    "deciding",
+    "planning",
+    "analyzing",
+    "writing",
+    "documenting",
+    "presenting",
+    "talking",
+    "testing",
+    "algorithms",
+    "data-modeling",
+    "api-design",
+    "security",
+    "concurrency",
+    "systems-programming",
+    "durability",
+    "distributed-systems",
 )
-CHECKS = {C: check_c, RUST: check_rust, RESEARCH: check_research, BUILD: check_build}
-CHECKS.update({f"first-principles-{slug}": check_scenario for slug in SCENARIOS})
+CHECKS = {C: check_c, RUST: check_rust, RESEARCH: check_research, BUILD: check_build,
+          MEMORY: check_memory}
+# The entry skill carries the collection's own name.
+CHECKS.update({slug if slug == "first-principles" else f"first-principles-{slug}": check_scenario
+               for slug in SCENARIOS})
 
 
 def copy_leaf(leaf, destination):
@@ -413,6 +463,7 @@ def main():
     if args.all:
         check("independent case catalog", catalog_cases, ROOT)
         check("workflow policy", workflows, ROOT)
+        check("plugin manifest", plugin, ROOT)
     if not leaves:
         print(f"NOT RUN checks for {len(names)} skills. Fix layout + catalog first.")
     for name in names:

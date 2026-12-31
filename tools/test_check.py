@@ -14,7 +14,7 @@ class Rejections(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for name in ("skills", "evals", ".github"):
+        for name in ("skills", "evals", ".github", ".claude-plugin"):
             shutil.copytree(check.ROOT / name, self.root / name)
         for page in [*check.ROOT.glob("*.md"), check.ROOT / "LICENSE"]:
             shutil.copy(page, self.root)
@@ -250,6 +250,69 @@ class Rejections(unittest.TestCase):
                 source.write_text(source.read_text().replace(old, new))
                 with self.assertRaisesRegex(ValueError, "AssertionError"):
                     check.isolated(leaf)
+
+    def test_new_lessons_reject_plausible_alternatives(self):
+        # Most alternatives agree with the lesson on its first example.
+        changes = {
+            "first-principles": ("experiment", "max(max(tests), sum(tests) / machines)",
+                                 "sum(tests) / machines"),
+            "deciding": ("demo", "b[0] - a[0]", "b[0] + a[0]"),
+            "planning": ("demo", "days + max((visit(n, (*path, name)) for n in needs), default=0)",
+                         "days + sum(visit(n, (*path, name)) for n in needs)"),
+            "analyzing": ("demo", "rate * mix[kind]", "rate / len(mix)"),
+            "writing": ("demo", 'rf"\\b{re.escape(w.casefold())}\\b"', "re.escape(w.casefold())"),
+            "documenting": ("demo", "if not test.examples:", "if False:"),
+            "presenting": ("demo", "waiting += talk[claim][1]", "keep |= set(talk[claim][1])"),
+            "talking": ("demo", "gain[0] > half[0] and gain[1] > half[1]", "sum(gain) > sum(half)"),
+            "testing": ("experiment", """        if out and start <= out[-1][1] + 1:
+            out[-1] = (out[-1][0], max(""", """        if out and start <= out[-1][1]:
+            out[-1] = (out[-1][0], max("""),
+            "algorithms": ("demo", "if candidates[0] <= now - width:",
+                           "if now >= width and values[candidates[0]] == values[now - width]:"),
+            "data-modeling": ("demo", "paid_at IS NOT NULL AND shipped_at IS NOT NULL\n        AND ", ""),
+            "api-design": ("demo", 'new["returns"] - old["returns"]', 'old["returns"] - new["returns"]'),
+            "security": ("experiment", "(root / name).resolve().is_relative_to(root)",
+                         "Path(os.path.normpath(root / name)).is_relative_to(root)"),
+            "concurrency": ("experiment", "        look(state, own)\n        leave(name)(state, own)",
+                            '        leave(name)(state, {"others": 1})'),
+            "memory": ("demo", "if len(cache) > slots:", "if False:"),
+            "systems-programming": ("demo", "while left:", "if left:"),
+            "durability": ("demo", "steps[i + 1:]", "steps"),
+            "distributed-systems": ("experiment", "== (r + w > n)", "== (r + w >= n)"),
+        }
+        self.assertEqual(len(changes), 18)
+        leaves = check.inventory(self.root)
+        for name, (page, old, new) in changes.items():
+            with self.subTest(name=name):
+                leaf = leaves[name if name == "first-principles" else "first-principles-" + name]
+                source = leaf / f"examples/{page}.py"
+                self.assertEqual(source.read_text().count(old), 1)
+                source.write_text(source.read_text().replace(old, new))
+                with self.assertRaisesRegex(ValueError, "failed"):
+                    check.isolated(leaf)
+
+    def test_measured_figures_stay_out_of_instructions(self):
+        page = self.c / "SKILL.md"
+        original = page.read_text()
+        for figure in ("Reads take 80 ns.", "Expect 64 bytes.", "It saves 12%.", "It costs $5."):
+            page.write_text(original + figure + "\n")
+            with self.assertRaisesRegex(ValueError, "measured figure"):
+                check.package(self.c)
+        page.write_text(original + "Try 3 inputs, then 10 more.\n")
+        check.package(self.c)
+
+    def test_plugin_manifest(self):
+        import json
+        path = self.root / ".claude-plugin/plugin.json"
+        original = json.loads(path.read_text())
+        check.plugin(self.root)
+        for bad in (original["skills"][1:], [*original["skills"], "./skills/none"]):
+            path.write_text(json.dumps(dict(original, skills=bad)))
+            with self.assertRaisesRegex(ValueError, "every skill"):
+                check.plugin(self.root)
+        path.write_text(json.dumps(dict(original, name="other")))
+        with self.assertRaisesRegex(ValueError, "marketplace"):
+            check.plugin(self.root)
 
     def test_case_independence_and_duplicates(self):
         import json
