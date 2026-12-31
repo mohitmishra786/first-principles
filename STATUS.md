@@ -115,8 +115,8 @@ rerun.
 * The rerun used the three original problems and three new ones. It did not meet the pass mark. The skill scored below the one-line prompt on Haiku, and one testing answer again misstated what a test catches.
 * We then fixed the size of a last, larger run and left the lessons unchanged after it. The skill met about three points more of the criteria than either alternative. Resampling the 16 problems gives a 95% interval of 0 to 6 points against no skill, and of slightly below 0 to 6 points against the one line. Serious errors were about as common in all three conditions.
 
-This supports a small gain in covering what a good answer needs. It does not
-show fewer wrong statements. Check the answer when a mistake would be costly.
+This suggested a small gain in covering what a good answer needs, and no drop in
+wrong statements. The [second grading](#second-grading-by-another-model) replaces it. Check the answer when a mistake would be costly.
 
 The same author wrote the lessons, problems and criteria. A model did the
 grading, and nobody checked its grades by hand. Answers could reveal their
@@ -133,6 +133,59 @@ skill six times out of six. Without a name it opened the fitting skill for three
 of the six. In the C task it also compiled and ran the bundled example. We read the six
 named answers and found no material error. They were not scored or compared with answers
 that had no skill installed.
+
+### Second grading by another model
+
+The first grades came from a Claude model using criteria written by the author
+of the lessons. We therefore had GPT 6.3 Astra (Codex CLI 0.180.0, high effort) grade a
+sample again. It saw the problem and three unlabeled answers in random order,
+and no criteria. It was asked to judge as the person who has the problem and must
+act on one answer, to check claims by hand, to quote anything it called wrong,
+and to give no credit for length or style. This is still a model and not a person.
+
+We tested the grader too. It caught all six errors that we planted. When ten sets
+were shown again in reverse order, all 30 scores were within one point, and it
+chose the same best answer seven times.
+
+| Final 1.0.0 lessons | Condition | Usefulness of 5 | Answers with a serious error | Too long |
+| --- | --- | ---: | ---: | ---: |
+| Sonnet, 32 sets | No skill | 4.19 | 7 | 1 |
+| | One line | 4.44 | 2 | 3 |
+| | Skill | 4.59 | 1 | 2 |
+| Haiku, 32 sets | No skill | 3.62 | 15 | 6 |
+| | One line | 3.62 | 13 | 15 |
+| | Skill | 3.53 | 13 | 20 |
+
+* On Sonnet the skill beat no skill by 0.41 points (95% interval 0.03 to 0.81). Its lead over the one line, 0.16, could be chance (−0.12 to 0.47).
+* On Haiku the skill did not help. Most objections concerned additions that nobody asked for, such as side notes and extra conditions.
+* Astra found serious errors in answers that had met every criterion in the first grading. One of our analyzing criteria accepted the claim that moving requests between channels lowers the average of all requests, which is false. Trust this grading over the first one.
+
+### Why agents skip a fitting skill
+
+We ran more Claude Code sessions in which no prompt named a skill. The normal
+prompts had been used before. The transfer prompts had not.
+
+| Setup | Prompts | Intended skill | Any skill |
+| --- | --- | ---: | ---: |
+| Sonnet, all 31 installed | normal | 9/31 | 9/31 |
+| Sonnet, only the intended skill installed | normal | 20/31 | 20/31 |
+| Sonnet, all 31 and a project line | normal | 30/31 | 31/31 |
+| Sonnet, all 31 | transfer, twice | 4/62 | 5/62 |
+| Sonnet, 13 descriptions reworded | transfer, twice | 5/62 | 5/62 |
+| Sonnet, all 31 and a project line | transfer | 25/31 | 31/31 |
+| Haiku, all 31 | transfer | 0/31 | 0/31 |
+| Haiku, all 31 and a project line | transfer | 20/31 | 30/31 |
+
+All 31 descriptions reached the model in full, so none was cut to save space.
+The agent can usually pick the right skill but does not look for one when it
+could answer directly. Rewording the descriptions made no useful difference
+against a mark set beforehand, so we kept the originals. The [project line](README.md#install-everything)
+tells the agent to look. With it, neither model opened a skill for 20 everyday
+requests. On 31 near misses Sonnet never opened the excluded skill and opened a
+different one nine times, up from two.
+
+OpenCode with DeepSeek opened a skill for 2 of 10 transfer prompts without the
+line in `AGENTS.md` and for 8 of 10 with it. It opened none for six everyday requests.
 
 ### Earlier attempts
 
