@@ -135,6 +135,9 @@ def plugin(root):
     entries = market.get("plugins", [])
     require([e.get("name") for e in entries] == [manifest.get("name")]
             and entries[0].get("source") == "./", "marketplace does not offer this plugin")
+    released = re.search(r"^## (\d+\.\d+\.\d+) \(", (root / "CHANGELOG.md").read_text(), re.M)
+    require(released and manifest.get("version") == released[1],
+            "plugin version does not match the latest release in CHANGELOG.md")
 
 
 def unique_fields(pairs):

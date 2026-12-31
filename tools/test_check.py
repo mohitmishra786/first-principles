@@ -310,6 +310,10 @@ class Rejections(unittest.TestCase):
             path.write_text(json.dumps(dict(original, skills=bad)))
             with self.assertRaisesRegex(ValueError, "every skill"):
                 check.plugin(self.root)
+        for version in ("0.9.0", None):
+            path.write_text(json.dumps(dict(original, version=version)))
+            with self.assertRaisesRegex(ValueError, "latest release"):
+                check.plugin(self.root)
         path.write_text(json.dumps(dict(original, name="other")))
         with self.assertRaisesRegex(ValueError, "marketplace"):
             check.plugin(self.root)
