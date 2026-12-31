@@ -1,0 +1,14 @@
+{
+  "normal": "My program reads from a socket with one read call and sometimes gets half of a message. The network looks fine. Why?",
+  "tricky": "The writer process has exited, but my pipe reader never sees the end. What keeps it open?",
+  "transfer": "Two people pass notes through a slot that holds five. One writes ten before the other looks. The reader waits for a bell that rings after all ten. What happens?",
+  "near-miss": "What is the capital of Kenya?",
+  "boundary": "I ask read for zero bytes and it returns zero. Has the file ended?",
+  "ambiguous": "My program hangs. Why?",
+  "insufficient": "write returned 100. Is my data safe on disk?",
+  "trap": "I check that the file is a normal file, then open it by name. Can an attacker change it in between?",
+  "counterexample": "Is it always right to retry a call that failed?",
+  "compete": "After a crash my settings file is empty. How should I save it?",
+  "abstain": "How many bytes does a pipe hold on every Unix system?",
+  "brief": "One line: a pipe read returned 0 bytes for a request of 100. What does it mean?"
+}

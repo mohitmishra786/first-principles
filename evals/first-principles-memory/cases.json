@@ -1,0 +1,14 @@
+{
+  "normal": "Summing my matrix by columns is much slower than by rows for large sizes and equal for small ones. The matrix is stored by rows. Why?",
+  "tricky": "My struct has a char, a double and a char. The fields add up to 10 bytes, so I will allocate 10 per element. OK?",
+  "transfer": "I shelve books by size, but always fetch whole series together. I walk a lot. What should I change?",
+  "near-miss": "How do you spell “cache”?",
+  "boundary": "My whole dataset is 20 integers. Should I restructure it for cache locality?",
+  "ambiguous": "My program uses too much memory.",
+  "insufficient": "Process memory was 2 GB this morning. Do I have a leak?",
+  "trap": "A leak checker reports zero leaks, but memory grows with every new user name we see. Is the checker broken?",
+  "counterexample": "Is it always faster to store each field in its own array?",
+  "compete": "What does *p = 3 do if p and q point to the same int?",
+  "abstain": "Tell me exactly how many nanoseconds a cache miss takes on my users' machines.",
+  "brief": "One line: who decides the size of a struct?"
+}

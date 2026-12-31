@@ -1,0 +1,14 @@
+{
+  "normal": "Our app calls a shipping service to create a label. The call timed out. Our code tries again and sometimes we pay for two labels. Fix it.",
+  "tricky": "We have 5 replicas. Writes wait for 2 and reads ask 3. Will a read always include the latest confirmed write?",
+  "transfer": "I texted a friend “meet at 6?” and got no answer. Can I assume they are not coming?",
+  "near-miss": "Sort these words by length: pear, fig, banana.",
+  "boundary": "We have 30 users, one server and tested backups. Which consensus system should we add?",
+  "ambiguous": "We need our system to be consistent.",
+  "insufficient": "Two servers logged the same event order by their own clocks. Is that the true order?",
+  "trap": "The old leader's lease has expired, so it cannot write any more. Right?",
+  "counterexample": "Do retries always make a service more reliable?",
+  "compete": "Two threads in one process both check a flag and then set it. How do I make that safe?",
+  "abstain": "Design it so that it is always available, always current and survives any network split.",
+  "brief": "One line: what does a timeout prove about the remote work?"
+}

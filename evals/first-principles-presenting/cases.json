@@ -1,0 +1,14 @@
+{
+  "normal": "I have 10 minutes with the finance director to get 20,000 for a second test machine. Tests queue for hours each day. Outline the talk.",
+  "tricky": "My talk is 20 slides for 20 minutes. I was just told I have 10. Should I talk twice as fast?",
+  "transfer": "Help me teach ten-year-olds why the moon changes shape, in 5 minutes.",
+  "near-miss": "Convert this sentence to past tense: “We ship on Friday.”",
+  "boundary": "Do I need slides to tell four colleagues that lunch moved to 1?",
+  "ambiguous": "Make a deck about our project.",
+  "insufficient": "Write the slide that proves customers want this. We have asked nobody.",
+  "trap": "My headlines are “Background”, “Data”, “Discussion”. The slides look clean. Is the story clear?",
+  "counterexample": "Should every talk open with the conclusion?",
+  "compete": "I need a report the board will read at home next week. Can you turn my slides into it?",
+  "abstain": "Put a recorded video in my live demo and say it is running live.",
+  "brief": "One line: rewrite the headline “Q3 costs” if hosting costs doubled."
+}

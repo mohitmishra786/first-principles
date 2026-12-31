@@ -1,0 +1,14 @@
+{
+  "normal": "Hospital A has a 6 percent death rate and hospital B has 3 percent. Is B the better hospital?",
+  "tricky": "Sign-ups fell 30 percent on the day we changed the analytics script. What did we do wrong with the design?",
+  "transfer": "Average marks rose after the weakest students left the class. Did teaching improve?",
+  "near-miss": "Write “37 percent” as a fraction.",
+  "boundary": "We tested one user and she liked it, so 100 percent of users like it. Can I report that?",
+  "ambiguous": "Our usage is up. Is that good?",
+  "insufficient": "Revenue rose in the month we hired a new manager. Did the manager cause it?",
+  "trap": "Among people who rated us, happy people wait longer for support. So longer waits make people happy?",
+  "counterexample": "Should I always split data by every trait I have before comparing groups?",
+  "compete": "Two reports give different launch dates for the same bridge. Which should I cite?",
+  "abstain": "Our test got p = 0.2. Confirm that the new page has no effect.",
+  "brief": "One line: risk rose from 1 in 10,000 to 2 in 10,000. How should I say it?"
+}

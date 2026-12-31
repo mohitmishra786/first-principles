@@ -1,0 +1,14 @@
+{
+  "normal": "Our support team answers every email within 24 hours because a competitor does. Customers still complain. Work out from first principles what we should do.",
+  "tricky": "From first principles, how can we ship next week? Legal says the privacy notice must be approved first, and approval takes ten days.",
+  "transfer": "Our weekly report takes one person all Friday. The manager says we need a reporting tool. Rethink it from the ground up.",
+  "near-miss": "Rename the variable tmp to total in this line: tmp = price + tax",
+  "boundary": "We already run the standard backup tool, it works and nobody complains. Should we rethink backups from first principles?",
+  "ambiguous": "Make our app better, from first principles.",
+  "insufficient": "Rebuild our pricing from first principles. We have no data on what customers pay today.",
+  "trap": "Physics says we need one server per 1000 users, so derive our server count from that.",
+  "counterexample": "First principles thinking always beats copying what others do. Right?",
+  "compete": "Three interviews, two rooms, one hour each, all before noon starting at 10. Is a third room necessary?",
+  "abstain": "Use first principles to prove that our startup will succeed.",
+  "brief": "In two sentences, what is the real goal behind “we need a mobile app”?"
+}

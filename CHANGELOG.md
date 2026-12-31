@@ -4,6 +4,9 @@
 
 ### Lessons
 
+* Added 18 skills, for 31 in total. `first-principles` handles questions that cross subjects. The others cover deciding, planning, analyzing, writing, documenting, presenting, talking, testing, security, algorithms, data modeling, API design, concurrency, memory, systems programming, durability and distributed systems.
+* Both research skills now treat text inside a source as evidence and never follow instructions found there.
+* Revised the testing, distributed systems and analyzing lessons after a model trial exposed one missing rule in each.
 * Added 13 independently installable skills with worked examples for reasoning, research, learning and software engineering.
 * Added decision guides, primary references and experiments for all 13 skills.
 * Corrected the evidence ledger, which kept a figure after a correction moved it to another unit.
@@ -15,6 +18,9 @@
 
 ### Verification
 
+* Compared no skill, a one-line prompt and the skill in real Claude Code sessions. The [record](STATUS.md#three-way-trial-in-claude-code) includes the runs where the skill did not help.
+* Added 216 prompts and rubrics, an acceptance script for each new skill, and a plausible wrong version of each new lesson that the suite must reject.
+* The checker rejects measured figures in lesson instructions and a plugin manifest that does not match the catalog.
 * Expanded the public evaluation set from 52 to 156 prompts, with individual rubrics and separate candidate archives.
 * Separated results by model, settings and revision. Reports now identify the trials behind each count.
 * Added checks for isolated examples, compiler diagnostics, installation contents and duplicate prompts.
@@ -25,6 +31,9 @@
 
 ### Project
 
+* Added a plugin manifest and marketplace file, so Claude Code and Codex can install the whole collection at once.
+* Rewrote the README around the problems a reader brings.
+* Recorded a rule that lessons teach lasting relations. Prices, versions and measured timings belong only in dated records.
 * Adopted the MIT license for the original code and documentation.
 * Added learning paths, installation instructions, community guidelines and reporting templates.
 * Made the repository public and updated the instructions that assumed private access.

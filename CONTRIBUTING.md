@@ -175,7 +175,8 @@ check. Use the proportional review table above for the required commands.
    leaf for standalone installs. No symlinks, category skills, templates or
    evaluation keys in the installation.
 3. **Register a fixed check.** Add it to `tools/check.py` and link the leaf by
-   name from `README.md`. For a Python demo, add its suffix to `SCENARIOS` and
+   name from `README.md`. Add its folder to `.claude-plugin/plugin.json` in sorted
+   order. For a Python demo, add its suffix to `SCENARIOS` and
    put acceptance assertions in `tools/scenarios/<suffix>.py`. The harness
    first runs `examples/demo.py` inside a copy of the leaf, then copies your
    test alongside it. Never import a sibling skill. Use a dedicated runner for
@@ -192,6 +193,22 @@ check. Use the proportional review table above for the required commands.
    [CLI discovery rules](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md).
    Use fresh sessions for claims about answer quality.
 
+## Teach what lasts
+
+A lesson should still be right after the hardware, prices and versions change.
+Teach the relation and show how to find today's value.
+
+| Kind of number | Where it belongs |
+| --- | --- |
+| Invented and small enough to check on paper | Examples, described as invented |
+| Follows from a definition, such as two majorities overlapping | Anywhere, with a check |
+| Measured on one machine or day | [DESIGN.md](DESIGN.md) or [STATUS.md](STATUS.md), with date, versions and method |
+| A limit, price or default of a product | A link or a command that shows the current value |
+
+`SKILL.md` contains none of the last two. The package check rejects times,
+storage sizes, percentages and currency amounts there. It cannot recognize
+every such claim, so reviewers still look for them.
+
 ## What each check catches
 
 Each row was tested by adding one fault to a disposable copy.
@@ -200,6 +217,8 @@ Each row was tested by adding one fault to a disposable copy.
 | --- | --- | --- |
 | Deleted example or broken relative link, including `.github` templates | `check`, layout + catalog | broken documentation link |
 | Link to a missing file or heading on this repository's main branch | `check`, layout + catalog | broken documentation link, missing heading |
+| Skill missing from the plugin manifest | `check`, plugin manifest | does not list every skill |
+| Time, size, percentage or price in `SKILL.md` | `check`, package | measured figure in the instructions |
 | Prompt repeated in another skill | `check`, independent case catalog | duplicate prompt |
 | Wrong C output or an unrelated Rust error | `check`, isolated example | expected and actual result |
 | Missing compiler, or `CC` naming no executable | `check`, isolated example | need a C17 compiler, CC must name |
