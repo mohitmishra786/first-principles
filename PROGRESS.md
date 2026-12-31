@@ -9,6 +9,8 @@ checkpoint use `git log -1 -- PROGRESS.md`, then compare with
 `git ls-remote origin refs/heads/main` and `gh run list --branch main`.
 All leaf changes also require a focused isolated example and CLI copy.
 
+The next paragraphs describe Wave 5. See the last section for the current state.
+
 Outstanding evidence — the Codex CLI reports a ChatGPT login but generation
 returns HTTP 401 and refresh fails. No confirmed effectiveness measurements.
 
@@ -101,3 +103,14 @@ disposable copies before and after the change.
 * Pull requests 1 to 4 were merged in order after their hosted checks passed. Main at a67a931 passed its checks, and skills 1.12.2 reproduced 13 separate and 26 bulk copies from the GitHub source.
 * Main now requires the strict suite, both toolchain jobs and the npm installation job on pull requests.
 * Next, decide whether to enable private vulnerability reporting, which [SECURITY.md](SECURITY.md) already refers to.
+
+## Complete collection
+
+Branch feature/complete-collection from fdc6cdb. The owner asked for one pull
+request with several commits, and will decide separately on a merge and a release.
+
+* Added 18 skills, a plugin manifest and a README organized by problem. There are now 31 skills and 372 prompts.
+* The strict suite passes 98 checks and 54 nested tests. It rejects a plausible wrong version of each new lesson.
+* The three-way trial found a small gain in coverage, no drop in serious errors and activation in 10 of 31 fitting prompts. The rerun after one revision did not meet the pass mark. See the [record](STATUS.md#three-way-trial-in-claude-code).
+* The skills CLI has not installed the new skills from GitHub, because it reads main.
+* Next, find out why agents skip a fitting skill, and have a person grade a sample of answers.

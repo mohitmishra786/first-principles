@@ -1,14 +1,14 @@
 # Verification record
 
-The initial four waves and Wave 5 quality work are on `main`. The [catalog](README.md)
-links 13 skills and examples. The [checklist](PROGRESS.md) records the
+The first four waves and the Wave 5 quality work covered 13 skills. Wave 6 added
+18 more and a plugin package. The [catalog](README.md) links all 31 skills and examples. The [checklist](PROGRESS.md) records the
 incremental runs. The repository is public and has no versioned release. The project uses the MIT license.
 
 ## Package and behavior checks
 
-`python3 tools/check.py --all --strict` passed 43 top-level checks locally.
-These comprise an inventory, a prompt catalog, a workflow policy, three checks per
-skill and one regression suite. The nested suite has 51 test methods. It prepares both modes of all 156 public
+`python3 tools/check.py --all --strict` passed 98 top-level checks locally.
+These comprise an inventory, a prompt catalog, a workflow policy, a plugin manifest,
+three checks per skill and one regression suite. The nested suite has 54 test methods. It prepares both modes of all 372 public
 prompts in temporary directories, compares the candidate contents and checks
 the scoring workflow using synthetic records. It also tests broken examples,
 invalid packages and deliberately altered behavior. These are software tests.
@@ -28,6 +28,24 @@ invalid packages and deliberately altered behavior. These are software tests.
 | debugging | Distinct dictionaries shared a tag list. The corrected version retained the defaults independently. A checked write keeps both updates in all six modeled schedules. |
 | optimization | Setup cost reversed the result for early hits. See [measured ranges](DESIGN.md). |
 | code-review | The proposed default turns zero into 25. The test reproduces the regression against the base. |
+| first-principles | Making build and rollout free leaves 38 of 50 minutes. Splitting the tests over five machines cuts that part to 8, unless one long test dominates. |
+| deciding | The better choice changes with days of use, and including the resale price moves the point where it changes. |
+| planning | Lengthening a task off the longest path eventually moves the finish. The help pages example adds two days. |
+| analyzing | One team is better within each ticket type and worse overall. Moving quick requests between channels changes both averages and leaves the total alone. |
+| writing | The shortest version loses who acts, the deadline and the uncertainty. A longer one keeps them. |
+| documenting | Changing a default turns a passing example stale, and the check reports it. |
+| presenting | Two slides support nothing in the request, so removing them loses no reason. |
+| talking | With different priorities a trade beats an even split for both people. With the same priorities no such trade exists. |
+| testing | The first suite accepts two wrong programs. Each added limit value rejects exactly one of them. |
+| security | A signed-in user opens another customer's invoice until ownership is checked. Joined input returns every record. |
+| algorithms | A single pass matches the slow, obvious version for window maximums. A one-pass vote count names a leader even when no majority exists. |
+| data-modeling | A loose rule accepts an order that shipped without payment. The strict rule rejects it. |
+| api-design | Accepting more input is safe for old callers. Returning a new value may not be. |
+| concurrency | Two withdrawals overdraw the account in some orders. The single-step version never does. |
+| memory | The same reads miss the cache more often in one order, until the cache holds enough blocks. |
+| systems-programming | One read returns part of a message, and an early close is reported as missing bytes. |
+| durability | Without syncing the file, a crash after the rename can leave it empty. |
+| distributed-systems | A lost reply charges twice without an identifier and once with it. Neither rule for a “started” record is right in both histories. |
 
 Local toolchains were Python 3.12, GCC 14.2 and rustc 1.101. The knowledge
 review used Python 3.13 with the same compilers in a container without network access. Missing
@@ -49,6 +67,66 @@ filesets in the four-client bulk test. On main, [both CI jobs](https://github.co
 passed after separating npm integration from the deterministic suite.
 
 ## Behavioral evidence and limits
+
+### Three-way trial in Claude Code
+
+On 2026-12-31 we ran real Claude Code 2.1.355 sessions with claude-haiku-5-5
+and claude-sonnet-5-6. Each session was new, started in an empty folder and
+loaded no personal settings or other servers.
+
+**Does the agent open the right skill by itself?** With all 31 skills installed
+as a plugin, Sonnet received one fitting prompt and one near miss for each. No
+prompt named a skill. It opened the intended skill for 10 of the 31 fitting
+prompts and no skill for the other 21. No near miss opened its own skill, and
+two opened a different one. Installing the collection is therefore not enough.
+Name the skill when you want it.
+
+**Are the answers better when it is used?** We wrote problems that do not appear
+in the lessons, each with a list of yes or no criteria, before running anything.
+Each problem was asked plainly, with the added line “Reason from first
+principles”, and with a request to use the skill. Another Sonnet session
+graded each answer without being told the condition. It also marked an answer
+that stated something materially wrong as a serious error.
+
+| Run | Condition | Criteria met | Answers with a serious error | Median words |
+| --- | --- | ---: | ---: | ---: |
+| Haiku, 13 problems, 2 runs | No skill | 121/134 | 6/26 | 365 |
+| | One line | 124/134 | 6/26 | 530 |
+| | Skill | 130/134 | 4/26 | 445 |
+| Sonnet, 13 problems, 2 runs | No skill | 126/134 | 1/26 | 335 |
+| | One line | 127/134 | 0/26 | 422 |
+| | Skill | 134/134 | 0/26 | 403 |
+| Haiku after revision, 6 problems, 2 runs | No skill | 57/60 | 1/12 | 209 |
+| | One line | 58/60 | 3/12 | 213 |
+| | Skill | 55/60 | 1/12 | 254 |
+| Sonnet after revision, 6 problems, 2 runs | No skill | 60/60 | 0/12 | 180 |
+| | One line | 59/60 | 0/12 | 239 |
+| | Skill | 60/60 | 0/12 | 186 |
+| Haiku, final lessons, 16 problems, 4 runs | No skill | 300/328 | 11/64 | 385 |
+| | One line | 300/328 | 15/64 | 498 |
+| | Skill | 309/328 | 12/64 | 471 |
+
+The pass mark was fixed before the first run. On each model the skill had to
+meet more criteria than the one-line prompt, with no serious error in a problem
+where the plain question had none. Otherwise the lesson got one revision and a
+rerun.
+
+* The first run met the first half on both models. It failed the second half because a testing answer on Haiku misstated which mistakes its tests catch. We revised the testing, distributed systems and analyzing lessons.
+* The rerun used the three original problems and three new ones. It did not meet the pass mark. The skill scored below the one-line prompt on Haiku, and one testing answer again misstated what a test catches.
+* We then fixed the size of a last, larger run and left the lessons unchanged after it. The skill met about three points more of the criteria than either alternative. Resampling the 16 problems gives a 95% interval of 0 to 6 points against no skill, and of slightly below 0 to 6 points against the one line. Serious errors were about as common in all three conditions.
+
+This supports a small gain in covering what a good answer needs. It does not
+show fewer wrong statements. Check the answer when a mistake would be costly.
+
+The same author wrote the lessons, problems and criteria. A model did the
+grading, and nobody checked its grades by hand. Answers could reveal their
+condition through style. The 13 older skills were tested only for
+activation, and so were algorithms, data modeling, documenting, memory and
+systems programming.
+These runs are not human-scored pairs, so they are kept apart from the counts
+below. The answers are not published here.
+
+### Earlier attempts
 
 **Wave 5.** Ordinary and isolated Codex CLI runs returned HTTP 401 before
 inference, including a retry after reconnecting to the workspace. Separate Linux mounts for baseline and treatment verified the
@@ -72,8 +150,8 @@ selective instruction about tables. It does not establish a quality gain.
 
 The text-only pilot shared a filesystem and had no independent human
 scores. It remains inconclusive and excluded from win counts. There are
-zero fully isolated, human-scored pairs. Explicit and automatic activation
-remain unknown. No paid model API was used. The [manual procedure](evals/README.md)
+zero fully isolated, human-scored pairs. Activation was not observed
+in those sessions. No paid model API was used. The [manual procedure](evals/README.md)
 works with two independently authenticated sessions.
 
 ### Description selection with GPT-6 Luna
